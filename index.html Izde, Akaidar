@@ -1,0 +1,423 @@
+
+} дана</div>
+<div class="muted">${esc(p.description||'')}</div>
+<button class="btn full" onclick="buy(${p.id})">Сатып алу</button>
+</div>`).join('')||'<p>Тауар табылмады</p>';
+}
+
+function esc(s){
+return String(s??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+function addProduct(){
+let name=document.getElementById('pname').value.trim();
+let shop=document.getElementById('shop').value.trim();
+let price=Number(document.getElementById('price').value);
+let quantity=Number(document.getElementById('quantity').value);
+let description=document.getElementById('description').value.trim();
+
+if(!name||!shop||price<=0||quantity<0||!Number.isFinite(price)||!Number.isFinite(quantity)){
+alert('Барлық мәліметті дұрыс толтырыңыз');
+return;
+}
+
+products.push({
+id:Date.now(),name,shop,price,quantity,description
+});
+save('izde_products',products);
+
+['pname','shop','price','quantity','description'].forEach(id=>{
+document.getElementById(id).value='';
+});
+refresh();
+alert('Тауар қосылды!');
+}
+
+function buy(id){
+let p=products.find(x=>x.id===id);
+if(!p||p.quantity<=0){alert('Тауар қоймада жоқ');return;}
+let amount=prompt('Қанша дана аласыз?', '1');
+if(amount===null)return;
+let qty=Number(amount);
+if(!Number.isInteger(qty)||qty<=0||qty>p.quantity){
+alert('Сан дұрыс емес немесе қоймада жеткіліксіз');
+return;
+}
+orders.push({
+id:Date.now(),type:'Тауар',name:p.name,
+quantity:qty,total:p.price*qty,status:'Жаңа'
+});
+p.quantity-=qty;
+save('izde_products',products);
+save('izde_orders',orders);
+refresh();
+alert('Тапсырыс тіркелді!');
+}
+
+function taxi(){
+let from=document.getElementById('taxiFrom').value.trim();
+let to=document.getElementById('taxiTo').value.trim();
+if(!from||!to){alert('Мекенжайларды енгізіңіз');return;}
+newOrder('Такси',from+' → '+to);
+}
+
+function delivery(){
+let from=document.getElementById('deliveryFrom').value.trim();
+let to=document.getElementById('deliveryTo').value.trim();
+if(!from||!to){alert('Мекенжайларды енгізіңіз');return;}
+newOrder('Жеткізу',from+' → '+to);
+}
+
+function travel(){
+let city=document.getElementById('travelCity').value.trim();
+if(!city){alert('Қаланы енгізіңіз');return;}
+newOrder('Саяхат іздеуі',city);
+window.open('https://www.google.com/travel/','_blank');
+}
+
+function newOrder(type,name){
+orders.push({
+id:Date.now(),type,name,quantity:1,total:0,status:'Жаңа'
+});
+save('izde_orders',orders);
+refresh();
+alert(type+' сұранысы тіркелді!');
+}
+
+function openMap(){
+let address=document.getElementById('mapAddress').value.trim();
+if(!address){alert('Мекенжай енгізіңіз');return;}
+window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address),'_blank');
+}
+
+function makeQR(){
+let value=document.getElementById('qrText').value.trim();
+if(!value){alert('Мәтін немесе сілтеме енгізіңіз');return;}
+let url='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(value);
+document.getElementById('qrResult').innerHTML=
+'<img class="qr" src="'+url+'" alt="QR код"><p class="muted">QR код дайын</p>';
+}
+
+function payment(){
+let amount=Number(document.getElementById('payAmount').value);
+if(!Number.isFinite(amount)||amount<=0){
+alert('Төлем сомасын дұрыс енгізіңіз');
+return;
+}
+alert('ДЕМО: '+amount.toLocaleString('kk-KZ')+' ₸ төлем сұранысы жасалды. Бұл нақты ақша аударымы емес.');
+newOrder('QR PAY','Демо төлем: '+amount+' ₸');
+}
+
+function refresh(){
+renderProducts();
+
+document.getElementById('stockCount').textContent=products.length;
+document.getElementById('stockTotal').textContent=
+products.reduce((s,p)=>s+Number(p.quantity),0);
+
+document.getElementById('stockList').innerHTML=products.map(p=>`
+<div class="item">
+<strong>${esc(p.name)}</strong>
+<div class="muted">${esc(p.shop)} • ${p.quantity} дана</div>
+</div>`).join('');
+
+document.getElementById('sellerList').innerHTML=products.map(p=>`
+<div class="item">
+<strong>${esc(p.name)}</strong>
+<div class="muted">${p.price} ₸ • ${p.quantity} дана</div>
+<button class="btn danger" onclick="deleteProduct(${p.id})">Өшіру</button>
+</div>`).join('');
+
+document.getElementById('orders').innerHTML=orders.map(o=>`
+<div class="item">
+<strong>${esc(o.type)}</strong>
+<div>${esc(o.name)}</div>
+<div class="muted">${esc(o.status)}</div>
+</div>`).join('')||'<p class="muted">Әзірге тапсырыс жоқ</p>';
+
+document.getElementById('adminProducts').textContent=products.length;
+document.getElementById('adminOrders').textContent=orders.length;
+
+document.getElementById('adminOrderList').innerHTML=orders.map(o=>`
+<div class="item">
+<strong>${esc(o.type)}</strong>
+<div>${esc(o.name)}</div>
+<div class="muted">${esc(o.status)}</div>
+<select onchange="changeStatus(${o.id},this.value)">
+<option ${o.status==='Жаңа'?'selected':''}>Жаңа</option>
+<option ${o.status==='Қабылданды'?'selected':''}>Қабылданды</option>
+<option ${o.status==='Орындалды'?'selected':''}>Орындалды</option>
+<option ${o.status==='Бас тартылды'?'selected':''}>Бас тартылды</option>
+</select>
+</div>`).join('')||'Тапсырыс жоқ';
+}
+
+function deleteProduct(id){
+if(!confirm('Тауарды өшіресіз бе?'))return;
+products=products.filter(p=>p.id!==id);
+save('izde_products',products);
+refresh();
+}
+
+function changeStatus(id,status){
+let order=orders.find(o=>o.id===id);
+if(!order)return;
+order.status=status;
+save('izde_orders',orders);
+refresh();
+}
+
+function adminLogin(){
+let key=document.getElementById('adminKey').value;
+if(key==='IZDE2026'){
+document.getElementById('adminArea').style.display='block';
+document.getElementById('commission').value=settings.commission;
+refresh();
+alert('Басқару орталығы ашылды!');
+}else{
+alert('Кілт қате!');
+}
+}
+
+function saveSettings(){
+let commission=Number(document.getElementById('commission').value);
+if(!Number.isFinite(commission)||commission<0||commission>100){
+alert('Комиссия 0 мен 100 аралығында болуы керек');
+return;
+}
+settings.commission=commission;
+save('izde_settings',settings);
+alert('Комиссия сақталды');
+}
+
+function exportData(){
+let data={
+products,orders,settings,
+exportDate:new Date().toISOString()
+};
+let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+let url=URL.createObjectURL(blob);
+let a=document.createElement('a');
+a.href=url;
+a.download='izde-backup.json';
+a.click();
+URL.revokeObjectURL(url);
+}
+
+refresh();
+</script>
+</body>
+</html>
+} дана</div>
+<div class="muted">${esc(p.description||'')}</div>
+<button class="btn full" onclick="buy(${p.id})">Сатып алу</button>
+</div>`).join('')||'<p>Тауар табылмады</p>';
+}
+
+function esc(s){
+return String(s??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+function addProduct(){
+let name=document.getElementById('pname').value.trim();
+let shop=document.getElementById('shop').value.trim();
+let price=Number(document.getElementById('price').value);
+let quantity=Number(document.getElementById('quantity').value);
+let description=document.getElementById('description').value.trim();
+
+if(!name||!shop||price<=0||quantity<0||!Number.isFinite(price)||!Number.isFinite(quantity)){
+alert('Барлық мәліметті дұрыс толтырыңыз');
+return;
+}
+
+products.push({
+id:Date.now(),name,shop,price,quantity,description
+});
+save('izde_products',products);
+
+['pname','shop','price','quantity','description'].forEach(id=>{
+document.getElementById(id).value='';
+});
+refresh();
+alert('Тауар қосылды!');
+}
+
+function buy(id){
+let p=products.find(x=>x.id===id);
+if(!p||p.quantity<=0){alert('Тауар қоймада жоқ');return;}
+let amount=prompt('Қанша дана аласыз?', '1');
+if(amount===null)return;
+let qty=Number(amount);
+if(!Number.isInteger(qty)||qty<=0||qty>p.quantity){
+alert('Сан дұрыс емес немесе қоймада жеткіліксіз');
+return;
+}
+orders.push({
+id:Date.now(),type:'Тауар',name:p.name,
+quantity:qty,total:p.price*qty,status:'Жаңа'
+});
+p.quantity-=qty;
+save('izde_products',products);
+save('izde_orders',orders);
+refresh();
+alert('Тапсырыс тіркелді!');
+}
+
+function taxi(){
+let from=document.getElementById('taxiFrom').value.trim();
+let to=document.getElementById('taxiTo').value.trim();
+if(!from||!to){alert('Мекенжайларды енгізіңіз');return;}
+newOrder('Такси',from+' → '+to);
+}
+
+function delivery(){
+let from=document.getElementById('deliveryFrom').value.trim();
+let to=document.getElementById('deliveryTo').value.trim();
+if(!from||!to){alert('Мекенжайларды енгізіңіз');return;}
+newOrder('Жеткізу',from+' → '+to);
+}
+
+function travel(){
+let city=document.getElementById('travelCity').value.trim();
+if(!city){alert('Қаланы енгізіңіз');return;}
+newOrder('Саяхат іздеуі',city);
+window.open('https://www.google.com/travel/','_blank');
+}
+
+function newOrder(type,name){
+orders.push({
+id:Date.now(),type,name,quantity:1,total:0,status:'Жаңа'
+});
+save('izde_orders',orders);
+refresh();
+alert(type+' сұранысы тіркелді!');
+}
+
+function openMap(){
+let address=document.getElementById('mapAddress').value.trim();
+if(!address){alert('Мекенжай енгізіңіз');return;}
+window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address),'_blank');
+}
+
+function makeQR(){
+let value=document.getElementById('qrText').value.trim();
+if(!value){alert('Мәтін немесе сілтеме енгізіңіз');return;}
+let url='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(value);
+document.getElementById('qrResult').innerHTML=
+'<img class="qr" src="'+url+'" alt="QR код"><p class="muted">QR код дайын</p>';
+}
+
+function payment(){
+let amount=Number(document.getElementById('payAmount').value);
+if(!Number.isFinite(amount)||amount<=0){
+alert('Төлем сомасын дұрыс енгізіңіз');
+return;
+}
+alert('ДЕМО: '+amount.toLocaleString('kk-KZ')+' ₸ төлем сұранысы жасалды. Бұл нақты ақша аударымы емес.');
+newOrder('QR PAY','Демо төлем: '+amount+' ₸');
+}
+
+function refresh(){
+renderProducts();
+
+document.getElementById('stockCount').textContent=products.length;
+document.getElementById('stockTotal').textContent=
+products.reduce((s,p)=>s+Number(p.quantity),0);
+
+document.getElementById('stockList').innerHTML=products.map(p=>`
+<div class="item">
+<strong>${esc(p.name)}</strong>
+<div class="muted">${esc(p.shop)} • ${p.quantity} дана</div>
+</div>`).join('');
+
+document.getElementById('sellerList').innerHTML=products.map(p=>`
+<div class="item">
+<strong>${esc(p.name)}</strong>
+<div class="muted">${p.price} ₸ • ${p.quantity} дана</div>
+<button class="btn danger" onclick="deleteProduct(${p.id})">Өшіру</button>
+</div>`).join('');
+
+document.getElementById('orders').innerHTML=orders.map(o=>`
+<div class="item">
+<strong>${esc(o.type)}</strong>
+<div>${esc(o.name)}</div>
+<div class="muted">${esc(o.status)}</div>
+</div>`).join('')||'<p class="muted">Әзірге тапсырыс жоқ</p>';
+
+document.getElementById('adminProducts').textContent=products.length;
+document.getElementById('adminOrders').textContent=orders.length;
+
+document.getElementById('adminOrderList').innerHTML=orders.map(o=>`
+<div class="item">
+<strong>${esc(o.type)}</strong>
+<div>${esc(o.name)}</div>
+<div class="muted">${esc(o.status)}</div>
+<select onchange="changeStatus(${o.id},this.value)">
+<option ${o.status==='Жаңа'?'selected':''}>Жаңа</option>
+<option ${o.status==='Қабылданды'?'selected':''}>Қабылданды</option>
+<option ${o.status==='Орындалды'?'selected':''}>Орындалды</option>
+<option ${o.status==='Бас тартылды'?'selected':''}>Бас тартылды</option>
+</select>
+</div>`).join('')||'Тапсырыс жоқ';
+}
+
+function deleteProduct(id){
+if(!confirm('Тауарды өшіресіз бе?'))return;
+products=products.filter(p=>p.id!==id);
+save('izde_products',products);
+refresh();
+}
+
+function changeStatus(id,status){
+let order=orders.find(o=>o.id===id);
+if(!order)return;
+order.status=status;
+save('izde_orders',orders);
+refresh();
+}
+
+function adminLogin(){
+let key=document.getElementById('adminKey').value;
+if(key==='IZDE2026'){
+document.getElementById('adminArea').style.display='block';
+document.getElementById('commission').value=settings.commission;
+refresh();
+alert('Басқару орталығы ашылды!');
+}else{
+alert('Кілт қате!');
+}
+}
+
+function saveSettings(){
+let commission=Number(document.getElementById('commission').value);
+if(!Number.isFinite(commission)||commission<0||commission>100){
+alert('Комиссия 0 мен 100 аралығында болуы керек');
+return;
+}
+settings.commission=commission;
+save('izde_settings',settings);
+alert('Комиссия сақталды');
+}
+
+function exportData(){
+let data={
+products,orders,settings,
+exportDate:new Date().toISOString()
+};
+let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+let url=URL.createObjectURL(blob);
+let a=document.createElement('a');
+a.href=url;
+a.download='izde-backup.json';
+a.click();
+URL.revokeObjectURL(url);
+}
+
+refresh();
+</script>
+</body>
+</html>
