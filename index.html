@@ -363,7 +363,18 @@ function renderProducts(){let q=($('marketSearch')?.value||'').toLowerCase(),cat
 function addProduct(){let name=$('pname').value.trim(),price=Number($('pprice').value),qty=Number($('pqty').value);if(!name||!Number.isFinite(price)||price<=0||!Number.isFinite(qty)||qty<0){alert('Тауар атауын, дұрыс баға мен санын енгізіңіз.');return}let p={id:String(Date.now()),name,price,qty,category:$('pcat').value,desc:$('pdesc').value.trim(),shop:'Менің дүкенім'};products.push(p);save(STORE,products);['pname','pprice','pqty','pdesc'].forEach(id=>$(id).value='');renderAll();alert('Тауар осы құрылғыда сақталды.')}
 function buyProduct(id){let p=products.find(x=>x.id===id);if(!p)return;if(p.qty<1){alert('Қоймада тауар жоқ.');return}let n=prompt('Саны:', '1');if(n===null)return;n=Number(n);if(!Number.isInteger(n)||n<1||n>p.qty){alert('Сан дұрыс емес немесе қоймада жеткіліксіз.');return}p.qty-=n;orders.push({id:String(Date.now()),type:'Тауар',name:p.name,quantity:n,total:p.price*n,status:'Жаңа'});save(STORE,products);save(ORD,orders);renderAll();alert('Демо тапсырыс жасалды. Нақты сатушыға жіберілген жоқ.')}
 function applySeller(){let app={id:String(Date.now()),store:$('storeName').value.trim(),owner:$('ownerName').value.trim(),phone:$('ownerPhone').value.trim(),address:$('storeAddress').value.trim(),type:$('storeType').value,status:'Тексерілуде'};if(!app.store||!app.owner||!app.phone||!app.address){alert('Барлық негізгі өрісті толтырыңыз.');return}sellerApps.push(app);save(APPS,sellerApps);['storeName','ownerName','ownerPhone','storeAddress'].forEach(id=>$(id).value='');renderApps();renderAll();alert('Өтінім демо түрде сақталды.')}
-function renderApps(){$('sellerApps').innerHTML=sellerApps.length?sellerApps.map(a=>`<div class="item"><b>${esc(a.store)}</b> — ${esc(a.status)}<div class="smallmuted">${esc(a.owner)} • ${esc(a.phone)} • ${esc(a.address)}</div></div>`).join(''):'Әзірге өтінім жоқ.'}
+function renderApps(){
+  $('sellerApps').innerHTML=sellerApps.length
+    ?sellerApps.map(a=>`
+      <div class="item">
+        <b>${esc(a.store)}</b> — ${esc(a.status)}
+        <div class="smallmuted">
+          Сауда бағыты: ${esc(a.type||'Көрсетілмеген')}
+        </div>
+      </div>
+    `).join('')
+    :'Әзірге өтінім жоқ.';
+}
 
 function filterHealth(){
   const q=($('healthSearch')?.value||'').trim().toLowerCase();
