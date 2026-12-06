@@ -374,7 +374,33 @@ function buyProduct(id){let p=products.find(x=>x.id===id);if(!p)return;if(p.qty<
 function applySeller(){let app={id:String(Date.now()),store:$('storeName').value.trim(),owner:$('ownerName').value.trim(),phone:$('ownerPhone').value.trim(),address:$('storeAddress').value.trim(),type:$('storeType').value,status:'Тексерілуде'};if(!app.store||!app.owner||!app.phone||!app.address){alert('Барлық негізгі өрісті толтырыңыз.');return}sellerApps.push(app);save(APPS,sellerApps);['storeName','ownerName','ownerPhone','storeAddress'].forEach(id=>$(id).value='');renderApps();renderAll();alert('Өтінім демо түрде сақталды.')}
 function renderApps(){$('sellerApps').innerHTML=sellerApps.length?sellerApps.map(a=>`<div class="item"><b>${esc(a.store)}</b> — ${esc(a.status)}<div class="smallmuted">${esc(a.owner)} • ${esc(a.phone)} • ${esc(a.address)}</div></div>`).join(''):'Әзірге өтінім жоқ.'}
 
-let title=prompt(section+' бөліміне хабарландыру атауы:');if(!title||!title.trim())return;let desc=prompt('Қысқаша сипаттамасы:')||'';posts.push({id:String(Date.now()),section,title:title.trim(),desc,status:'Жариялауға дайын'});save(POSTS,posts);renderListings();alert('Хабарландыру осы құрылғыда сақталды.')}
+function filterHealth(){
+  const q=($('healthSearch')?.value||'').trim().toLowerCase();
+
+  document.querySelectorAll('#healthGrid .item').forEach(card=>{
+    const text=(card.dataset.name||card.textContent||'').toLowerCase();
+    card.style.display=text.includes(q)?'':'none';
+  });
+}
+
+function postListing(section){
+  let title=prompt(section+' бөліміне хабарландыру атауы:');
+  if(!title||!title.trim())return;
+
+  let desc=prompt('Қысқаша сипаттамасы:')||'';
+
+  posts.push({
+    id:String(Date.now()),
+    section,
+    title:title.trim(),
+    desc,
+    status:'Жариялауға дайын'
+  });
+
+  save(POSTS,posts);
+  renderListings();
+  alert('Хабарландыру осы құрылғыда сақталды.');
+}('Хабарландыру осы құрылғыда сақталды.')}
 function renderListings(){let map={animals:'animalsList',vehicles:'vehiclesList',jobs:'jobsList',agri:'agriList',property:'propertyList',services:'servicesList',food:'foodList',health:'healthList',education:'educationList',travel:'travelList'};Object.entries(map).forEach(([key,id])=>{let arr=(samples[key]||[]).map(x=>({title:x[0],desc:x[2],section:key})).concat(posts.filter(p=>p.section===({animals:'Жануарлар',vehicles:'Көлік',jobs:'Жұмыс',agri:'Ауыл шаруашылығы',property:'Жылжымайтын мүлік',services:'Қызметтер',food:'Тамақ',health:'Денсаулық',education:'Білім',travel:'Саяхат'}[key])).map(p=>({title:p.title,desc:p.desc})));$(id).innerHTML=arr.map(x=>`<div class="item"><span class="badge">${esc(key)}</span><h3 style="margin-top:9px">${esc(x.title)}</h3><p class="muted">${esc(x.desc)}</p><button class="btn light small" onclick="alert('Байланысу функциясы сервер қосылғанда іске қосылады.')">Байланысу</button></div>`).join('')})}
 function requestDelivery(){let a=$('fromPlace').value.trim(),b=$('toPlace').value.trim();if(!a||!b){alert('Қай жерден және қай жерге екенін жазыңыз.');return}orders.push({id:String(Date.now()),type:$('deliveryType').value,name:a+' → '+b,quantity:1,total:0,status:'Жаңа өтінім'});save(ORD,orders);renderAll();alert('Өтінім демо түрде сақталды. Жүргізушіге жіберілген жоқ.')}
 function openMap(){let q=encodeURIComponent(($('fromPlace').value+' '+$('toPlace').value).trim()||'Шымкент');window.open('https://www.google.com/maps/search/'+q,'_blank')}
