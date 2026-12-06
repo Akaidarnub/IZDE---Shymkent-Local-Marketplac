@@ -360,7 +360,42 @@ function showTab(id){document.querySelectorAll('.section').forEach(x=>x.classLis
 $('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-tab]');if(b)showTab(b.dataset.tab)});
 function renderHome(){ $('homeCategories').innerHTML=categories.map(c=>`<button class="category" onclick="showTab('${c[0]}')"><span class="emoji">${c[1]}</span><span><strong>${c[2]}</strong><small>${c[3]}</small></span></button>`).join('');$('homeProducts').textContent=products.length;$('homeOrders').textContent=orders.length}
 function renderProducts(){let q=($('marketSearch')?.value||'').toLowerCase(),cat=$('marketCat')?.value||'';let list=products.filter(p=>(p.name+' '+p.category+' '+(p.shop||'')).toLowerCase().includes(q)&&(!cat||p.category===cat));$('products').innerHTML=list.length?list.map(p=>`<div class="item"><div class="row between"><span class="badge">${esc(p.category||'Басқа')}</span><span class="smallmuted">${Number(p.qty)||0} дана</span></div><h3 style="margin-top:10px">${esc(p.name)}</h3><div class="price">${fmt(p.price)} ₸</div><p class="muted">${esc(p.desc||'')}</p><div class="smallmuted">${esc(p.shop||'IZDE сатушысы')}</div><button class="btn small" style="margin-top:9px" onclick="buyProduct('${p.id}')">Тапсырыс беру</button></div>`).join(''):'<p class="muted">Тауар табылмады. Сатушы кабинетінде тауар қосуға болады.</p>'}
-function addProduct(){let name=$('pname').value.trim(),price=Number($('pprice').value),qty=Number($('pqty').value);if(!name||!Number.isFinite(price)||price<=0||!Number.isFinite(qty)||qty<0){alert('Тауар атауын, дұрыс баға мен санын енгізіңіз.');return}let p={id:String(Date.now()),name,price,qty,category:$('pcat').value,desc:$('pdesc').value.trim(),shop:'Менің дүкенім'};products.push(p);save(STORE,products);['pname','pprice','pqty','pdesc'].forEach(id=>$(id).value='');renderAll();alert('Тауар осы құрылғыда сақталды.')}
+function addProduct(){
+  let approved=sellerApps.some(a=>a.status==='Демо мақұлданды');
+
+  if(!approved){
+    alert('Алдымен сатушы өтініміңіз әкімші тарапынан мақұлдануы керек.');
+    return;
+  }
+
+  let name=$('pname').value.trim();
+  let price=Number($('pprice').value);
+  let qty=Number($('pqty').value);
+
+  if(!name||!Number.isFinite(price)||price<=0||
+     !Number.isInteger(qty)||qty<0){
+    alert('Тауар атауын, дұрыс баға мен бүтін санды енгізіңіз.');
+    return;
+  }
+
+  let p={
+    id:String(Date.now()),
+    name,
+    price,
+    qty,
+    category:$('pcat').value,
+    desc:$('pdesc').value.trim(),
+    shop:'Мақұлданған дүкен'
+  };
+
+  products.push(p);
+  save(STORE,products);
+
+  ['pname','pprice','pqty','pdesc'].forEach(id=>$(id).value='');
+
+  renderAll();
+  alert('Тауар демо режимде сақталды.');
+}
 function buyProduct(id){let p=products.find(x=>x.id===id);if(!p)return;if(p.qty<1){alert('Қоймада тауар жоқ.');return}let n=prompt('Саны:', '1');if(n===null)return;n=Number(n);if(!Number.isInteger(n)||n<1||n>p.qty){alert('Сан дұрыс емес немесе қоймада жеткіліксіз.');return}p.qty-=n;orders.push({id:String(Date.now()),type:'Тауар',name:p.name,quantity:n,total:p.price*n,status:'Жаңа'});save(STORE,products);save(ORD,orders);renderAll();alert('Демо тапсырыс жасалды. Нақты сатушыға жіберілген жоқ.')}
 function applySeller(){let app={id:String(Date.now()),store:$('storeName').value.trim(),owner:$('ownerName').value.trim(),phone:$('ownerPhone').value.trim(),address:$('storeAddress').value.trim(),type:$('storeType').value,status:'Тексерілуде'};if(!app.store||!app.owner||!app.phone||!app.address){alert('Барлық негізгі өрісті толтырыңыз.');return}sellerApps.push(app);save(APPS,sellerApps);['storeName','ownerName','ownerPhone','storeAddress'].forEach(id=>$(id).value='');renderApps();renderAll();alert('Өтінім демо түрде сақталды.')}
 function renderApps(){
