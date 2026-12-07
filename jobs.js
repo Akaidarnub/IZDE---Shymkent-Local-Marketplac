@@ -125,6 +125,3 @@ const IZDEJobs = (() => {
 
 window.IZDEJobs = IZDEJobs;
 
-<script src="./jobs.js"></script>
-
-і </body> 
