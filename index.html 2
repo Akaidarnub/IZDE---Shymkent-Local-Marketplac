@@ -561,4 +561,9 @@ img {
   </div>
 </header>
 
+
 <main class="container">
+
+<!-- 2-БӨЛІМ ОСЫ ЖЕРДЕН БАСТАЛАДЫ -->
+
+<section class="section active" id="home">
