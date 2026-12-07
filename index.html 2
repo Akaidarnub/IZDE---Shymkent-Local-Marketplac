@@ -567,3 +567,167 @@ img {
 <!-- 2-БӨЛІМ ОСЫ ЖЕРДЕН БАСТАЛАДЫ -->
 
 <section class="section active" id="home">
+      Жеткізу сұранысын жіберу
+    </button>
+
+    <button class="btn btn-light" type="button"
+      onclick="openMap()" style="margin-top:10px">
+      Картадан қарау
+    </button>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Менің жеткізу сұраныстарым</h3>
+    <div id="deliveryRequests"></div>
+  </div>
+</section>
+
+
+<!-- =========================================
+     16. БАСҚАРУ ОРТАЛЫҒЫ
+========================================= -->
+
+<section class="section" id="admin">
+  <h2 class="section-title">IZDE басқару орталығы</h2>
+
+  <p class="section-description">
+    Платформаның демо деректерін басқару бөлімі.
+  </p>
+
+  <div class="card">
+    <h3>Әкімшіге кіру</h3>
+
+    <div class="field">
+      <label for="adminKey">Әкімші құпиясөзі</label>
+      <input
+        id="adminKey"
+        type="password"
+        placeholder="Құпиясөзді енгізіңіз"
+      >
+    </div>
+
+    <button class="btn" type="button"
+      onclick="adminLogin()" style="margin-top:12px">
+      Кіру
+    </button>
+
+    <p class="muted small">
+      Ескерту: браузер ішіндегі демо құпиясөз нақты серверлік
+      қауіпсіздік болып саналмайды.
+    </p>
+  </div>
+
+  <div id="adminPanel" class="hidden">
+
+    <h3 style="margin-top:20px">Жалпы көрсеткіштер</h3>
+
+    <div class="stats">
+      <div class="stat">
+        <strong id="adminProductCount">0</strong>
+        <span>Тауарлар</span>
+      </div>
+
+      <div class="stat">
+        <strong id="adminOrderCount">0</strong>
+        <span>Тапсырыстар</span>
+      </div>
+
+      <div class="stat">
+        <strong id="adminSellerCount">0</strong>
+        <span>Сатушылар</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Тапсырыстарды басқару</h3>
+      <div id="adminOrders"></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Кәсіпкерлер өтінімдері</h3>
+      <div id="adminSellers"></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Демо деректер</h3>
+
+      <button class="btn btn-light"
+        type="button" onclick="exportData()">
+        Деректерді экспорттау
+      </button>
+
+      <button class="btn btn-danger"
+        type="button" onclick="clearDemo()">
+        Демо деректерді тазалау
+      </button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- =========================================
+     17. ҚАУІПСІЗДІК
+========================================= -->
+
+<section class="section" id="security">
+  <h2 class="section-title">IZDE қауіпсіздік орталығы</h2>
+
+  <p class="section-description">
+    Платформаны іске қосу алдындағы қауіпсіздік талаптарының
+    демо бақылау тізімі.
+  </p>
+
+  <div class="notice">
+    Бұл тізім қауіпсіздік тексерісін ұйымдастыруға көмектеседі.
+    Белгі қою нақты техникалық қорғаныстың іске қосылғанын білдірмейді.
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Қауіпсіздік талаптары</h3>
+    <div id="securityChecklist"></div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Маңызды ескерту</h3>
+    <ul>
+      <li>Нақты пайдаланушы тіркеуі серверде қорғалуы керек.</li>
+      <li>Құпиясөздер қауіпсіз хэшпен сақталуы керек.</li>
+      <li>Төлем деректері браузерде сақталмауы керек.</li>
+      <li>Әкімші рұқсаттары сервер арқылы тексерілуі керек.</li>
+      <li>Жеке деректерді қорғау талаптары орындалуы керек.</li>
+      <li>Деректердің резервтік көшірмесі болуы керек.</li>
+      <li>Қауіпсіздік осалдықтары жүйелі тексерілуі керек.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+
+<!-- =========================================
+     18. ТӨМЕНГІ АҚПАРАТ
+========================================= -->
+
+<footer class="footer">
+  <div class="container">
+    <h3 style="color:var(--green)">IZDE</h3>
+
+    <p>
+      Қазақстанға арналған бірыңғай цифрлық платформа.
+    </p>
+
+    <p>
+      Тауарлар • Қызметтер • Бизнес • Жеткізу • Ақпарат
+    </p>
+
+    <p class="small">
+      © 2026 IZDE. Барлық құқықтар қорғалған.
+    </p>
+
+    <p class="small">
+      Демо нұсқа. Нақты қызметтерді іске қосу үшін серверлік
+      инфрақұрылым мен тиісті интеграциялар қажет.
+    </p>
+  </div>
+</footer>
