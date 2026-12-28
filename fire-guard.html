@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="kk">
 <head>
@@ -9,64 +8,138 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#091914;color:#eafff5;font-family:Arial,sans-serif}
-header{padding:16px;background:#0d251d;border-bottom:1px solid #1c4938;position:sticky;top:0;z-index:10}
-.header-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.logo{font-size:20px;font-weight:bold;color:#23d69a}
-.subtitle{font-size:12px;color:#9ab9aa;margin-top:5px}
-button{border:0;border-radius:10px;padding:12px;background:#087f62;color:white;font-weight:bold;cursor:pointer}
-button:active{opacity:.8}
-button:disabled{opacity:.5;cursor:not-allowed}
-.container{max-width:900px;margin:auto;padding:14px}
-.status{padding:17px;border-radius:15px;background:#123c2d;border:1px solid #1d7753;margin-bottom:15px}
-.status.danger{background:#501b1b;border-color:#ff4444;animation:pulse 1.3s infinite}
-.status.warning{background:#493b13;border-color:#d6a52c}
-.status h2{margin:0 0 8px;font-size:20px}
-.status p{margin:0;color:#c3dfd1;font-size:13px}
-@keyframes pulse{50%{opacity:.65}}
-.section-title{font-size:17px;margin:22px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.card,.panel{background:#10271e;border:1px solid #244b39;border-radius:13px;padding:14px}
-.card .icon{font-size:26px}
-.card h3{margin:9px 0 5px;font-size:15px}
-.card p{color:#9ab9aa;font-size:12px;margin:0;line-height:1.5}
-.value{font-size:19px;font-weight:bold;margin-top:9px}
-.green{color:#36e6a2}
-.red{color:#ff5a5a}
-.yellow{color:#ffd45c}
-.panel{margin-top:12px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #244536;font-size:13px}
-.row:last-child{border-bottom:0}
-.badge{font-size:11px;padding:5px 8px;border-radius:20px;background:#174a35;color:#58e9a9;white-space:nowrap}
-.badge.red{background:#651d1d;color:#ffaaaa}
-.badge.yellow{background:#574516;color:#ffe08b}
-input,select{width:100%;padding:12px;margin:7px 0;background:#091914;color:white;border:1px solid #315b45;border-radius:9px;outline:none}
-input:focus,select:focus{border-color:#23d69a}
-label{font-size:12px;color:#b9d5c8;display:block;margin-top:9px}
-.full{width:100%;margin-top:9px}
-.event{border-left:3px solid #20d891;padding:10px 12px;margin:9px 0;background:#142e23;border-radius:5px;font-size:12px}
-.event.danger{border-color:#ff4949}
-.event.warning{border-color:#e5b63f}
-.small{font-size:12px;color:#9ab9aa;line-height:1.5}
-.sensor{padding:13px;background:#142e23;border:1px solid #315b45;border-radius:11px;margin:9px 0}
-.sensor-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.sensor-name{font-weight:bold;font-size:14px}
-.sensor-info{font-size:12px;color:#9ab9aa;margin-top:8px;line-height:1.6}
-.sensor-actions{display:flex;gap:7px;margin-top:10px}
-.sensor-actions button{flex:1;font-size:11px;padding:9px 5px}
-.member{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #244536;font-size:13px}
-.member:last-child{border:0}
-.nav{display:flex;gap:7px;overflow-x:auto;padding:5px 0 12px}
-.nav button{white-space:nowrap;font-size:11px;padding:10px}
-.nav button.active{background:#23a77c}
-.tab{display:none}
-.tab.active{display:block}
-.empty{text-align:center;padding:20px;color:#9ab9aa;font-size:13px}
-footer{text-align:center;padding:25px 10px;color:#729384;font-size:11px}
-.notice{padding:11px;border:1px solid #715b25;background:#302913;border-radius:10px;color:#ffe08b;font-size:12px;line-height:1.5;margin-top:12px}
-@media(max-width:360px){
-.grid{grid-template-columns:1fr}
-.sensor-top{align-items:flex-start;flex-direction:column}
+body{
+  margin:0;
+  background:#091914;
+  color:#eafff5;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:16px;
+  background:#0d251d;
+  border-bottom:1px solid #1b4938;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.logo{font-size:19px;font-weight:bold;color:#36d99a}
+.logo small{display:block;font-size:10px;color:#a4c9b8;margin-top:4px}
+.back{
+  background:#087f62;
+  color:white;
+  text-decoration:none;
+  padding:10px 14px;
+  border-radius:9px;
+  font-size:13px;
+}
+main{padding:15px;max-width:900px;margin:auto}
+h2{font-size:20px;margin:8px 0 15px}
+h3{font-size:16px;margin:0 0 12px}
+.muted{color:#9db8aa;font-size:13px;line-height:1.5}
+.status{
+  padding:16px;
+  border-radius:14px;
+  background:#123528;
+  border:1px solid #226548;
+  margin-bottom:14px;
+}
+.status strong{font-size:18px;color:#ffd36a}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.card{
+  background:#10271e;
+  border:1px solid #214b38;
+  border-radius:13px;
+  padding:14px;
+  margin-bottom:12px;
+}
+.card .number{font-size:23px;font-weight:bold;margin:8px 0;color:#40d99b}
+.card .name{font-size:13px;color:#b8d2c4}
+.nav{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin:15px 0 20px;
+}
+.nav button{
+  border:1px solid #24513d;
+  border-radius:10px;
+  background:#10271e;
+  color:#cce8d9;
+  padding:12px 5px;
+  font-size:12px;
+  cursor:pointer;
+}
+.nav button.active{
+  background:#087f62;
+  border-color:#20c995;
+  color:white;
+}
+.page{display:none}
+.page.active{display:block}
+input,select{
+  width:100%;
+  padding:12px;
+  margin:6px 0 12px;
+  background:#091914;
+  border:1px solid #315d48;
+  border-radius:9px;
+  color:white;
+  font-size:14px;
+}
+label{font-size:13px;color:#b8d2c4}
+.action{
+  width:100%;
+  padding:12px;
+  background:#087f62;
+  border:0;
+  color:white;
+  border-radius:9px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 0;
+}
+.secondary{background:#244536}
+.danger{background:#a53636}
+.item{
+  background:#0b2018;
+  border:1px solid #244b38;
+  border-radius:10px;
+  padding:12px;
+  margin:9px 0;
+  font-size:14px;
+}
+.item small{display:block;color:#9db8aa;margin-top:5px}
+.tag{
+  display:inline-block;
+  padding:4px 8px;
+  border-radius:6px;
+  background:#244536;
+  color:#baf4d5;
+  font-size:11px;
+}
+.notice{
+  background:#302a17;
+  border:1px solid #69552b;
+  color:#f5dda0;
+  padding:12px;
+  border-radius:10px;
+  font-size:12px;
+  line-height:1.5;
+  margin:12px 0;
+}
+footer{
+  text-align:center;
+  padding:20px;
+  color:#759687;
+  font-size:11px;
+}
+@media(max-width:380px){
+  .nav{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -74,575 +147,507 @@ footer{text-align:center;padding:25px 10px;color:#729384;font-size:11px}
 <body>
 
 <header>
-<div class="header-row">
-<div>
-<div class="logo">🛡️ IZDE FIRE GUARD</div>
-<div class="subtitle">Үй және отбасы қауіпсіздігі жүйесі</div>
-</div>
-<button onclick="location.href='./index.html'">← IZDE</button>
-</div>
+  <div class="logo">
+    IZDE FIRE GUARD
+    <small>ҮЙ ҚАУІПСІЗДІГІ ЖҮЙЕСІ</small>
+  </div>
+  <a class="back" href="./index.html">IZDE ←</a>
 </header>
 
-<main class="container">
+<main>
 
-<div id="mainStatus" class="status">
-<h2 id="statusTitle">🟢 ҮЙ ҚАУІПСІЗ</h2>
-<p id="statusText">Демонстрациялық жүйе іске қосылды. Нақты датчиктерге қосылмаған.</p>
+<div class="status">
+  <strong>DEMO РЕЖИМІ</strong>
+  <p class="muted">
+    Жүйе интерфейсі дайындалу үстінде.
+    Нақты датчиктер мен төтенше қызметтерге байланыс әлі қосылмаған.
+  </p>
 </div>
 
 <div class="nav">
-<button class="active" onclick="openTab('home',this)">🏠 Басты бет</button>
-<button onclick="openTab('sensors',this)">📡 Датчиктер</button>
-<button onclick="openTab('family',this)">👨‍👩‍👧 Отбасы</button>
-<button onclick="openTab('control',this)">⚙️ Басқару</button>
-<button onclick="openTab('history',this)">📋 Тарих</button>
+  <button class="active" onclick="showPage('home',this)">🏠 Басты бет</button>
+  <button onclick="showPage('house',this)">🏡 Үй кабинеті</button>
+  <button onclick="showPage('sensors',this)">📡 Датчиктер</button>
+  <button onclick="showPage('family',this)">👨‍👩‍👧 Отбасы</button>
+  <button onclick="showPage('history',this)">📋 Тарих</button>
+  <button onclick="showPage('settings',this)">⚙️ Баптаулар</button>
 </div>
 
 <!-- БАСТЫ БЕТ -->
-<div class="tab active" id="home">
+<section class="page active" id="home">
+  <h2>Басты бет</h2>
 
-<div class="section-title">📊 Қауіпсіздік көрсеткіштері</div>
+  <div class="card">
+    <h3>Үй қауіпсіздігінің жағдайы</h3>
+    <div class="number" id="mainStatus">ДЕМО</div>
+    <p class="muted" id="mainMessage">
+      Нақты қауіпсіздік жағдайын анықтау үшін датчиктер қажет.
+    </p>
+  </div>
 
-<div class="grid">
-<div class="card">
-<div class="icon">🔥</div>
-<h3>Өрт датчигі</h3>
-<p>Өрт дабылының күйі</p>
-<div class="value green" id="fireValue">Қалыпты</div>
-</div>
+  <div class="grid">
+    <div class="card">
+      <div class="name">Тіркелген датчиктер</div>
+      <div class="number" id="sensorCount">0</div>
+    </div>
+    <div class="card">
+      <div class="name">Отбасы мүшелері</div>
+      <div class="number" id="familyCount">0</div>
+    </div>
+    <div class="card">
+      <div class="name">Оқиғалар саны</div>
+      <div class="number" id="eventCount">0</div>
+    </div>
+    <div class="card">
+      <div class="name">Жүйе режимі</div>
+      <div class="number" style="font-size:17px">DEMO</div>
+    </div>
+  </div>
 
-<div class="card">
-<div class="icon">💨</div>
-<h3>Түтін датчигі</h3>
-<p>Түтін деңгейі</p>
-<div class="value green" id="smokeValue">Қалыпты</div>
-</div>
+  <div class="card">
+    <h3>Демо тексеру</h3>
+    <p class="muted">Төмендегі батырмалар тек оқиға тарихын тексеруге арналған.</p>
+    <button class="action danger" onclick="testEvent('Өрт қаупі')">🔥 Өрт дабылын тексеру</button>
+    <button class="action danger" onclick="testEvent('Түтін анықталды')">💨 Түтін дабылын тексеру</button>
+    <button class="action danger" onclick="testEvent('Газ қаупі')">☢️ Газ дабылын тексеру</button>
+    <button class="action secondary" onclick="testEvent('Температура жоғарылады')">🌡 Температура ескертуі</button>
+  </div>
 
-<div class="card">
-<div class="icon">⚠️</div>
-<h3>Газ датчигі</h3>
-<p>Газдың таралуын бақылау</p>
-<div class="value green" id="gasValue">Қалыпты</div>
-</div>
+  <div class="notice">
+    ЕСКЕРТУ: бұл демо батырмалар өрт сөндіру қызметіне хабарлама жібермейді.
+    Нақты қауіп туындаса, тиісті жедел қызметке өзіңіз хабарласыңыз.
+  </div>
+</section>
 
-<div class="card">
-<div class="icon">🌡️</div>
-<h3>Температура</h3>
-<p>Үй ішіндегі температура</p>
-<div class="value" id="temperatureValue">24°C</div>
-</div>
-</div>
+<!-- ҮЙ КАБИНЕТІ -->
+<section class="page" id="house">
+  <h2>Үй кабинеті</h2>
 
-<div class="section-title">🏠 Үй туралы мәлімет</div>
-<div class="panel">
-<div class="row"><span>Үй атауы</span><strong id="houseName">Менің үйім</strong></div>
-<div class="row"><span>Аудан</span><strong id="districtName">Анықталмаған</strong></div>
-<div class="row"><span>Тіркелген датчиктер</span><strong id="sensorCount">0</strong></div>
-<div class="row"><span>Отбасы мүшелері</span><strong id="memberCount">0</strong></div>
-<div class="row"><span>Соңғы тексеріс</span><strong id="lastCheck">--:--</strong></div>
-</div>
+  <div class="card">
+    <h3>Үй туралы ақпарат</h3>
 
-<div class="section-title">🚒 Өрт сөндіру қызметі</div>
-<div class="panel">
-<div class="row"><span>Қала</span><strong>Шымкент</strong></div>
-<div class="row"><span>Қызмет көрсету аймағы</span><strong id="districtDisplay">Анықталмаған</strong></div>
-<div class="row"><span>Өрт сөндіру бөлімі</span><span class="badge yellow">Қосылмаған</span></div>
-<p class="small">Нақты жауапкершілік аймағы мен диспетчерлік байланыс сервер және уәкілетті қызметтер арқылы қосылады.</p>
-</div>
+    <label>Үйдің атауы</label>
+    <input id="houseName" placeholder="Мысалы: Біздің үй">
 
-<div class="notice">
-Бұл — демонстрациялық режим. Қазіргі бет нақты қауіпсіздік жүйесі емес және төтенше қызметтерге хабарлама жібермейді. Қауіп кезінде 112 нөміріне хабарласыңыз.
-</div>
+    <label>Қала</label>
+    <input id="houseCity" placeholder="Шымкент">
 
-</div>
+    <label>Мекенжай</label>
+    <input id="houseAddress" placeholder="Көше, үй нөмірі">
+
+    <label>Үй көлемі (м²)</label>
+    <input id="houseArea" type="number" min="1" placeholder="120">
+
+    <label>Бөлме саны</label>
+    <input id="houseRooms" type="number" min="1" placeholder="4">
+
+    <button class="action" onclick="saveHouse()">Үй мәліметтерін сақтау</button>
+  </div>
+
+  <div class="card">
+    <h3>Үйдің ағымдағы деректері</h3>
+    <div id="houseSummary" class="muted">Үй туралы мәлімет енгізілмеген.</div>
+  </div>
+</section>
 
 <!-- ДАТЧИКТЕР -->
-<div class="tab" id="sensors">
+<section class="page" id="sensors">
+  <h2>Датчиктер кабинеті</h2>
 
-<div class="section-title">📡 Датчиктерді басқару</div>
+  <div class="notice">
+    Датчиктер әзірге нақты қосылмаған. Бұл бөлім болашақ құрылғыларды тіркеуге арналған.
+  </div>
 
-<div class="panel">
-<p class="small">Жаңа датчикті тіркеу үшін төмендегі мәліметтерді толтырыңыз.</p>
+  <div class="card">
+    <h3>Датчик тіркеу</h3>
 
-<label>Датчик атауы</label>
-<input id="sensorName" maxlength="50" placeholder="Мысалы: Ас үй датчигі">
+    <label>Датчик атауы</label>
+    <input id="sensorName" placeholder="Мысалы: Ас үй датчигі">
 
-<label>Датчик түрі</label>
-<select id="sensorType">
-<option value="fire">🔥 Өрт датчигі</option>
-<option value="smoke">💨 Түтін датчигі</option>
-<option value="gas">⚠️ Газ датчигі</option>
-<option value="temperature">🌡️ Температура датчигі</option>
-<option value="combined">🛡️ Кешенді датчик</option>
-</select>
+    <label>Датчик түрі</label>
+    <select id="sensorType">
+      <option value="Өрт датчигі">Өрт датчигі</option>
+      <option value="Түтін датчигі">Түтін датчигі</option>
+      <option value="Газ датчигі">Газ датчигі</option>
+      <option value="Температура датчигі">Температура датчигі</option>
+    </select>
 
-<label>Орналасқан бөлмесі</label>
-<input id="sensorRoom" maxlength="50" placeholder="Мысалы: 2-қабат, 205-бөлме">
+    <label>Орналасқан бөлме</label>
+    <input id="sensorRoom" placeholder="Мысалы: Ас үй">
 
-<label>Құрылғының моделі</label>
-<input id="sensorModel" maxlength="50" placeholder="Мысалы: FG-01">
+    <label>Құрылғы моделі</label>
+    <input id="sensorModel" placeholder="Модель (міндетті емес)">
 
-<button class="full" onclick="addSensor()">＋ Датчикті тіркеу</button>
-</div>
+    <button class="action" onclick="addSensor()">Датчикті тіркеу</button>
+  </div>
 
-<div class="section-title">📋 Тіркелген датчиктер</div>
-<div id="sensorList" class="panel"></div>
-
-<div class="notice">
-Датчиктер бұл кезеңде телефонның жергілікті сақтау жүйесінде тіркеледі. Нақты құрылғыдан сигнал келмейді. Байланыс пен батарея көрсеткіштері демо үшін берілген.
-</div>
-</div>
+  <div class="card">
+    <h3>Тіркелген датчиктер</h3>
+    <div id="sensorList" class="muted">Әзірге датчик тіркелмеген.</div>
+  </div>
+</section>
 
 <!-- ОТБАСЫ -->
-<div class="tab" id="family">
+<section class="page" id="family">
+  <h2>Отбасы кабинеті</h2>
 
-<div class="section-title">👨‍👩‍👧‍👦 Отбасы кабинеті</div>
+  <div class="card">
+    <h3>Отбасы мүшесін қосу</h3>
 
-<div class="panel">
-<p class="small">Үй қауіпсіздігі туралы ақпарат алатын отбасы мүшелерін тіркеу.</p>
+    <label>Аты-жөні</label>
+    <input id="memberName" placeholder="Аты-жөні">
 
-<label>Аты-жөні</label>
-<input id="memberName" maxlength="60" placeholder="Аты-жөні">
+    <label>Отбасындағы рөлі</label>
+    <select id="memberRole">
+      <option>Әке</option>
+      <option>Ана</option>
+      <option>Бала</option>
+      <option>Басқа</option>
+    </select>
 
-<label>Отбасындағы рөлі</label>
-<select id="memberRole">
-<option>Үй иесі</option>
-<option>Әкесі</option>
-<option>Анасы</option>
-<option>Баласы</option>
-<option>Басқа отбасы мүшесі</option>
-</select>
+    <label>Телефон нөмірі</label>
+    <input id="memberPhone" type="tel" placeholder="+7">
 
-<label>Телефон нөмірі</label>
-<input id="memberPhone" type="tel" maxlength="20" placeholder="+7 700 000 00 00">
+    <button class="action" onclick="addMember()">Отбасы мүшесін қосу</button>
+  </div>
 
-<button class="full" onclick="addMember()">＋ Отбасы мүшесін қосу</button>
-</div>
-
-<div class="section-title">Тіркелген адамдар</div>
-<div id="memberList" class="panel"></div>
-
-<div class="notice">
-Телефон нөмірлері әзірге осы құрылғыда ғана сақталады. SMS, Push-хабарлама және басқа отбасы телефондарына хабар жіберу үшін сервер мен қауіпсіз авторизация қажет.
-</div>
-</div>
-
-<!-- БАСҚАРУ -->
-<div class="tab" id="control">
-
-<div class="section-title">⚙️ Үйді баптау</div>
-
-<div class="panel">
-<label>Үй атауы</label>
-<input id="houseInput" maxlength="60" placeholder="Менің үйім">
-
-<label>Аудан немесе шағынаудан</label>
-<input id="districtInput" maxlength="60" placeholder="Мысалы: Қаратау ауданы">
-
-<button class="full" onclick="saveSettings()">💾 Мәліметтерді сақтау</button>
-</div>
-
-<div class="section-title">🧪 Демо сынақ орталығы</div>
-
-<div class="panel">
-<p class="small">Төмендегі батырмалар интерфейстегі дабыл жағдайларын ғана көрсетеді.</p>
-
-<button class="full" onclick="simulateDanger('fire')">🔥 Өрт дабылын сынау</button>
-<button class="full" onclick="simulateDanger('smoke')">💨 Түтін дабылын сынау</button>
-<button class="full" onclick="simulateDanger('gas')">⚠️ Газ дабылын сынау</button>
-<button class="full" onclick="simulateDanger('temperature')">🌡️ Температура дабылын сынау</button>
-<button class="full" style="background:#315342" onclick="resetDemo()">🟢 Қалыпты жағдайға қайтару</button>
-</div>
-
-<div class="section-title">🔧 Жүйе ақпараты</div>
-<div class="panel">
-<div class="row"><span>Қосымша нұсқасы</span><strong>1.1 DEMO</strong></div>
-<div class="row"><span>Деректер сақтау орны</span><strong>LocalStorage</strong></div>
-<div class="row"><span>Сервер байланысы</span><span class="badge yellow">Қосылмаған</span></div>
-<div class="row"><span>Нақты датчик байланысы</span><span class="badge yellow">Қосылмаған</span></div>
-</div>
-
-</div>
+  <div class="card">
+    <h3>Отбасы мүшелері</h3>
+    <div id="familyList" class="muted">Әзірге отбасы мүшелері қосылмаған.</div>
+  </div>
+</section>
 
 <!-- ТАРИХ -->
-<div class="tab" id="history">
+<section class="page" id="history">
+  <h2>Оқиғалар тарихы</h2>
 
-<div class="section-title">📋 Оқиғалар тарихы</div>
-<div class="panel" id="eventHistory"></div>
-<button class="full" style="background:#315342" onclick="clearHistory()">Тарихты тазалау</button>
+  <div class="card">
+    <h3>Жүйедегі оқиғалар</h3>
+    <div id="historyList" class="muted">Әзірге оқиға жоқ.</div>
+    <button class="action secondary" onclick="clearHistory()">Тарихты тазалау</button>
+  </div>
+</section>
 
-</div>
+<!-- БАПТАУЛАР -->
+<section class="page" id="settings">
+  <h2>Жүйе баптаулары</h2>
+
+  <div class="card">
+    <h3>Қолданба туралы</h3>
+    <p class="muted">Атауы: IZDE FIRE GUARD</p>
+    <p class="muted">Нұсқасы: 1.0 DEMO</p>
+    <p class="muted">Негізгі қолданба: IZDE</p>
+    <p class="muted">Деректер: осы құрылғыдағы localStorage</p>
+  </div>
+
+  <div class="card">
+    <h3>Деректерді басқару</h3>
+    <button class="action secondary" onclick="exportData()">Деректерді жүктеп алу</button>
+    <button class="action danger" onclick="resetDemo()">Демо деректерді толық тазалау</button>
+  </div>
+
+  <div class="notice">
+    Қазіргі нұсқа интернет арқылы серверге дерек жібермейді.
+    Деректер тек осы браузерде сақталады.
+  </div>
+</section>
 
 </main>
 
 <footer>
-IZDE FIRE GUARD © 2026<br>
-Үй және отбасы қауіпсіздігі жүйесі
+  IZDE FIRE GUARD © 2026
+  <br>Үй қауіпсіздігіне арналған жоба
 </footer>
 
 <script>
-"use strict";
-
-const $ = id => document.getElementById(id);
-
-const KEYS = {
- events:"izde_fire_events",
- settings:"izde_fire_settings",
- sensors:"izde_fire_sensors",
- members:"izde_fire_members"
+const STORAGE = {
+  house: "izde_fg_house_v1",
+  sensors: "izde_fg_sensors_v1",
+  family: "izde_fg_family_v1",
+  history: "izde_fg_history_v1"
 };
 
-function readData(key, fallback) {
- try {
-  const data = JSON.parse(localStorage.getItem(key));
-  return data === null ? fallback : data;
- } catch(e) {
-  return fallback;
- }
+function readData(key, fallback){
+  try{
+    const value = JSON.parse(localStorage.getItem(key));
+    return value === null ? fallback : value;
+  }catch(error){
+    return fallback;
+  }
 }
 
-let events = readData(KEYS.events, []);
-let settings = readData(KEYS.settings, {});
-let sensors = readData(KEYS.sensors, []);
-let members = readData(KEYS.members, []);
-
-if (!Array.isArray(events)) events = [];
-if (!Array.isArray(sensors)) sensors = [];
-if (!Array.isArray(members)) members = [];
-if (!settings || typeof settings !== "object" || Array.isArray(settings)) settings = {};
-
-let currentAlarm = "normal";
-
-function store(key, data) {
- try {
-  localStorage.setItem(key, JSON.stringify(data));
-  return true;
- } catch(e) {
-  alert("Сақтау мүмкін болмады. Телефон жадын тексеріңіз.");
-  return false;
- }
+function saveData(key, value){
+  localStorage.setItem(key, JSON.stringify(value));
 }
 
-function openTab(id, button) {
- document.querySelectorAll(".tab").forEach(tab => {
-  tab.classList.remove("active");
- });
- document.querySelectorAll(".nav button").forEach(btn => {
-  btn.classList.remove("active");
- });
- $(id).classList.add("active");
- if (button) button.classList.add("active");
+let house = readData(STORAGE.house, {});
+let sensors = readData(STORAGE.sensors, []);
+let family = readData(STORAGE.family, []);
+let history = readData(STORAGE.history, []);
+
+function showPage(page, button){
+  document.querySelectorAll(".page").forEach(el=>{
+    el.classList.remove("active");
+  });
+
+  document.querySelectorAll(".nav button").forEach(el=>{
+    el.classList.remove("active");
+  });
+
+  document.getElementById(page).classList.add("active");
+
+  if(button) button.classList.add("active");
+
+  renderAll();
 }
 
-function escapeHTML(value) {
- return String(value).replace(/[&<>"']/g, char => ({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- })[char]);
+function saveHouse(){
+  house = {
+    name: document.getElementById("houseName").value.trim(),
+    city: document.getElementById("houseCity").value.trim(),
+    address: document.getElementById("houseAddress").value.trim(),
+    area: document.getElementById("houseArea").value,
+    rooms: document.getElementById("houseRooms").value
+  };
+
+  saveData(STORAGE.house, house);
+  renderAll();
+  alert("Үй мәліметтері сақталды.");
 }
 
-function addEvent(message, type="normal") {
- events.unshift({
-  message,
-  type,
-  time:new Date().toLocaleString("kk-KZ")
- });
+function addSensor(){
+  const name = document.getElementById("sensorName").value.trim();
+  const type = document.getElementById("sensorType").value;
+  const room = document.getElementById("sensorRoom").value.trim();
+  const model = document.getElementById("sensorModel").value.trim();
 
- events = events.slice(0,100);
- store(KEYS.events,events);
- renderEvents();
+  if(!name || !room){
+    alert("Датчик атауы мен бөлмені енгізіңіз.");
+    return;
+  }
+
+  sensors.push({
+    id: "FG-" + Date.now().toString().slice(-8),
+    name,
+    type,
+    room,
+    model,
+    status: "Тіркелген (демо)"
+  });
+
+  saveData(STORAGE.sensors, sensors);
+
+  document.getElementById("sensorName").value = "";
+  document.getElementById("sensorRoom").value = "";
+  document.getElementById("sensorModel").value = "";
+
+  renderAll();
 }
 
-function renderEvents() {
- const box = $("eventHistory");
+function deleteSensor(id){
+  if(!confirm("Осы датчикті тізімнен өшіресіз бе?")) return;
 
- if (!events.length) {
-  box.innerHTML = '<p class="empty">Әзірге оқиға тіркелмеген.</p>';
-  return;
- }
-
- box.innerHTML = events.map(e => {
-  const type = ["danger","warning"].includes(e.type) ? e.type : "";
-  return `
-   <div class="event ${type}">
-    <strong>${escapeHTML(e.message)}</strong>
-    <br>
-    <span class="small">${escapeHTML(e.time)}</span>
-   </div>`;
- }).join("");
+  sensors = sensors.filter(item=>item.id !== id);
+  saveData(STORAGE.sensors, sensors);
+  renderAll();
 }
 
-function saveSettings() {
- settings.house = $("houseInput").value.trim() || "Менің үйім";
- settings.district = $("districtInput").value.trim() || "Анықталмаған";
+function addMember(){
+  const name = document.getElementById("memberName").value.trim();
+  const role = document.getElementById("memberRole").value;
+  const phone = document.getElementById("memberPhone").value.trim();
 
- if (!store(KEYS.settings,settings)) return;
+  if(!name){
+    alert("Аты-жөнін енгізіңіз.");
+    return;
+  }
 
- loadSettings();
- addEvent("Үй мәліметтері сақталды");
- alert("Мәліметтер сақталды!");
+  family.push({
+    id: "FM-" + Date.now().toString().slice(-8),
+    name,
+    role,
+    phone
+  });
+
+  saveData(STORAGE.family, family);
+
+  document.getElementById("memberName").value = "";
+  document.getElementById("memberPhone").value = "";
+
+  renderAll();
 }
 
-function loadSettings() {
- $("houseName").textContent = settings.house || "Менің үйім";
- $("districtName").textContent = settings.district || "Анықталмаған";
- $("districtDisplay").textContent = settings.district || "Анықталмаған";
- $("houseInput").value = settings.house || "";
- $("districtInput").value = settings.district || "";
+function deleteMember(id){
+  if(!confirm("Отбасы мүшесін өшіресіз бе?")) return;
+
+  family = family.filter(item=>item.id !== id);
+  saveData(STORAGE.family, family);
+  renderAll();
 }
 
-function addSensor() {
- const name = $("sensorName").value.trim();
- const room = $("sensorRoom").value.trim();
- const type = $("sensorType").value;
- const model = $("sensorModel").value.trim();
+function testEvent(type){
+  const event = {
+    id: Date.now(),
+    type,
+    time: new Date().toLocaleString("kk-KZ"),
+    mode: "ДЕМО"
+  };
 
- if (!name || !room) {
-  alert("Датчик атауы мен орналасқан бөлмесін толтырыңыз.");
-  return;
- }
+  history.unshift(event);
+  saveData(STORAGE.history, history);
 
- const id = "FG-" + Date.now().toString().slice(-9);
-
- sensors.push({
-  id,
-  name,
-  room,
-  type,
-  model:model || "Көрсетілмеген",
-  status:"demo",
-  battery:100,
-  created:new Date().toLocaleString("kk-KZ")
- });
-
- if (!store(KEYS.sensors,sensors)) {
-  sensors.pop();
-  return;
- }
-
- $("sensorName").value = "";
- $("sensorRoom").value = "";
- $("sensorModel").value = "";
-
- renderSensors();
- updateCounts();
- addEvent("Жаңа датчик тіркелді: " + name);
- alert("Датчик тіркелді. ID: " + id);
+  alert("Демо оқиға тарихқа қосылды: " + type);
+  renderAll();
 }
 
-function renderSensors() {
- const box = $("sensorList");
+function clearHistory(){
+  if(!confirm("Оқиғалар тарихын тазалайсыз ба?")) return;
 
- if (!sensors.length) {
-  box.innerHTML = '<p class="empty">Әзірге датчик тіркелмеген.</p>';
-  return;
- }
-
- box.innerHTML = sensors.map((s,index) => `
-  <div class="sensor">
-   <div class="sensor-top">
-    <div class="sensor-name">${escapeHTML(s.name)}</div>
-    <span class="badge yellow">Демо режим</span>
-   </div>
-   <div class="sensor-info">
-    ID: ${escapeHTML(s.id)}<br>
-    Бөлме: ${escapeHTML(s.room)}<br>
-    Түрі: ${escapeHTML(sensorTypeName(s.type))}<br>
-    Модель: ${escapeHTML(s.model)}<br>
-    Батарея: ${Number(s.battery) || 0}%
-   </div>
-   <div class="sensor-actions">
-    <button style="background:#315342" onclick="testSensor(${index})">Сынау</button>
-    <button style="background:#873333" onclick="deleteSensor(${index})">Жою</button>
-   </div>
-  </div>
- `).join("");
+  history = [];
+  saveData(STORAGE.history, history);
+  renderAll();
 }
 
-function sensorTypeName(type) {
- const names = {
-  fire:"Өрт",
-  smoke:"Түтін",
-  gas:"Газ",
-  temperature:"Температура",
-  combined:"Кешенді"
- };
- return names[type] || "Белгісіз";
+function renderHouse(){
+  document.getElementById("houseName").value = house.name || "";
+  document.getElementById("houseCity").value = house.city || "";
+  document.getElementById("houseAddress").value = house.address || "";
+  document.getElementById("houseArea").value = house.area || "";
+  document.getElementById("houseRooms").value = house.rooms || "";
+
+  const summary = document.getElementById("houseSummary");
+
+  if(!house.name && !house.city && !house.address){
+    summary.textContent = "Үй туралы мәлімет енгізілмеген.";
+    return;
+  }
+
+  summary.innerHTML = `
+    <b>${escapeHTML(house.name || "Үй")}</b><br>
+    Қала: ${escapeHTML(house.city || "Көрсетілмеген")}<br>
+    Мекенжай: ${escapeHTML(house.address || "Көрсетілмеген")}<br>
+    Көлемі: ${escapeHTML(house.area || "—")} м²<br>
+    Бөлме саны: ${escapeHTML(house.rooms || "—")}
+  `;
 }
 
-function testSensor(index) {
- const s = sensors[index];
- if (!s) return;
+function renderSensors(){
+  const box = document.getElementById("sensorList");
 
- addEvent("ДЕМО: Датчик тексерілді: " + s.name);
- alert("Демо сынағы аяқталды.\nДатчик ID: " + s.id +
- "\nНақты құрылғыдан сигнал алынған жоқ.");
+  if(!sensors.length){
+    box.textContent = "Әзірге датчик тіркелмеген.";
+    return;
+  }
+
+  box.innerHTML = sensors.map(item=>`
+    <div class="item">
+      <b>${escapeHTML(item.name)}</b>
+      <small>Түрі: ${escapeHTML(item.type)}</small>
+      <small>Бөлме: ${escapeHTML(item.room)}</small>
+      <small>Модель: ${escapeHTML(item.model || "Көрсетілмеген")}</small>
+      <small>ID: ${escapeHTML(item.id)}</small>
+      <span class="tag">${escapeHTML(item.status)}</span>
+      <button class="action danger" onclick="deleteSensor('${item.id}')">Өшіру</button>
+    </div>
+  `).join("");
 }
 
-function deleteSensor(index) {
- const s = sensors[index];
- if (!s) return;
+function renderFamily(){
+  const box = document.getElementById("familyList");
 
- if (!confirm(s.name + " датчигін тізімнен жоясыз ба?")) return;
+  if(!family.length){
+    box.textContent = "Әзірге отбасы мүшелері қосылмаған.";
+    return;
+  }
 
- sensors.splice(index,1);
- store(KEYS.sensors,sensors);
- renderSensors();
- updateCounts();
- addEvent("Датчик тізімнен жойылды: " + s.name);
+  box.innerHTML = family.map(item=>`
+    <div class="item">
+      <b>${escapeHTML(item.name)}</b>
+      <small>Рөлі: ${escapeHTML(item.role)}</small>
+      <small>Телефон: ${escapeHTML(item.phone || "Көрсетілмеген")}</small>
+      <button class="action danger" onclick="deleteMember('${item.id}')">Өшіру</button>
+    </div>
+  `).join("");
 }
 
-function addMember() {
- const name = $("memberName").value.trim();
- const role = $("memberRole").value;
- const phone = $("memberPhone").value.trim();
+function renderHistory(){
+  const box = document.getElementById("historyList");
 
- if (!name) {
-  alert("Аты-жөнін енгізіңіз.");
-  return;
- }
+  if(!history.length){
+    box.textContent = "Әзірге оқиға жоқ.";
+    return;
+  }
 
- const member = {
-  id:"FAM-" + Date.now().toString().slice(-8),
-  name,
-  role,
-  phone
- };
-
- members.push(member);
-
- if (!store(KEYS.members,members)) {
-  members.pop();
-  return;
- }
-
- $("memberName").value = "";
- $("memberPhone").value = "";
-
- renderMembers();
- updateCounts();
- addEvent("Отбасы мүшесі қосылды: " + name);
+  box.innerHTML = history.map(item=>`
+    <div class="item">
+      <b>${escapeHTML(item.type)}</b>
+      <small>${escapeHTML(item.time)}</small>
+      <span class="tag">${escapeHTML(item.mode)}</span>
+    </div>
+  `).join("");
 }
 
-function renderMembers() {
- const box = $("memberList");
+function renderAll(){
+  document.getElementById("sensorCount").textContent = sensors.length;
+  document.getElementById("familyCount").textContent = family.length;
+  document.getElementById("eventCount").textContent = history.length;
 
- if (!members.length) {
-  box.innerHTML = '<p class="empty">Отбасы мүшелері тіркелмеген.</p>';
-  return;
- }
-
- box.innerHTML = members.map((m,index) => `
-  <div class="member">
-   <div>
-    <strong>${escapeHTML(m.name)}</strong>
-    <div class="small">${escapeHTML(m.role)}<br>${escapeHTML(m.phone || "Телефон көрсетілмеген")}</div>
-   </div>
-   <button style="background:#873333;padding:8px" onclick="deleteMember(${index})">Жою</button>
-  </div>
- `).join("");
+  renderHouse();
+  renderSensors();
+  renderFamily();
+  renderHistory();
 }
 
-function deleteMember(index) {
- const m = members[index];
- if (!m) return;
-
- if (!confirm(m.name + " тізімнен жойылсын ба?")) return;
-
- members.splice(index,1);
- store(KEYS.members,members);
- renderMembers();
- updateCounts();
- addEvent("Отбасы мүшесі жойылды: " + m.name);
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g, char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
 }
 
-function updateCounts() {
- $("sensorCount").textContent = sensors.length;
- $("memberCount").textContent = members.length;
+function exportData(){
+  const data = {
+    application: "IZDE FIRE GUARD",
+    version: "1.0 DEMO",
+    house,
+    sensors,
+    family,
+    history
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(data,null,2)],
+    {type:"application/json"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "izde-fire-guard-data.json";
+  a.click();
+
+  URL.revokeObjectURL(url);
 }
 
-function setStatus(type,message) {
- const box = $("mainStatus");
- box.className = "status";
+function resetDemo(){
+  if(!confirm("Барлық сақталған демо деректер өшіріледі. Жалғастырасыз ба?")) return;
 
- if (type === "danger") {
-  box.classList.add("danger");
-  $("statusTitle").textContent = "🚨 ҚАУІП АНЫҚТАЛДЫ!";
- } else if (type === "warning") {
-  box.classList.add("warning");
-  $("statusTitle").textContent = "⚠️ ЕСКЕРТУ";
- } else {
-  $("statusTitle").textContent = "🟢 ҮЙ ҚАУІПСІЗ";
- }
+  Object.values(STORAGE).forEach(key=>localStorage.removeItem(key));
 
- $("statusText").textContent = message;
- currentAlarm = type;
+  house = {};
+  sensors = [];
+  family = [];
+  history = [];
+
+  renderAll();
+  alert("Демо деректер тазартылды.");
 }
 
-function setValue(id,text,type) {
- const el = $(id);
- el.textContent = text;
- el.className = "value " + (type || "");
-}
-
-function simulateDanger(type) {
- if (type === "fire") {
-  setValue("fireValue","ҚАУІП!","red");
-  setStatus("danger","ДЕМО: Өрт дабылы іске қосылды!");
-  addEvent("ДЕМО: Өрт дабылы іске қосылды","danger");
- }
- else if (type === "smoke") {
-  setValue("smokeValue","ТҮТІН!","red");
-  setStatus("danger","ДЕМО: Түтін анықталды!");
-  addEvent("ДЕМО: Түтін анықталды","danger");
- }
- else if (type === "gas") {
-  setValue("gasValue","ГАЗ!","red");
-  setStatus("danger","ДЕМО: Газ дабылы іске қосылды!");
-  addEvent("ДЕМО: Газ дабылы іске қосылды","danger");
- }
- else if (type === "temperature") {
-  setValue("temperatureValue","ҚАУІП!","red");
-  setStatus("warning","ДЕМО: Температура қаупі көрсетілді!");
-  addEvent("ДЕМО: Температура ескертуі","warning");
- }
-}
-
-function resetDemo() {
- setValue("fireValue","Қалыпты","green");
- setValue("smokeValue","Қалыпты","green");
- setValue("gasValue","Қалыпты","green");
- setValue("temperatureValue","24°C","");
- setStatus("normal","Демо сынағы аяқталды. Нақты датчиктерге қосылмаған.");
- addEvent("Демо жүйе қалыпты жағдайға қайтарылды");
-}
-
-function clearHistory() {
- if (!confirm("Оқиғалар тарихын тазалайсыз ба?")) return;
- events = [];
- store(KEYS.events,events);
- renderEvents();
-}
-
-function updateTime() {
- $("lastCheck").textContent = new Date().toLocaleTimeString("kk-KZ");
-}
-
-function initialize() {
- loadSettings();
- renderEvents();
- renderSensors();
- renderMembers();
- updateCounts();
- updateTime();
-}
-
-initialize();
-setInterval(updateTime,30000);
-
+renderAll();
 </script>
+
 </body>
 </html>
