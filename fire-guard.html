@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="kk">
 <head>
@@ -7,347 +8,500 @@
 <title>IZDE FIRE GUARD</title>
 
 <style>
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  background:#091914;
-  color:#eafff5;
-  font-family:Arial,sans-serif;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#091914;
+ color:#eafff5;
+ font-family:Arial,sans-serif;
 }
-
-header {
-  padding:20px;
-  background:#0c251d;
-  border-bottom:1px solid #15543e;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+header{
+ padding:16px;
+ background:#0d251c;
+ border-bottom:1px solid #1c4938;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ position:sticky;
+ top:0;
+ z-index:10;
 }
-
-.logo {
-  color:#13d69a;
-  font-size:21px;
-  font-weight:bold;
+.logo{font-size:19px;font-weight:bold}
+button,input,select{
+ font:inherit;
 }
-
-.container {
-  max-width:850px;
-  margin:auto;
-  padding:16px;
+button{
+ border:0;
+ border-radius:10px;
+ padding:11px 14px;
+ cursor:pointer;
+ background:#087f62;
+ color:white;
 }
-
-h2 { font-size:20px; }
-
-.status {
-  background:#103b2c;
-  border:1px solid #087f62;
-  padding:18px;
-  border-radius:16px;
-  margin-bottom:16px;
+button:active{transform:scale(.98)}
+.back{background:#244b3b}
+main{max-width:1100px;margin:auto;padding:15px}
+.panel{
+ background:#10291f;
+ border:1px solid #23523e;
+ border-radius:15px;
+ padding:15px;
+ margin-bottom:15px;
 }
-
-.status h2 {
-  color:#19e6a1;
-  margin:0 0 8px;
+h2{font-size:19px;margin:0 0 13px}
+h3{font-size:16px;margin:0 0 8px}
+p{color:#b9d6c7;line-height:1.5}
+.small{font-size:12px;color:#9ab9a8}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:10px;
 }
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
+.card{
+ background:#17382a;
+ border:1px solid #2c6047;
+ border-radius:13px;
+ padding:13px;
+ min-width:0;
 }
-
-.card {
-  background:#102820;
-  border:1px solid #204b3b;
-  border-radius:14px;
-  padding:16px;
-  min-height:115px;
+.value{font-size:22px;font-weight:bold;margin:9px 0}
+.good{color:#48e49a}
+.bad{color:#ff6262}
+.warn{color:#ffc65c}
+.status{
+ padding:13px;
+ border-radius:12px;
+ background:#17442e;
+ color:#8effbd;
+ font-weight:bold;
+ margin-bottom:15px;
 }
-
-.card small { color:#9bb9aa; }
-
-.value {
-  font-size:25px;
-  font-weight:bold;
-  margin-top:12px;
+.status.danger{
+ background:#651f1f;
+ color:#ffb2b2;
+ animation:pulse 1.2s infinite;
 }
-
-.green { color:#19df96; }
-.yellow { color:#ffcc4d; }
-.red { color:#ff5757; }
-
-.section {
-  margin-top:24px;
+@keyframes pulse{50%{opacity:.65}}
+input,select{
+ width:100%;
+ padding:12px;
+ background:#091914;
+ color:white;
+ border:1px solid #38664f;
+ border-radius:9px;
+ margin:6px 0 12px;
 }
-
-button {
-  background:#087f62;
-  color:white;
-  border:0;
-  border-radius:10px;
-  padding:12px 16px;
-  font-weight:bold;
-  cursor:pointer;
+label{font-size:13px;color:#b9d6c7}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{flex:1;min-width:125px}
+.secondary{background:#315340}
+.danger-btn{background:#a52b2b}
+.event{
+ padding:11px;
+ border-bottom:1px solid #28503c;
+ font-size:14px;
 }
-
-button:active { opacity:.7; }
-
-.actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:12px;
+.event:last-child{border:0}
+.tag{
+ display:inline-block;
+ padding:4px 8px;
+ border-radius:20px;
+ font-size:11px;
+ background:#24543b;
+ margin-top:6px;
 }
-
-.item {
-  padding:14px;
-  margin-top:9px;
-  background:#102820;
-  border:1px solid #204b3b;
-  border-radius:12px;
+.tag.red{background:#702828}
+.section-title{margin:22px 0 12px}
+footer{
+ text-align:center;
+ color:#789b88;
+ font-size:12px;
+ padding:20px;
 }
-
-.item span {
-  float:right;
-  color:#19df96;
-}
-
-input {
-  width:100%;
-  padding:13px;
-  margin:8px 0;
-  background:#102820;
-  color:white;
-  border:1px solid #28604a;
-  border-radius:9px;
-}
-
-footer {
-  padding:25px;
-  text-align:center;
-  color:#82a596;
-  font-size:12px;
-}
-
-@media(max-width:420px) {
-  .grid { gap:8px; }
-  .card { padding:12px; }
-}
+.hidden{display:none}
+hr{border:0;border-top:1px solid #28503c;margin:15px 0}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div>
-    <div class="logo">IZDE</div>
-    <small>FIRE GUARD</small>
-  </div>
-  <div>🛡️ Қауіпсіздік</div>
+ <div class="logo">🛡️ IZDE FIRE GUARD</div>
+ <button class="back" onclick="location.href='./index.html'">← IZDE</button>
 </header>
 
-<main class="container">
+<main>
 
-  <h2>Менің үйім</h2>
+<div class="status" id="mainStatus">
+● ЖҮЙЕ ДЕМО РЕЖИМІНДЕ
+</div>
 
-  <div class="status">
-    <h2 id="mainStatus">ҚАЛЫПТЫ ЖАҒДАЙ</h2>
-    <p id="connection">Демонстрациялық режим</p>
-    <small>Үйдегі қауіпсіздік мониторингі</small>
+<div class="panel">
+ <h2>🏠 Үй қауіпсіздігінің жалпы жағдайы</h2>
+ <p>Үйдегі қауіпсіздік көрсеткіштерін осы бөлімнен бақылауға болады.</p>
+ <div class="grid">
+  <div class="card">
+   <div>🔥 Өрт</div>
+   <div class="value good" id="fireStatus">Қауіп жоқ</div>
+   <span class="small">Өрт дабылы</span>
   </div>
-
-  <div class="grid">
-
-    <div class="card">
-      <small>🌡️ Үй температурасы</small>
-      <div class="value" id="temperature">22°C</div>
-      <small id="coldStatus">Қалыпты</small>
-    </div>
-
-    <div class="card">
-      <small>🔥 Түтін датчигі</small>
-      <div class="value green" id="smoke">Қалыпты</div>
-      <small>Түтінді бақылау</small>
-    </div>
-
-    <div class="card">
-      <small>💨 Газ датчигі</small>
-      <div class="value green" id="gas">Қалыпты</div>
-      <small>Газ деңгейін бақылау</small>
-    </div>
-
-    <div class="card">
-      <small>⚠️ CO датчигі</small>
-      <div class="value green" id="co">Қалыпты</div>
-      <small>Иіс газын бақылау</small>
-    </div>
-
-    <div class="card">
-      <small>💧 Ылғалдылық</small>
-      <div class="value" id="humidity">45%</div>
-      <small>Үй ішіндегі ылғалдылық</small>
-    </div>
-
-    <div class="card">
-      <small>🔋 Аккумулятор</small>
-      <div class="value" id="battery">92%</div>
-      <small>Қуат деңгейі</small>
-    </div>
-
+  <div class="card">
+   <div>💨 Түтін</div>
+   <div class="value good" id="smokeStatus">Қауіп жоқ</div>
+   <span class="small">Түтін датчигі</span>
   </div>
+  <div class="card">
+   <div>☠️ Газ</div>
+   <div class="value good" id="gasStatus">Қауіп жоқ</div>
+   <span class="small">Газ датчигі</span>
+  </div>
+  <div class="card">
+   <div>🌡️ Температура</div>
+   <div class="value" id="tempStatus">24°C</div>
+   <span class="small">Температура датчигі</span>
+  </div>
+ </div>
+</div>
 
-  <section class="section">
-    <h2>🏠 Құрылғылар</h2>
-    <div class="item">
-      FIRE GUARD - 001
-      <span id="deviceStatus">Демо</span>
-      <p><small>Құрылғының жағдайы</small></p>
-    </div>
-    <div class="actions">
-      <button onclick="addDevice()">+ Құрылғы қосу</button>
-      <button onclick="checkDevice()">Тексеру</button>
-    </div>
-  </section>
+<div class="panel">
+ <h2>🏡 1. Үй иесінің кабинеті</h2>
+ <label>Үйдің атауы</label>
+ <input id="houseName" placeholder="Мысалы: Менің үйім">
 
-  <section class="section">
-    <h2>👨‍👩‍👧‍👦 Отбасы мүшелері</h2>
-    <div id="family">
-      <div class="item">Әке <span>Иесі</span></div>
-      <div class="item">Ана <span>Демо</span></div>
-    </div>
-    <input id="familyName" placeholder="Отбасы мүшесінің аты">
-    <button onclick="addFamily()">Мүше қосу</button>
-  </section>
+ <label>Қала / аудан</label>
+ <select id="district">
+  <option value="Әл-Фараби ауданы">Әл-Фараби ауданы</option>
+  <option value="Абай ауданы">Абай ауданы</option>
+  <option value="Еңбекші ауданы">Еңбекші ауданы</option>
+  <option value="Қаратау ауданы">Қаратау ауданы</option>
+  <option value="Тұран ауданы">Тұран ауданы</option>
+ </select>
 
-  <section class="section">
-    <h2>🔔 Қауіп туралы хабарламалар</h2>
-    <div id="alerts">
-      <div class="item">
-        Жүйе демонстрациялық режимде жұмыс істеп тұр.
-      </div>
-    </div>
-  </section>
+ <label>Үй көлемі (м²)</label>
+ <input id="houseArea" type="number" min="1" placeholder="Мысалы: 120">
 
-  <section class="section">
-    <h2>📋 Оқиғалар тарихы</h2>
-    <div id="history">
-      <div class="item">Кабинет ашылды</div>
-    </div>
-  </section>
+ <label>Үй иесінің байланыс нөмірі</label>
+ <input id="ownerPhone" type="tel" placeholder="+7 7XX XXX XX XX">
 
-  <section class="section">
-    <h2>🏡 Үй параметрлері</h2>
-    <input id="homeAddress" placeholder="Үй мекенжайы">
-    <button onclick="saveAddress()">Мекенжайды сақтау</button>
-    <div class="item" id="addressResult">
-      Мекенжай енгізілмеген
-    </div>
-  </section>
+ <button onclick="saveSettings()">💾 Мәліметтерді сақтау</button>
+ <p class="small" id="settingsMessage">Мәліметтер осы құрылғыда сақталады.</p>
+</div>
+
+<div class="panel">
+ <h2>📡 2. Датчиктерді басқару</h2>
+ <div class="grid">
+  <div class="card">
+   <h3>🔥 Өрт датчигі</h3>
+   <div class="value" id="sensorFire">Қосылмаған</div>
+   <span class="tag">Демо құрылғы</span>
+  </div>
+  <div class="card">
+   <h3>💨 Түтін датчигі</h3>
+   <div class="value" id="sensorSmoke">Қосылмаған</div>
+   <span class="tag">Демо құрылғы</span>
+  </div>
+  <div class="card">
+   <h3>☠️ Газ датчигі</h3>
+   <div class="value" id="sensorGas">Қосылмаған</div>
+   <span class="tag">Демо құрылғы</span>
+  </div>
+  <div class="card">
+   <h3>🌡️ Температура датчигі</h3>
+   <div class="value" id="sensorTemp">Қосылмаған</div>
+   <span class="tag">Демо құрылғы</span>
+  </div>
+ </div>
+ <hr>
+ <p>Нақты датчиктерді қосу үшін құрылғының байланыс протоколы, сервер және қауіпсіз авторизация қажет.</p>
+ <button class="secondary" onclick="sensorInfo()">Датчик туралы ақпарат</button>
+</div>
+
+<div class="panel">
+ <h2>🚨 3. Қауіп-қатерді тексеру</h2>
+ <p>Төмендегі батырмалар тек жүйені көрсетуге арналған сынақ дабылдарын іске қосады.</p>
+ <div class="actions">
+  <button class="danger-btn" onclick="simulateDanger('fire')">🔥 Өрт сынағы</button>
+  <button class="danger-btn" onclick="simulateDanger('smoke')">💨 Түтін сынағы</button>
+  <button class="danger-btn" onclick="simulateDanger('gas')">☠️ Газ сынағы</button>
+  <button class="secondary" onclick="simulateDanger('temp')">🌡️ Температура сынағы</button>
+ </div>
+ <hr>
+ <div class="actions">
+  <button onclick="resetDemo()">↻ Демо жүйені қалпына келтіру</button>
+ </div>
+</div>
+
+<div class="panel">
+ <h2>👨‍👩‍👧‍👦 4. Отбасы қауіпсіздігі</h2>
+ <p>Үйдегі қауіп туралы отбасы мүшелеріне хабарлау жүйесінің демо бөлімі.</p>
+
+ <label>Отбасы мүшесінің аты</label>
+ <input id="familyName" placeholder="Аты-жөні">
+
+ <label>Телефон нөмірі</label>
+ <input id="familyPhone" type="tel" placeholder="+7 7XX XXX XX XX">
+
+ <button onclick="addFamily()">➕ Отбасы мүшесін қосу</button>
+ <div id="familyList"></div>
+ <p class="small">Бұл нұсқада нақты SMS немесе push-хабарлама жіберілмейді.</p>
+</div>
+
+<div class="panel">
+ <h2>🚒 5. Өрт сөндіру қызметі</h2>
+ <p>Шымкент қаласы бойынша өрт қауіпсіздігі қызметіне арналған бөлім.</p>
+
+ <div class="card">
+  <h3>🚨 Төтенше жағдай</h3>
+  <p>Нақты өрт немесе газ қаупі болса, қауіпсіз жерге шығып, Қазақстандағы 112 немесе өрт сөндіру қызметінің 101 нөміріне хабарласыңыз.</p>
+  <button class="danger-btn" onclick="alert('Бұл демо батырма. Қоңырау автоматты түрде шалынбайды. Нақты төтенше жағдайда 112 немесе 101 нөміріне өзіңіз хабарласыңыз.')">🚨 Төтенше жағдай ақпараты</button>
+ </div>
+
+ <hr>
+ <h3>Қызметтік аймақ</h3>
+ <label>Үй орналасқан аудан</label>
+ <select id="serviceDistrict">
+  <option>Әл-Фараби ауданы</option>
+  <option>Абай ауданы</option>
+  <option>Еңбекші ауданы</option>
+  <option>Қаратау ауданы</option>
+  <option>Тұран ауданы</option>
+ </select>
+ <p class="small">Өрт сөндіру бөлімдерінің нақты мекенжайлары мен қызметтік шекаралары ресми деректермен кейін толтырылады.</p>
+ <button class="secondary" onclick="showServiceArea()">Аймақты таңдау</button>
+ <div id="serviceMessage" class="small"></div>
+</div>
+
+<div class="panel">
+ <h2>🗺️ 6. Қауіпсіздік картасы</h2>
+ <p>Кейін бұл картада датчик орнатылған үйлер, қауіп дабылы түскен мекенжайлар және өрт сөндіру бөлімдерінің қызметтік аймақтары көрсетіледі.</p>
+ <div class="card">
+  <div class="value">📍 Шымкент қаласы</div>
+  <p>Карта әзірге қосылмаған. Нақты карта мен мекенжайларды серверлік жүйе арқылы қосу қажет.</p>
+  <span class="tag">Карта модулі — демо</span>
+ </div>
+</div>
+
+<div class="panel">
+ <h2>🔔 7. Хабарламалар</h2>
+ <div id="notificationList">
+  <div class="event">Жүйе іске қосылды. Демо режимі белсенді.</div>
+ </div>
+</div>
+
+<div class="panel">
+ <h2>📋 8. Оқиғалар тарихы</h2>
+ <div class="actions">
+  <button class="secondary" onclick="renderEvents()">↻ Жаңарту</button>
+  <button class="danger-btn" onclick="clearHistory()">Тарихты тазалау</button>
+ </div>
+ <div id="eventHistory"></div>
+</div>
+
+<div class="panel">
+ <h2>⚙️ 9. Жүйе параметрлері</h2>
+ <div class="card">
+  <h3>Қауіпсіздік ережесі</h3>
+  <p>Демо жүйенің көрсеткіштері нақты өрт немесе газ қауіпсіздігін қамтамасыз етпейді. Нақты датчиктерді сертификатталған құрылғылармен және мамандардың көмегімен орнату керек.</p>
+ </div>
+ <hr>
+ <button class="secondary" onclick="showSystemInfo()">Жүйе туралы</button>
+ <div id="systemInfo" class="small"></div>
+</div>
 
 </main>
 
 <footer>
-  IZDE FIRE GUARD<br>
-  Отбасы қауіпсіздігі — басты мақсатымыз.
+ IZDE FIRE GUARD · 15-БӨЛІМ<br>
+ Қауіпсіздік — басты міндет.
 </footer>
 
 <script>
-"use strict";
+const EVENTS_KEY='izde_fire_events';
+const SETTINGS_KEY='izde_fire_settings';
+const FAMILY_KEY='izde_fire_family';
 
-// DEMO: нақты датчиктерге қосылмаған
+const $=id=>document.getElementById(id);
 
-function addHistory(message) {
-  const history = document.getElementById("history");
-  const item = document.createElement("div");
-  item.className = "item";
-  item.textContent =
-    new Date().toLocaleString("kk-KZ") + " — " + message;
-  history.prepend(item);
+function readStorage(key,fallback){
+ try{
+  const value=JSON.parse(localStorage.getItem(key));
+  return value===null?fallback:value;
+ }catch(e){return fallback}
 }
 
-function addAlert(message) {
-  const alerts = document.getElementById("alerts");
-  const item = document.createElement("div");
-  item.className = "item";
-  item.textContent = message;
-  alerts.prepend(item);
+function saveSettings(){
+ const data={
+  name:$('houseName').value.trim(),
+  district:$('district').value,
+  area:$('houseArea').value,
+  phone:$('ownerPhone').value.trim()
+ };
+ localStorage.setItem(SETTINGS_KEY,JSON.stringify(data));
+ $('settingsMessage').textContent='Мәліметтер сақталды.';
 }
 
-function addFamily() {
-  const input = document.getElementById("familyName");
-  const name = input.value.trim();
-
-  if (!name) {
-    alert("Атын енгізіңіз");
-    return;
-  }
-
-  const item = document.createElement("div");
-  item.className = "item";
-  item.textContent = name + " — шақыру қажет";
-
-  document.getElementById("family").appendChild(item);
-  input.value = "";
-
-  addHistory("Отбасы мүшесі қосылды");
+function loadSettings(){
+ const d=readStorage(SETTINGS_KEY,{});
+ $('houseName').value=d.name||'';
+ $('district').value=d.district||'Әл-Фараби ауданы';
+ $('houseArea').value=d.area||'';
+ $('ownerPhone').value=d.phone||'';
 }
 
-function addDevice() {
-  addAlert("Жаңа құрылғыны тіркеу функциясы әзірленуде.");
-  addHistory("Құрылғы қосу сұралды");
+function getEvents(){
+ return readStorage(EVENTS_KEY,[]);
 }
 
-function checkDevice() {
-  addAlert("Нақты датчик байланысы әлі орнатылмаған.");
-  addHistory("Құрылғы тексерілді");
+function addEvent(title,type='info'){
+ const events=getEvents();
+ events.unshift({
+  title,
+  type,
+  time:new Date().toLocaleString('kk-KZ')
+ });
+ localStorage.setItem(EVENTS_KEY,JSON.stringify(events.slice(0,100)));
+ renderEvents();
+ addNotification(title);
 }
 
-function saveAddress() {
-  const address =
-    document.getElementById("homeAddress").value.trim();
-
-  if (!address) {
-    alert("Мекенжайды енгізіңіз");
-    return;
-  }
-
-  document.getElementById("addressResult").textContent =
-    address;
-
-  addHistory("Үй мекенжайы енгізілді");
+function renderEvents(){
+ const events=getEvents();
+ $('eventHistory').innerHTML=events.length
+ ?events.map(e=>`
+  <div class="event">
+   <strong>${escapeHTML(e.title)}</strong>
+   <div class="small">${escapeHTML(e.time)}</div>
+   <span class="tag ${e.type==='danger'?'red':''}">${e.type==='danger'?'ҚАУІП':'ОҚИҒА'}</span>
+  </div>
+ `).join('')
+ :'<p>Әзірге оқиғалар жоқ.</p>';
 }
 
-// Температура шегінің демонстрациялық мысалы
-function showTemperature(value) {
-  const temperature =
-    document.getElementById("temperature");
-
-  const coldStatus =
-    document.getElementById("coldStatus");
-
-  const mainStatus =
-    document.getElementById("mainStatus");
-
-  temperature.textContent = value + "°C";
-
-  if (value < 10) {
-    temperature.className = "value red";
-    coldStatus.textContent = "Шұғыл суып кету қаупі";
-    mainStatus.textContent = "ТӨМЕН ТЕМПЕРАТУРА";
-  } else if (value < 18) {
-    temperature.className = "value yellow";
-    coldStatus.textContent = "Үй суып бара жатыр";
-    mainStatus.textContent = "ЕСКЕРТУ";
-  } else {
-    temperature.className = "value green";
-    coldStatus.textContent = "Қалыпты";
-    mainStatus.textContent = "ДЕМО ЖАҒДАЙЫ";
-  }
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ }[c]));
 }
 
-addHistory("Демонстрациялық кабинет іске қосылды");
+function addNotification(message){
+ const box=$('notificationList');
+ const div=document.createElement('div');
+ div.className='event';
+ div.textContent='🔔 '+message+' · '+new Date().toLocaleTimeString('kk-KZ');
+ box.prepend(div);
+ while(box.children.length>20)box.lastChild.remove();
+}
+
+function simulateDanger(type){
+ const labels={
+  fire:'ӨРТ ҚАУПІ АНЫҚТАЛДЫ (ДЕМО)',
+  smoke:'ТҮТІН ҚАУПІ АНЫҚТАЛДЫ (ДЕМО)',
+  gas:'ГАЗ ҚАУПІ АНЫҚТАЛДЫ (ДЕМО)',
+  temp:'ЖОҒАРЫ ТЕМПЕРАТУРА (ДЕМО)'
+ };
+
+ $('mainStatus').className='status danger';
+ $('mainStatus').textContent='⚠️ '+labels[type];
+
+ const map={
+  fire:['fireStatus','🔥 Өрт қаупі','sensorFire'],
+  smoke:['smokeStatus','💨 Түтін қаупі','sensorSmoke'],
+  gas:['gasStatus','☠️ Газ қаупі','sensorGas'],
+  temp:['tempStatus','80°C','sensorTemp']
+ };
+
+ const item=map[type];
+ $(item[0]).textContent=item[1];
+ $(item[0]).className='value bad';
+ $(item[2]).textContent='Сынақ сигналы';
+
+ addEvent(labels[type],'danger');
+ alert(labels[type]+'\n\nБұл тек демо сынағы. Нақты датчик сигналы емес.');
+}
+
+function resetDemo(){
+ $('mainStatus').className='status';
+ $('mainStatus').textContent='● ЖҮЙЕ ДЕМО РЕЖИМІНДЕ';
+
+ $('fireStatus').textContent='Қауіп жоқ';
+ $('smokeStatus').textContent='Қауіп жоқ';
+ $('gasStatus').textContent='Қауіп жоқ';
+ $('tempStatus').textContent='24°C';
+
+ ['fireStatus','smokeStatus','gasStatus'].forEach(id=>{
+  $(id).className='value good';
+ });
+
+ ['sensorFire','sensorSmoke','sensorGas','sensorTemp'].forEach(id=>{
+  $(id).textContent='Қосылмаған';
+ });
+
+ addEvent('Демо көрсеткіштері бастапқы күйге қайтарылды.');
+}
+
+function clearHistory(){
+ if(!confirm('Оқиғалар тарихын тазалайсыз ба?'))return;
+ localStorage.setItem(EVENTS_KEY,'[]');
+ renderEvents();
+}
+
+function sensorInfo(){
+ alert('Нақты датчиктерді қосу үшін датчиктің моделі, байланыс протоколы, сервер және құрылғыны тіркеу жүйесі қажет.');
+}
+
+function showServiceArea(){
+ const district=$('serviceDistrict').value;
+ $('serviceMessage').textContent='Таңдалған аймақ: '+district+'. Нақты бөлімге автоматты бағыттау әзірге қосылмаған.';
+}
+
+function addFamily(){
+ const name=$('familyName').value.trim();
+ const phone=$('familyPhone').value.trim();
+ if(!name||!phone){
+  alert('Аты мен телефон нөмірін енгізіңіз.');
+  return;
+ }
+ const list=readStorage(FAMILY_KEY,[]);
+ list.push({name,phone});
+ localStorage.setItem(FAMILY_KEY,JSON.stringify(list));
+ $('familyName').value='';
+ $('familyPhone').value='';
+ renderFamily();
+ addEvent('Отбасы мүшесі қосылды: '+name);
+}
+
+function renderFamily(){
+ const list=readStorage(FAMILY_KEY,[]);
+ $('familyList').innerHTML=list.length
+ ?list.map((p,i)=>`
+  <div class="event">
+   <strong>${escapeHTML(p.name)}</strong>
+   <div class="small">${escapeHTML(p.phone)}</div>
+   <button class="danger-btn" onclick="removeFamily(${i})">Өшіру</button>
+  </div>
+ `).join('')
+ :'<p>Отбасы мүшелері әлі қосылмаған.</p>';
+}
+
+function removeFamily(index){
+ const list=readStorage(FAMILY_KEY,[]);
+ list.splice(index,1);
+ localStorage.setItem(FAMILY_KEY,JSON.stringify(list));
+ renderFamily();
+}
+
+function showSystemInfo(){
+ $('systemInfo').textContent='IZDE FIRE GUARD · Нұсқа 1.0 · Демо режимі · Мәліметтер осы құрылғыда сақталады.';
+}
+
+loadSettings();
+renderEvents();
+renderFamily();
 </script>
 
 </body>
