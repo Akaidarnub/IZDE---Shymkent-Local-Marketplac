@@ -1,945 +1,482 @@
-
 <!DOCTYPE html>
 <html lang="kk">
-<head>
+<head> 
+ <link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="theme-color" content="#087f62">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#091914">
-<meta name="description" content="IZDE FIRE GUARD — үй және отбасы қауіпсіздігі">
-<title>IZDE FIRE GUARD</title>
-
+<title>IZDE — бірыңғай цифрлық платформа</title>
 <style>
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  background:#091914;
-  color:#eafff5;
-  font-family:Arial,sans-serif;
-}
-
-header {
-  padding:16px;
-  background:#0c251d;
-  border-bottom:1px solid #15543e;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.logo {
-  color:#13d69a;
-  font-size:24px;
-  font-weight:bold;
-}
-
-.container {
-  max-width:900px;
-  margin:auto;
-  padding:15px;
-}
-
-h2 { font-size:19px; }
-
-small { color:#9bb9aa; }
-
-.status {
-  background:#103b2c;
-  border:1px solid #087f62;
-  padding:18px;
-  border-radius:16px;
-  margin-bottom:16px;
-}
-
-.status h2 {
-  color:#19e6a1;
-  margin:0 0 8px;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-}
-
-.card {
-  background:#102820;
-  border:1px solid #204b3b;
-  border-radius:14px;
-  padding:14px;
-  min-height:110px;
-}
-
-.value {
-  font-size:23px;
-  font-weight:bold;
-  margin-top:12px;
-}
-
-.green { color:#19df96; }
-.yellow { color:#ffcc4d; }
-.red { color:#ff5757; }
-
-.section {
-  margin-top:24px;
-}
-
-.item {
-  padding:13px;
-  margin-top:9px;
-  background:#102820;
-  border:1px solid #204b3b;
-  border-radius:12px;
-  overflow-wrap:anywhere;
-}
-
-.item span {
-  float:right;
-  color:#19df96;
-}
-
-button, select {
-  background:#087f62;
-  color:white;
-  border:0;
-  border-radius:10px;
-  padding:12px 15px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-button:active { opacity:.7; }
-
-button.secondary {
-  background:#204b3b;
-}
-
-button.danger {
-  background:#a52232;
-}
-
-button.warning {
-  background:#9b7020;
-}
-
-.actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:12px;
-}
-
-input, select {
-  width:100%;
-  padding:13px;
-  margin:7px 0;
-  background:#102820;
-  color:white;
-  border:1px solid #28604a;
-  border-radius:9px;
-}
-
-select option {
-  background:#102820;
-}
-
-.row {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-}
-
-.row button {
-  flex-shrink:0;
-}
-
-.room {
-  margin-top:12px;
-  padding:14px;
-  background:#102820;
-  border:1px solid #28604a;
-  border-radius:12px;
-}
-
-.toggle {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:12px 0;
-  border-bottom:1px solid #204b3b;
-  gap:10px;
-}
-
-.toggle input {
-  width:22px;
-  height:22px;
-  accent-color:#19df96;
-}
-
-.sos {
-  display:block;
-  width:100%;
-  padding:17px;
-  background:#c51e32;
-  font-size:20px;
-  border-radius:14px;
-}
-
-.call {
-  display:block;
-  text-decoration:none;
-  text-align:center;
-  background:#087f62;
-  color:white;
-  padding:14px;
-  border-radius:12px;
-  font-weight:bold;
-  margin-top:10px;
-}
-
-nav {
-  position:sticky;
-  bottom:0;
-  background:#0c251d;
-  border-top:1px solid #28604a;
-  display:flex;
-  justify-content:space-around;
-  padding:12px 3px;
-  z-index:10;
-}
-
-nav a {
-  color:#b7d9c8;
-  text-decoration:none;
-  font-size:12px;
-  text-align:center;
-}
-
-footer {
-  padding:25px;
-  text-align:center;
-  color:#82a596;
-  font-size:12px;
-}
-
-.hidden { display:none; }
-
-@media(min-width:600px) {
-  .grid { grid-template-columns:repeat(3,1fr); }
-}
-
-@media(max-width:420px) {
-  .card { padding:11px; }
-  .value { font-size:20px; }
-}
+:root{--green:#087f62;--green2:#0aa77e;--ink:#17251f;--muted:#718078;--bg:#f3f7f5;--card:#fff;--line:#e2ebe6;--red:#c23b3b;--shadow:0 8px 28px #12352a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+header{background:linear-gradient(120deg,#075b49,#0b9872);color:white;padding:18px 16px 16px}
+.top{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:27px;font-weight:900;letter-spacing:1px}.tag{font-size:12px;opacity:.85}
+.userpill{border:1px solid #ffffff55;padding:9px 12px;border-radius:30px;font-size:12px}
+.wrap{max-width:1100px;margin:auto;padding:14px}
+.searchbar{display:flex;gap:8px;margin-top:16px}.searchbar input{flex:1}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:white;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+.btn{background:var(--green);color:white;padding:11px 15px;border-radius:11px;font-weight:700}
+.btn.light{background:#e8f5ef;color:var(--green)}.btn.dark{background:#20372e}.btn.danger{background:#a83232}
+.btn.small{padding:8px 10px;font-size:12px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.nav{display:flex;gap:8px;overflow:auto;padding:12px 0;scrollbar-width:thin}
+.nav button{white-space:nowrap;background:white;border:1px solid var(--line);padding:10px 13px;border-radius:30px;color:#355046;font-size:13px}
+.nav button.active{background:var(--green);color:white;border-color:var(--green)}
+h1{font-size:24px;margin:8px 0}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 7px}
+p{line-height:1.5}.muted{color:var(--muted);font-size:13px}.smallmuted{font-size:11px;color:var(--muted)}
+.section{display:none}.section.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:var(--shadow)}
+.category{display:flex;align-items:center;gap:10px;text-align:left;width:100%;background:white;border:1px solid var(--line);padding:14px;border-radius:14px;color:var(--ink)}
+.category .emoji{font-size:25px}.category strong{display:block;font-size:14px}.category small{color:var(--muted)}
+.iconbox{width:42px;height:42px;border-radius:13px;background:#e8f5ef;display:grid;place-items:center;font-size:22px;flex:none}
+.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}
+.stack{display:grid;gap:10px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:block;font-size:12px;color:#52665d;margin-bottom:5px}
+.item{border:1px solid var(--line);border-radius:13px;padding:12px;background:white}
+.price{font-weight:800;color:var(--green);font-size:18px}.badge{display:inline-block;padding:5px 8px;border-radius:20px;background:#e9f6ef;color:#087f62;font-size:11px}
+.notice{padding:12px;border-radius:12px;background:#fff8e8;border:1px solid #f0e2b8;color:#755a16;font-size:12px;line-height:1.45}
+.ok{background:#eaf7ef;color:#1c7045;border:1px solid #ccebd8}.dangertext{color:var(--red)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{background:#edf3f0;color:#456157;border-radius:9px;padding:8px 10px;font-size:12px}
+.tabs button.active{background:var(--green);color:white}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:30px 12px}
+hr{border:0;border-top:1px solid var(--line);margin:13px 0}
+.stat{font-size:25px;font-weight:800;color:var(--green)}
+.check{display:flex;gap:9px;align-items:flex-start;padding:9px;border-bottom:1px solid var(--line);font-size:13px}
+.check input{width:auto;margin-top:2px}
+.transresult{padding:13px;background:#f0f8f4;border-radius:12px;min-height:55px;line-height:1.5}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.top{align-items:flex-start}.userpill{font-size:10px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.logo{font-size:23px}}
 </style>
 </head>
-
-<body>
-
+ <body>
 <header>
-  <div>
-    <div class="logo">IZDE</div>
-    <small>FIRE GUARD</small>
-  </div>
-  <div>🛡️ Қауіпсіздік</div>
+ <div class="top"><div><div class="logo">IZDE</div><div class="tag">Бір платформа — көптеген мүмкіндік</div></div><div class="userpill">Шымкент • Демо нұсқа</div></div>
+ <div class="wrap" style="padding:0">
+  <div class="searchbar"><input id="globalSearch" placeholder="Тауар, қызмет, жұмыс, көлік іздеу..." oninput="globalFind()"><button class="btn" onclick="globalFind()">Іздеу</button></div>
+ </div>
 </header>
-
-<main class="container">
-
-<!-- НЕГІЗГІ КАБИНЕТ -->
-
-<section id="dashboard">
-
-  <h2>🏠 Менің үйімнің қауіпсіздігі</h2>
-
-  <div class="status">
-    <h2 id="mainStatus">ДЕМО РЕЖИМІ</h2>
-    <p id="connection">Нақты датчиктерге қосылмаған</p>
-    <small id="lastCheck">Кабинет іске қосылды</small>
-  </div>
-
-  <h2>Үйді таңдау</h2>
-
-  <select id="homeSelect" onchange="selectHome(this.value)">
-  </select>
-
-  <div class="actions">
-    <button onclick="addHome()">+ Үй қосу</button>
-  </div>
-
-  <div class="grid">
-
-    <div class="card">
-      <small>🌡️ Температура</small>
-      <div class="value" id="temperature">22°C</div>
-      <small>Демо көрсеткіші</small>
-    </div>
-
-    <div class="card">
-      <small>🔥 Өрт / түтін</small>
-      <div class="value green" id="smoke">Қалыпты</div>
-      <small>Демо көрсеткіші</small>
-    </div>
-
-    <div class="card">
-      <small>💨 Газ</small>
-      <div class="value green" id="gas">Қалыпты</div>
-      <small>Демо көрсеткіші</small>
-    </div>
-
-    <div class="card">
-      <small>⚠️ CO датчигі</small>
-      <div class="value green" id="co">Қалыпты</div>
-      <small>Демо көрсеткіші</small>
-    </div>
-
-    <div class="card">
-      <small>💧 Ылғалдылық</small>
-      <div class="value" id="humidity">45%</div>
-      <small>Демо көрсеткіші</small>
-    </div>
-
-    <div class="card">
-      <small>🔋 Батарея</small>
-      <div class="value" id="battery">92%</div>
-      <small>Демо көрсеткіші</small>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- БӨЛМЕЛЕР -->
-
-<section class="section" id="roomsSection">
-
-  <h2>🚪 Үй бөлмелері</h2>
-
-  <div id="rooms"></div>
-
-  <div class="actions">
-    <button onclick="addRoom()">+ Бөлме қосу</button>
-  </div>
-
-</section>
-
-<!-- ҚҰРЫЛҒЫЛАР -->
-
-<section class="section" id="devicesSection">
-
-  <h2>📡 Менің датчиктерім</h2>
-
-  <div id="devices"></div>
-
-  <div class="actions">
-    <button onclick="addDevice()">+ Датчик тіркеу</button>
-    <button class="secondary" onclick="checkDevices()">Тексеру</button>
-  </div>
-
-</section>
-
-<!-- ОТБАСЫ -->
-
-<section class="section" id="familySection">
-
-  <h2>👨‍👩‍👧‍👦 Отбасым</h2>
-
-  <div id="family"></div>
-
-  <input id="familyName" placeholder="Отбасы мүшесінің аты">
-
-  <button onclick="addFamily()">+ Мүше қосу</button>
-
-</section>
-
-<!-- ХАБАРЛАМА -->
-
-<section class="section" id="settingsSection">
-
-  <h2>🔔 Хабарлама параметрлері</h2>
-
-  <div class="item">
-
-    <div class="toggle">
-      <span>Қауіп туралы хабарлама</span>
-      <input type="checkbox" id="alertEnabled" checked>
-    </div>
-
-    <div class="toggle">
-      <span>SMS хабарламасы</span>
-      <input type="checkbox" id="smsEnabled" checked>
-    </div>
-
-    <div class="toggle">
-      <span>Отбасыға хабарлама</span>
-      <input type="checkbox" id="familyEnabled" checked>
-    </div>
-
-    <div class="toggle">
-      <span>Датчик байланысы үзілгенде ескерту</span>
-      <input type="checkbox" id="offlineEnabled" checked>
-    </div>
-
-    <button onclick="saveSettings()">Параметрлерді сақтау</button>
-
-  </div>
-
-</section>
-
-<!-- SOS -->
-
-<section class="section">
-
-  <h2>🚨 Жедел көмек</h2>
-
-  <div class="item">
-    Егер нақты өрт немесе газ қаупі болса,
-    қауіпсіз жерге шығып, тиісті қызметке хабарласыңыз.
-  </div>
-
-  <a class="call" href="tel:112">📞 112 — Жедел қызмет</a>
-
-  <button class="sos" onclick="showSOS()">
-    🆘 SOS — КӨМЕК КЕРЕК
+<main class="wrap">
+ <nav class="nav" id="nav">
+  <button class="active" data-tab="home">🏠 Басты бет</button>
+  <button data-tab="market">🛒 Маркет</button>
+  <button data-tab="seller">🏬 Сатушы</button>
+  <button data-tab="animals">🐄 Жануарлар</button>
+  <button onclick="location.href='fire-guard.html'">
+  🛡️ Өрт және қауіпсіздік
   </button>
+  <button data-tab="vehicles">🚗 Көлік</button>
+  <button data-tab="jobs">👷 Жұмыс</button>
+  <button data-tab="agri">🌾 Ауыл шаруашылығы</button>
+  <button data-tab="property">🏠 Жылжымайтын мүлік</button>
+  <button data-tab="services">🔧 Қызметтер</button>
+  <button data-tab="food">🍽️ Тамақ</button>
+  <button data-tab="health">🏥 Денсаулық</button>
+  <button data-tab="education">🎓 Білім</button>
+  <button data-tab="travel">🧳 Саяхат</button>
+  <button data-tab="translate">🌍 Аудармашы</button>
+  <button data-tab="delivery">🚕 Такси/жеткізу</button>
+  <button data-tab="admin">🛡️ Басқару</button>
+  <button data-tab="security">🔐 Қауіпсіздік</button>
+ </nav>
 
-</section>
+ <section class="section active" id="home">
+  <div class="card" style="background:linear-gradient(130deg,#e2f5ed,#fff);">
+   <span class="badge">IZDE SUPER APP</span><h1>Қаладағы қажеттінің бәрі — бір жерде</h1>
+   <p class="muted">Тауар табыңыз, қызметке тапсырыс беріңіз, жұмыс іздеңіз, саяхатта аударыңыз.</p>
+   <button class="btn" onclick="showTab('market')">Сауданы бастау</button>
+  </div>
+  <h2 style="margin-top:20px">Барлық бөлімдер</h2>
+  <div class="grid" id="homeCategories"></div>
+  <div class="grid2" style="margin-top:14px">
+   <div class="card"><div class="stat" id="homeProducts">0</div><div class="muted">Демо тауарлар</div></div>
+   <div class="card"><div class="stat" id="homeOrders">0</div><div class="muted">Осы құрылғыдағы тапсырыстар</div></div>
+  </div>
+ </section>
 
-<!-- МЕКЕНЖАЙ -->
+ <section class="section" id="market">
+  <h1>🛒 Маркетплейс</h1><p class="muted">Тауарлар мен дүкен ұсыныстары. Қазір үлгі деректер қолданылады.</p>
+  <div class="formgrid"><input id="marketSearch" placeholder="Тауар іздеу..." oninput="renderProducts()"><select id="marketCat" onchange="renderProducts()"><option value="">Барлық санат</option><option>Электроника</option><option>Үйге арналған</option><option>Киім</option><option>Азық-түлік</option></select></div>
+  <div id="products" class="grid" style="margin-top:12px"></div>
+ </section>
 
-<section class="section">
+ <section class="section" id="seller">
+  <h1>🏬 Сатушы кабинеті</h1>
+  <div class="notice">Бұл демонстрациялық тіркелу. Нақты ЖСН/БСН, құжат немесе банк деректерін бұл прототипке енгізбеңіз.</div>
+  <div class="grid2" style="margin-top:12px">
+   <div class="card stack"><h2>Сатушы болу</h2>
+    <div><label>Дүкен атауы</label><input id="storeName" placeholder="Мысалы, Дос маркет"></div>
+    <div><label>Иесінің аты</label><input id="ownerName" placeholder="Аты-жөні"></div>
+    <div><label>Байланыс телефоны</label><input id="ownerPhone" placeholder="+7 ..."></div>
+    <div><label>Қала / мекенжай</label><input id="storeAddress" placeholder="Шымкент, ..."></div>
+    <div><label>Сауда бағыты</label><select id="storeType"><option>Бөлшек сауда</option><option>Көтерме сауда</option><option>Қызмет көрсету</option><option>Фермер / өндіруші</option><option>Жеке сатушы</option></select></div>
+    <button class="btn" onclick="applySeller()">Өтінім жіберу</button>
+   </div>
+   <div class="card stack"><h2>Тауар қосу</h2>
+    <div><label>Тауар атауы</label><input id="pname" placeholder="Тауар атауы"></div>
+    <div class="formgrid"><div><label>Бағасы (₸)</label><input id="pprice" type="number" min="0" placeholder="0"></div><div><label>Саны</label><input id="pqty" type="number" min="0" placeholder="0"></div></div>
+    <div><label>Санаты</label><select id="pcat"><option>Электроника</option><option>Үйге арналған</option><option>Киім</option><option>Азық-түлік</option><option>Басқа</option></select></div>
+    <div><label>Сипаттамасы</label><textarea id="pdesc" rows="2" placeholder="Тауар туралы"></textarea></div>
+    <button class="btn" onclick="addProduct()">Тауарды сақтау</button>
+   </div>
+  </div>
+  <div class="card" style="margin-top:12px"><h2>Сатушы өтінімдері</h2><div id="sellerApps" class="stack muted">Әзірге өтінім жоқ.</div></div>
+ </section>
 
-  <h2>📍 Үй мекенжайы</h2>
+ <section class="section" id="animals"><h1>🐄 Жануарлар</h1><p class="muted">Мал және үй жануарларын сату, сатып алу, ветеринарлық қызметтер.</p><div id="animalsList" class="grid"></div><button class="btn" onclick="postListing('Жануарлар')">Хабарландыру қосу</button></section>
+ <section class="section" id="vehicles"><h1>🚗 Көлік саласы</h1><p class="muted">Автокөлік, жүк көлігі, арнайы техника, бөлшек және қызметтер.</p><div id="vehiclesList" class="grid"></div><button class="btn" onclick="postListing('Көлік')">Хабарландыру қосу</button></section>
+ <section class="section" id="jobs"><h1>👷 Жұмыс іздеу</h1><p class="muted">Бос орындар, түйіндеме, жұмыс берушілер және уақытша жұмыс.</p><div id="jobsList" class="grid"></div><button class="btn" onclick="postListing('Жұмыс')">Бос орын жариялау</button></section>
+ <section class="section" id="agri"><h1>🌾 Ауыл шаруашылығы</h1><p class="muted">Фермер өнімдері, тұқым, тыңайтқыш, техника және жер жалдау.</p><div id="agriList" class="grid"></div><button class="btn" onclick="postListing('Ауыл шаруашылығы')">Хабарландыру қосу</button></section>
+ <section class="section" id="property"><h1>🏠 Жылжымайтын мүлік</h1><div id="propertyList" class="grid"></div><button class="btn" onclick="postListing('Жылжымайтын мүлік')">Хабарландыру қосу</button></section>
+ <section class="section" id="services"><h1>🔧 Қызмет көрсету</h1><div id="servicesList" class="grid"></div><button class="btn" onclick="postListing('Қызметтер')">Қызмет жариялау</button></section>
+ <section class="section" id="food"><h1>🍽️ Тамақ және мейрамхана</h1><div id="foodList" class="grid"></div><button class="btn" onclick="postListing('Тамақ')">Мәзір/ұсыныс қосу</button></section>
+ 
+<section class="section" id="health">
+  <h1>🏥 Денсаулық, спорт және сауықтыру</h1>
+  <p class="muted">Медициналық қызметтер, спорт, жаттығу және салауатты өмір салты.</p>
 
-  <input id="homeAddress" placeholder="Қала, көше, үй нөмірі">
+  <input id="healthSearch" placeholder="Дәрігер, спортзал, үйірме іздеу..." oninput="filterHealth()">
 
-  <button onclick="saveAddress()">Мекенжайды сақтау</button>
+  <div class="grid" id="healthGrid">
 
-  <div class="item" id="addressResult">
-    Мекенжай енгізілмеген
+    <div class="item" data-name="спортзал фитнес бодибилдинг">
+      <h3>🏋️ Спорт залдары</h3>
+      <p class="muted">Фитнес, бодибилдинг, әйелдер залы, жаттықтырушы.</p>
+    </div>
+
+    <div class="item" data-name="бокс күрес дзюдо каратэ таэквондо">
+      <h3>🥋 Спорт үйірмелері</h3>
+      <p class="muted">Бокс, күрес, дзюдо, каратэ, таэквондо.</p>
+    </div>
+
+    <div class="item" data-name="футбол баскетбол волейбол">
+      <h3>⚽ Командалық спорт</h3>
+      <p class="muted">Футбол, баскетбол, волейбол және командалар.</p>
+    </div>
+
+    <div class="item" data-name="бассейн жүзу">
+      <h3>🏊 Бассейн және жүзу</h3>
+      <p class="muted">Балаларға және ересектерге жүзу сабақтары.</p>
+    </div>
+
+    <div class="item" data-name="йога пилатес би">
+      <h3>🧘 Йога, пилатес және би</h3>
+      <p class="muted">Йога, би студиялары, топтық жаттығулар.</p>
+    </div>
+
+    <div class="item" data-name="теннис марафон жүгіру велоспорт">
+      <h3>🚴 Спорт клубтары</h3>
+      <p class="muted">Теннис, жүгіру, велоспорт, марафондар.</p>
+    </div>
+
+    <div class="item" data-name="дәрігер клиника терапевт">
+      <h3>👨‍⚕️ Дәрігерлер мен клиникалар</h3>
+      <p class="muted">Дәрігер қабылдауы және онлайн кеңес.</p>
+    </div>
+
+    <div class="item" data-name="дәріхана дәрі">
+      <h3>💊 Дәріханалар</h3>
+      <p class="muted">Дәрілерді іздеу және дәріханалар.</p>
+    </div>
+
+    <div class="item" data-name="зертхана қан анализ">
+      <h3>🧪 Зертханалар</h3>
+      <p class="muted">Қан, зәр және басқа талдаулар.</p>
+    </div>
+
+    <div class="item" data-name="мрт кт узи экг рентген">
+      <h3>🩻 Диагностика</h3>
+      <p class="muted">МРТ, КТ, УДЗ, ЭКГ және рентген.</p>
+    </div>
+
+    <div class="item" data-name="стоматология тіс">
+      <h3>🦷 Стоматология</h3>
+      <p class="muted">Тіс емдеу және стоматологиялық қызметтер.</p>
+    </div>
+
+    <div class="item" data-name="массаж реабилитация физиотерапия">
+      <h3>💆 Оңалту және массаж</h3>
+      <p class="muted">Массаж, физиотерапия, оңалту орталықтары.</p>
+    </div>
+
+    <div class="item" data-name="диетолог тамақтану калория">
+      <h3>🥗 Дұрыс тамақтану</h3>
+      <p class="muted">Диетолог, тамақтану жоспары, калория есебі.</p>
+    </div>
+
+    <div class="item" data-name="психолог психотерапевт">
+      <h3>🧠 Психологиялық көмек</h3>
+      <p class="muted">Психолог және психотерапевт.</p>
+    </div>
+
+    <div class="item" data-name="ана бала педиатр">
+      <h3>👶 Ана мен бала</h3>
+      <p class="muted">Педиатр, ана күтімі, балалар денсаулығы.</p>
+    </div>
+
+    <div class="item" data-name="үйге дәрігер медбике">
+      <h3>🏠 Үйге медициналық көмек</h3>
+      <p class="muted">Үйге дәрігер және медбике шақыру.</p>
+    </div>
+
+    <div class="item" data-name="қарт адамдар күтім">
+      <h3>🤝 Қарт адамдарға күтім</h3>
+      <p class="muted">Күтім және оңалту қызметтері.</p>
+    </div>
+
+    <div class="item" data-name="донор қан тапсыру">
+      <h3>🩸 Донорлық</h3>
+      <p class="muted">Қан тапсыру орталықтары.</p>
+    </div>
+
+    <div class="item" data-name="медициналық жабдық жалға алу">
+      <h3>🩺 Медициналық жабдықтар</h3>
+      <p class="muted">Жабдықтарды сату және жалға алу.</p>
+    </div>
+
+    <div class="item" data-name="протез ортопедия">
+      <h3>🦿 Ортопедия</h3>
+      <p class="muted">Протездер және ортопедиялық бұйымдар.</p>
+    </div>
+
+    <div class="item" data-name="сақтандыру медициналық">
+      <h3>🛡️ Медициналық сақтандыру</h3>
+      <p class="muted">Сақтандыру ұйымдары мен қызметтері.</p>
+    </div>
+
+    <div class="item" data-name="спорт жабдықтары спорт киімі">
+      <h3>🎽 Спорт жабдықтары</h3>
+      <p class="muted">Спорт киімі, құрал-жабдық сату және жалға беру.</p>
+    </div>
+
+    <div class="item" data-name="санаторий демалыс">
+      <h3>🌿 Санаторий және сауықтыру</h3>
+      <p class="muted">Санаторийлер, сауықтыру орталықтары.</p>
+    </div>
+
+    <div class="item" data-name="көру есту көз құлақ">
+      <h3>👁️ Көру және есту орталықтары</h3>
+      <p class="muted">Көз тексеру, есту аппараттары.</p>
+    </div>
+
+    <div class="item" data-name="жедел жәрдем аурухана">
+      <h3>🚑 Шұғыл көмек</h3>
+      <p class="muted">103, ауруханалар және алғашқы көмек ақпараты.</p>
+    </div>
+
+    <div class="item" data-name="денсаулық күнделігі қысым салмақ ұйқы">
+      <h3>📊 Денсаулық күнделігі</h3>
+      <p class="muted">Салмақ, қан қысымы, ұйқы және көрсеткіштерді бақылау.</p>
+    </div>
+
+  </div>
+   <h3>📋 Қызмет көрсетушілердің хабарландырулары</h3>
+   <div id="healthList" class="grid"></div>
+  
+ <div class="notice" style="margin-top:12px">
+    Медициналық қызметтер лицензиясы бар мамандар арқылы көрсетілуі керек. Бұл бөлім әзірге демо каталог.
   </div>
 
-</section>
-
-<!-- ОҚИҒАЛАР -->
-
-<section class="section" id="historySection">
-
-  <h2>📋 Оқиғалар тарихы</h2>
-
-  <div id="alerts"></div>
-
-  <div id="history"></div>
-
-  <button class="secondary" onclick="clearHistory()">
-    Тарихты тазалау
+  <button class="btn" style="margin-top:12px" onclick="postListing('Денсаулық')">
+    + Қызмет жариялау
   </button>
-
 </section>
+  
 
+ <section class="section" id="education"><h1>🎓 Білім және оқу</h1><div id="educationList" class="grid"></div><button class="btn" onclick="postListing('Білім')">Курс жариялау</button></section>
+ <section class="section" id="travel"><h1>🧳 Саяхат және туризм</h1><div id="travelList" class="grid"></div><button class="btn" onclick="postListing('Саяхат')">Ұсыныс қосу</button></section>
+
+ <section class="section" id="translate">
+  <h1>🌍 IZDE Translate</h1><p class="muted">Туристер мен қазақстандықтарға арналған аударма орталығы.</p>
+  <div class="card stack">
+   <div class="formgrid"><div><label>Қай тілден</label><select id="fromLang"></select></div><div><label>Қай тілге</label><select id="toLang"></select></div></div>
+   <label>Мәтін</label><textarea id="translateInput" rows="4" placeholder="Аударатын мәтінді жазыңыз..."></textarea>
+   <button class="btn" onclick="translateDemo()">Аудару</button>
+   <div><label>Нәтиже</label><div class="transresult" id="translateResult">Аударма нәтижесі осында көрінеді.</div></div>
+   <div class="grid2"><button class="btn light" onclick="voiceNotice()">🎙️ Дауыс арқылы аудару</button><button class="btn light" onclick="cameraNotice()">📷 Камерамен аудару</button></div>
+   <button class="btn light" onclick="alert('Екіжақты сөйлесу режимі серверлік дауыс аудармасы қосылғанда іске қосылады.')">👥 Екі адам сөйлесу режимі</button>
+  </div>
+  <div class="card" style="margin-top:12px"><h2>Тілдер тізімі</h2><p class="muted">Тізім интерфейске енгізілді. Нақты аударма үшін сыртқы аударма API қажет; барлық тіл мен дауыс режимі бірдей қолжетімді болмауы мүмкін.</p><div id="languageCount" class="badge"></div><div id="languageList" class="muted" style="margin-top:10px;line-height:1.8"></div></div>
+  <div class="card" style="margin-top:12px"><h2>Кәсіби аудармашы табу</h2><div class="formgrid"><select id="humanLang"><option>Ағылшын</option><option>Қытай</option><option>Араб</option><option>Түрік</option><option>Орыс</option><option>Француз</option></select><select id="humanType"><option>Ауызша аударма</option><option>Жазбаша аударма</option><option>Туристік гид</option><option>Құжат аудармасы</option></select></div><button class="btn" onclick="alert('Аудармашы іздеу өтінімі демо режимде. Нақты мамандар базасы қосылуы керек.')">Аудармашы іздеу</button></div>
+ </section>
+
+ <section class="section" id="delivery">
+  <h1>🚕 Такси және жеткізу</h1><div class="card stack">
+   <div><label>Қай жерден?</label><input id="fromPlace" placeholder="Мекенжай"></div><div><label>Қай жерге?</label><input id="toPlace" placeholder="Баратын жер"></div>
+   <div class="formgrid"><select id="deliveryType"><option>Такси</option><option>Курьер</option><option>Жүк тасымалы</option><option>Дүкеннен жеткізу</option></select><input id="deliveryNote" placeholder="Қосымша ақпарат"></div>
+   <button class="btn" onclick="requestDelivery()">Өтінім жасау</button>
+   <button class="btn light" onclick="openMap()">Картадан іздеу</button>
+  </div><div class="notice" style="margin-top:12px">Қазір өтінім осы құрылғыда ғана сақталады. Жүргізушіге жіберу және нақты уақыттағы бақылау сервер мен карта интеграциясын қажет етеді.</div>
+ </section>
+
+ <section class="section" id="admin">
+  <h1>🛡️ IZDE басқару орталығы</h1><div class="notice">Демо режим: бұл пароль браузер кодында көрінеді, сондықтан оны нақты қауіпсіздік деп есептеуге болмайды. Өндірістік нұсқада серверлік кіру қажет.</div>
+  <div class="card stack"><label>Демо әкімші коды</label><input id="adminKey" type="password" placeholder="Демо коды"><button class="btn" onclick="adminLogin()">Кіру</button><div id="adminPanel" style="display:none">
+   <div class="grid" style="margin-top:12px"><div class="item"><div class="stat" id="statProducts">0</div><small>Тауар</small></div><div class="item"><div class="stat" id="statOrders">0</div><small>Өтінім</small></div><div class="item"><div class="stat" id="statSellers">0</div><small>Сатушы</small></div></div>
+   <h2 style="margin-top:15px">Өтінімдер</h2><div id="adminOrders" class="stack"></div>
+   <h2 style="margin-top:15px">Сатушыларды мақұлдау</h2><div id="adminSellers" class="stack"></div>
+   <div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn light" onclick="exportData()">Деректерді жүктеу (JSON)</button><button class="btn danger" onclick="clearDemo()">Демо деректерді тазалау</button></div>
+  </div></div>
+ </section>
+
+ <section class="section" id="security">
+  <h1>🔐 Қауіпсіздік орталығы</h1><p class="muted">25 қауіпсіздік бағытының бақылау тізімі. Құлып белгісі функцияның толық қосылғанын білдірмейді.</p>
+  <div class="notice">Осы HTML файлындағы жергілікті сақтау деректері құрылғыдан тыс қорғалмайды. Нақты қорғаныс сервер, HTTPS, рөлдік рұқсат және қауіпсіз аудит арқылы жасалады.</div>
+  <div class="card" style="margin-top:12px"><div class="row between"><h2>25 қауіпсіздік бағыты</h2><span class="badge" id="securityProgress">0/25 белгіленген</span></div><div id="securityList"></div></div>
+ </section>
 </main>
-
-<nav>
-  <a href="#dashboard">🏠<br>Үй</a>
-  <a href="#roomsSection">🚪<br>Бөлмелер</a>
-  <a href="#devicesSection">📡<br>Датчиктер</a>
-  <a href="#familySection">👨‍👩‍👧<br>Отбасы</a>
-  <a href="#settingsSection">⚙️<br>Баптау</a>
-</nav>
-
-<footer>
-  IZDE FIRE GUARD<br>
-  Отбасы қауіпсіздігі — басты мақсатымыз.
-  <br><br>
-  DEMO VERSION
-</footer>
-
+<footer>IZDE • Бірыңғай цифрлық платформа • Алғашқы демонстрациялық прототип</footer>
 <script>
-"use strict";
-
-// ========================================
-// IZDE FIRE GUARD
-// ЖЕКЕ АДАМ КАБИНЕТІ
-// ========================================
-
-// Нақты датчиктерге қосылмаған DEMO жүйесі.
-
-const STORAGE_KEY = "izde_fire_guard_v2";
-
-let data = {
-  homes: [
-    {
-      id: 1,
-      name: "Менің үйім",
-      address: "",
-      rooms: [
-        {name:"Қонақ бөлме", sensors:[]},
-        {name:"Ас үй", sensors:[]},
-        {name:"Жатын бөлме", sensors:[]}
-      ],
-      devices: []
-    }
-  ],
-  selectedHome: 1,
-  family: [
-    {name:"Үй иесі", role:"Иесі"}
-  ],
-  history: [],
-  alerts: [],
-  settings: {
-    alert:true,
-    sms:true,
-    family:true,
-    offline:true
-  }
+const $=id=>document.getElementById(id);
+const STORE='izde_unified_products_v1', ORD='izde_unified_orders_v1', APPS='izde_unified_sellers_v1', POSTS='izde_unified_posts_v1';
+const read=(k,fallback=[])=>{try{return JSON.parse(localStorage.getItem(k)||'null')||fallback}catch(e){return fallback}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let products=read(STORE,[]),orders=read(ORD,[]),sellerApps=read(APPS,[]),posts=read(POSTS,[]);
+const categories=[
+ ['market','🛒','Маркетплейс','Тауарлар мен дүкендер'],['seller','🏬','Дүкен және қойма','Сатушы кабинеті'],
+ ['animals','🐄','Жануарлар','Мал және үй жануарлары'],['vehicles','🚗','Көлік','Авто және арнайы техника'],
+ ['jobs','👷','Жұмыс','Бос орындар мен түйіндеме'],['agri','🌾','Ауыл шаруашылығы','Фермерлер мен өнімдер'],
+ ['property','🏠','Жылжымайтын мүлік','Үй, пәтер, жер'],['services','🔧','Қызметтер','Шеберлер мен мамандар'],
+ ['food','🍽️','Тамақ','Кафе және мейрамхана'],['health','🏥','Денсаулық','Клиника және сұлулық'],
+ ['education','🎓','Білім','Курстар мен репетиторлар'],['travel','🧳','Саяхат','Туризм және демалыс'],
+ ['translate','🌍','Аудармашы','100+ тілге бағытталған бөлім'],['delivery','🚕','Такси/жеткізу','Жүргізуші және курьер']
+];
+const samples={
+ animals:[['Жылқы сатылады','Жануарлар','Бағасын келісеміз'],['Қой сатылады','Жануарлар','Хабарласыңыз'],['Ветеринар қызметі','Қызмет','Алдын ала жазылу']],
+ vehicles:[['Жеңіл көлік','Көлік','Хабарласыңыз'],['Жүк тасымалы','Қызмет','Бағасы келісімді'],['Трактор жалға беру','Техника','Күніне келісімді']],
+ jobs:[['Өндіріс жұмысшысы','Жұмыс','Айлығы келісім бойынша'],['Жүргізуші қажет','Жұмыс','Толық жұмыс күні'],['Сатушы-кеңесші','Жұмыс','Тәжірибе қажет емес']],
+ agri:[['Бидай сатылады','Өнім','Көтерме баға'],['Мал азығы','Өнім','Қаппен сатылады'],['Трактор қызметі','Қызмет','Ауданға шығу бар']],
+ property:[['Пәтер жалға беріледі','Үй','Шымкент'],['Жер телімі','Жер','Құжаттары тексерілуі керек']],
+ services:[['Сантехник қызметі','Шебер','Үйге бару'],['Электрик қызметі','Шебер','Алдын ала келісу'],['Жиһаз құрастыру','Шебер','Бағасы келісімді']],
+ food:[['Кафе мәзірі','Тамақ','Үлгі ұсыныс'],['Үй тағамдары','Тамақ','Алдын ала тапсырыс']],
+ health:[['Стоматология қабылдауы','Медицина','Лицензиясын тексеріңіз'],['Шаштараз қызметі','Сұлулық','Жазылу арқылы']],
+ education:[['Ағылшын тілі курсы','Оқу','Топтық сабақ'],['Математика репетиторы','Оқу','Онлайн/офлайн']],
+ travel:[['Қала бойынша гид','Саяхат','Тілін нақтылаңыз'],['Қонақүй ұсынысы','Қонақүй','Брондау шартын тексеріңіз']]
 };
+function showTab(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='admin')renderAdmin()}
+$('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-tab]');if(b)showTab(b.dataset.tab)});
+function renderHome(){ $('homeCategories').innerHTML=categories.map(c=>`<button class="category" onclick="showTab('${c[0]}')"><span class="emoji">${c[1]}</span><span><strong>${c[2]}</strong><small>${c[3]}</small></span></button>`).join('');$('homeProducts').textContent=products.length;$('homeOrders').textContent=orders.length}
+function renderProducts(){let q=($('marketSearch')?.value||'').toLowerCase(),cat=$('marketCat')?.value||'';let list=products.filter(p=>(p.name+' '+p.category+' '+(p.shop||'')).toLowerCase().includes(q)&&(!cat||p.category===cat));$('products').innerHTML=list.length?list.map(p=>`<div class="item"><div class="row between"><span class="badge">${esc(p.category||'Басқа')}</span><span class="smallmuted">${Number(p.qty)||0} дана</span></div><h3 style="margin-top:10px">${esc(p.name)}</h3><div class="price">${fmt(p.price)} ₸</div><p class="muted">${esc(p.desc||'')}</p><div class="smallmuted">${esc(p.shop||'IZDE сатушысы')}</div><button class="btn small" style="margin-top:9px" onclick="buyProduct('${p.id}')">Тапсырыс беру</button></div>`).join(''):'<p class="muted">Тауар табылмады. Сатушы кабинетінде тауар қосуға болады.</p>'}
+function addProduct(){
+  let approved=sellerApps.some(a=>a.status==='Демо мақұлданды');
 
-let nextId = 2;
-
-// ========================================
-// САҚТАУ ЖӘНЕ ЖҮКТЕУ
-// ========================================
-
-function saveData() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  } catch(error) {
-    console.error("Сақтау қатесі:",error);
-  }
-}
-
-function loadData() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-
-    if(saved) {
-      const parsed = JSON.parse(saved);
-
-      if(parsed && Array.isArray(parsed.homes) &&
-         parsed.homes.length > 0) {
-        data = {
-          ...data,
-          ...parsed,
-          settings: {
-            ...data.settings,
-            ...(parsed.settings || {})
-          }
-        };
-      }
-    }
-
-    nextId = Math.max(2,...data.homes.map(h => Number(h.id)+1));
-  } catch(error) {
-    console.error("Жүктеу қатесі:",error);
-  }
-}
-
-function currentHome() {
-  return data.homes.find(h => h.id === Number(data.selectedHome))
-    || data.homes[0];
-}
-
-// ========================================
-// HTML ЭЛЕМЕНТТЕРІН ҚАУІПСІЗ ҚҰРУ
-// ========================================
-
-function createItem(parent,text,rightText) {
-  const item = document.createElement("div");
-  item.className = "item";
-
-  const content = document.createElement("span");
-  content.textContent = text;
-
-  item.appendChild(content);
-
-  if(rightText) {
-    const right = document.createElement("span");
-    right.textContent = rightText;
-    item.appendChild(right);
-  }
-
-  parent.appendChild(item);
-  return item;
-}
-
-// ========================================
-// ТАРИХ
-// ========================================
-
-function addHistory(message) {
-  data.history.unshift({
-    message,
-    date:new Date().toLocaleString("kk-KZ")
-  });
-
-  data.history = data.history.slice(0,100);
-
-  saveData();
-  renderHistory();
-}
-
-function addAlert(message) {
-  data.alerts.unshift({
-    message,
-    date:new Date().toLocaleString("kk-KZ")
-  });
-
-  data.alerts = data.alerts.slice(0,50);
-
-  saveData();
-  renderAlerts();
-}
-
-function renderHistory() {
-  const box = document.getElementById("history");
-  box.replaceChildren();
-
-  data.history.forEach(event => {
-    const item = document.createElement("div");
-    item.className = "item";
-    item.textContent = event.date + " — " + event.message;
-    box.appendChild(item);
-  });
-}
-
-function renderAlerts() {
-  const box = document.getElementById("alerts");
-  box.replaceChildren();
-
-  data.alerts.forEach(event => {
-    const item = document.createElement("div");
-    item.className = "item";
-    item.textContent = event.date + " — " + event.message;
-    box.appendChild(item);
-  });
-}
-
-function clearHistory() {
-  if(!confirm("Оқиғалар тарихын тазалайсыз ба?")) return;
-
-  data.history = [];
-  data.alerts = [];
-
-  saveData();
-  renderHistory();
-  renderAlerts();
-}
-
-// ========================================
-// ҮЙЛЕРДІ БАСҚАРУ
-// ========================================
-
-function renderHomes() {
-  const select = document.getElementById("homeSelect");
-  select.replaceChildren();
-
-  data.homes.forEach(home => {
-    const option = document.createElement("option");
-    option.value = home.id;
-    option.textContent = home.name;
-
-    if(home.id === Number(data.selectedHome)) {
-      option.selected = true;
-    }
-
-    select.appendChild(option);
-  });
-}
-
-function selectHome(id) {
-  data.selectedHome = Number(id);
-  saveData();
-  renderAll();
-}
-
-function addHome() {
-  const name = prompt("Үйдің атауын енгізіңіз:");
-
-  if(!name || !name.trim()) return;
-
-  const home = {
-    id:nextId++,
-    name:name.trim(),
-    address:"",
-    rooms:[],
-    devices:[]
-  };
-
-  data.homes.push(home);
-  data.selectedHome = home.id;
-
-  saveData();
-  addHistory("Жаңа үй қосылды: " + home.name);
-  renderAll();
-}
-
-// ========================================
-// МЕКЕНЖАЙ
-// ========================================
-
-function saveAddress() {
-  const address = document.getElementById("homeAddress")
-    .value.trim();
-
-  if(!address) {
-    alert("Мекенжайды енгізіңіз");
+  if(!approved){
+    alert('Алдымен сатушы өтініміңіз әкімші тарапынан мақұлдануы керек.');
     return;
   }
 
-  currentHome().address = address;
+  let name=$('pname').value.trim();
+  let price=Number($('pprice').value);
+  let qty=Number($('pqty').value);
 
-  saveData();
-  renderAddress();
-  addHistory("Үй мекенжайы сақталды");
-}
-
-function renderAddress() {
-  const home = currentHome();
-
-  document.getElementById("homeAddress").value =
-    home.address || "";
-
-  document.getElementById("addressResult").textContent =
-    home.address || "Мекенжай енгізілмеген";
-}
-
-// ========================================
-// БӨЛМЕЛЕР
-// ========================================
-
-function addRoom() {
-  const name = prompt("Бөлме атауын енгізіңіз:");
-
-  if(!name || !name.trim()) return;
-
-  currentHome().rooms.push({
-    name:name.trim(),
-    sensors:[]
-  });
-
-  saveData();
-  addHistory("Бөлме қосылды: " + name.trim());
-  renderRooms();
-}
-
-function renderRooms() {
-  const box = document.getElementById("rooms");
-  box.replaceChildren();
-
-  currentHome().rooms.forEach((room,index) => {
-    const item = document.createElement("div");
-    item.className = "room";
-
-    const title = document.createElement("strong");
-    title.textContent = "🚪 " + room.name;
-
-    const count = document.createElement("p");
-    count.textContent = "Датчик саны: " + room.sensors.length;
-
-    const button = document.createElement("button");
-    button.textContent = "+ Датчик тіркеу";
-    button.onclick = () => addRoomSensor(index);
-
-    item.append(title,count,button);
-    box.appendChild(item);
-  });
-}
-
-function addRoomSensor(index) {
-  const type = prompt(
-    "Датчик түрін енгізіңіз:\n" +
-    "Өрт, Газ, Түтін немесе CO"
-  );
-
-  if(!type || !type.trim()) return;
-
-  currentHome().rooms[index].sensors.push({
-    type:type.trim(),
-    status:"Тіркелген (демо)"
-  });
-
-  saveData();
-  addHistory("Бөлмеге датчик тіркелді: " + type);
-  renderRooms();
-}
-
-// ========================================
-// ҚҰРЫЛҒЫЛАР
-// ========================================
-
-function addDevice() {
-  const name = prompt("Құрылғы атауын енгізіңіз:");
-
-  if(!name || !name.trim()) return;
-
-  const id = "FG-" + Date.now().toString().slice(-8);
-
-  currentHome().devices.push({
-    id,
-    name:name.trim(),
-    status:"Нақты байланыс жоқ",
-    battery:"Белгісіз"
-  });
-
-  saveData();
-  addHistory("Құрылғы тіркелді: " + name.trim());
-  renderDevices();
-}
-
-function checkDevices() {
-  addAlert("Нақты датчик байланысы әлі орнатылмаған.");
-  addHistory("Құрылғыларды тексеру сұралды");
-}
-
-function renderDevices() {
-  const box = document.getElementById("devices");
-  box.replaceChildren();
-
-  const devices = currentHome().devices;
-
-  if(devices.length === 0) {
-    createItem(box,"Әзірге датчик тіркелмеген");
+  if(!name||!Number.isFinite(price)||price<=0||
+     !Number.isInteger(qty)||qty<0){
+    alert('Тауар атауын, дұрыс баға мен бүтін санды енгізіңіз.');
     return;
   }
 
-  devices.forEach(device => {
-    const item = document.createElement("div");
-    item.className = "item";
-
-    const name = document.createElement("strong");
-    name.textContent = "📡 " + device.name;
-
-    const id = document.createElement("p");
-    id.textContent = "ID: " + device.id;
-
-    const status = document.createElement("p");
-    status.textContent = device.status;
-
-    item.append(name,id,status);
-    box.appendChild(item);
-  });
-}
-
-// ========================================
-// ОТБАСЫ
-// ========================================
-
-function addFamily() {
-  const input = document.getElementById("familyName");
-  const name = input.value.trim();
-
-  if(!name) {
-    alert("Атын енгізіңіз");
-    return;
-  }
-
-  data.family.push({
+  let p={
+    id:String(Date.now()),
     name,
-    role:"Шақыру қажет"
-  });
-
-  input.value = "";
-
-  saveData();
-  addHistory("Отбасы мүшесі қосылды");
-  renderFamily();
-}
-
-function renderFamily() {
-  const box = document.getElementById("family");
-  box.replaceChildren();
-
-  data.family.forEach(member => {
-    createItem(box,member.name,member.role);
-  });
-}
-
-// ========================================
-// ХАБАРЛАМА ПАРАМЕТРЛЕРІ
-// ========================================
-
-function saveSettings() {
-  data.settings = {
-    alert:document.getElementById("alertEnabled").checked,
-    sms:document.getElementById("smsEnabled").checked,
-    family:document.getElementById("familyEnabled").checked,
-    offline:document.getElementById("offlineEnabled").checked
+    price,
+    qty,
+    category:$('pcat').value,
+    desc:$('pdesc').value.trim(),
+    shop:'Мақұлданған дүкен'
   };
 
-  saveData();
-  addHistory("Хабарлама параметрлері сақталды");
+  products.push(p);
+  save(STORE,products);
 
-  alert("Параметрлер сақталды");
+  ['pname','pprice','pqty','pdesc'].forEach(id=>$(id).value='');
+
+  renderAll();
+  alert('Тауар демо режимде сақталды.');
+}
+function buyProduct(id){let p=products.find(x=>x.id===id);if(!p)return;if(p.qty<1){alert('Қоймада тауар жоқ.');return}let n=prompt('Саны:', '1');if(n===null)return;n=Number(n);if(!Number.isInteger(n)||n<1||n>p.qty){alert('Сан дұрыс емес немесе қоймада жеткіліксіз.');return}p.qty-=n;orders.push({id:String(Date.now()),type:'Тауар',name:p.name,quantity:n,total:p.price*n,status:'Жаңа'});save(STORE,products);save(ORD,orders);renderAll();alert('Демо тапсырыс жасалды. Нақты сатушыға жіберілген жоқ.')}
+function applySeller(){let app={id:String(Date.now()),store:$('storeName').value.trim(),owner:$('ownerName').value.trim(),phone:$('ownerPhone').value.trim(),address:$('storeAddress').value.trim(),type:$('storeType').value,status:'Тексерілуде'};if(!app.store||!app.owner||!app.phone||!app.address){alert('Барлық негізгі өрісті толтырыңыз.');return}sellerApps.push(app);save(APPS,sellerApps);['storeName','ownerName','ownerPhone','storeAddress'].forEach(id=>$(id).value='');renderApps();renderAll();alert('Өтінім демо түрде сақталды.')}
+function renderApps(){
+  $('sellerApps').innerHTML=sellerApps.length
+    ?sellerApps.map(a=>`
+      <div class="item">
+        <b>${esc(a.store)}</b> — ${esc(a.status)}
+        <div class="smallmuted">
+          Сауда бағыты: ${esc(a.type||'Көрсетілмеген')}
+        </div>
+      </div>
+    `).join('')
+    :'Әзірге өтінім жоқ.';
 }
 
-function renderSettings() {
-  document.getElementById("alertEnabled").checked =
-    data.settings.alert;
+function filterHealth(){
+  const q=($('healthSearch')?.value||'').trim().toLowerCase();
 
-  document.getElementById("smsEnabled").checked =
-    data.settings.sms;
-
-  document.getElementById("familyEnabled").checked =
-    data.settings.family;
-
-  document.getElementById("offlineEnabled").checked =
-    data.settings.offline;
+  document.querySelectorAll('#healthGrid .item').forEach(card=>{
+    const text=(card.dataset.name||card.textContent||'').toLowerCase();
+    card.style.display=text.includes(q)?'':'none';
+  });
 }
 
-// ========================================
-// SOS
-// ========================================
+function postListing(section){
+  let title=prompt(section+' бөліміне хабарландыру атауы:');
+  if(!title||!title.trim())return;
 
-function showSOS() {
-  const approved = confirm(
-    "112 нөміріне қоңырау шалу керек пе?\n\n" +
-    "Тек нақты төтенше жағдайда растаңыз."
-  );
+  let desc=prompt('Қысқаша сипаттамасы:')||'';
 
-  if(approved) {
-    addHistory("Пайдаланушы 112 қоңырауын таңдады");
-    window.location.href = "tel:112";
-  }
-}
+  posts.push({
+    id:String(Date.now()),
+    section,
+    title:title.trim(),
+    desc,
+    status:'Жариялауға дайын'
+  });
 
-// ========================================
-// НЕГІЗГІ ЖАҒДАЙ
-// ========================================
-
-function renderAll() {
-  renderHomes();
-  renderAddress();
-  renderRooms();
-  renderDevices();
-  renderFamily();
-  renderSettings();
-  renderHistory();
-  renderAlerts();
-
-  document.getElementById("mainStatus").textContent =
-    "ДЕМО РЕЖИМІ";
-
-  document.getElementById("connection").textContent =
-    "Нақты датчиктерге және серверге қосылмаған";
-
-  document.getElementById("lastCheck").textContent =
-    "Соңғы ашылуы: " + new Date().toLocaleString("kk-KZ");
-}
-
-// ========================================
-// ІСКЕ ҚОСУ
-// ========================================
-
-loadData();
-renderAll();
-
-if(data.history.length === 0) {
-  addHistory("IZDE FIRE GUARD кабинеті іске қосылды");
-}
-
+  save(POSTS,posts);
+  renderListings();
+  alert('Хабарландыру осы құрылғыда сақталды.');} 
+function renderListings(){let map={animals:'animalsList',vehicles:'vehiclesList',jobs:'jobsList',agri:'agriList',property:'propertyList',services:'servicesList',food:'foodList',health:'healthList',education:'educationList',travel:'travelList'};Object.entries(map).forEach(([key,id])=>{let arr=(samples[key]||[]).map(x=>({title:x[0],desc:x[2],section:key})).concat(posts.filter(p=>p.section===({animals:'Жануарлар',vehicles:'Көлік',jobs:'Жұмыс',agri:'Ауыл шаруашылығы',property:'Жылжымайтын мүлік',services:'Қызметтер',food:'Тамақ',health:'Денсаулық',education:'Білім',travel:'Саяхат'}[key])).map(p=>({title:p.title,desc:p.desc})));$(id).innerHTML=arr.map(x=>`<div class="item"><span class="badge">${esc(key)}</span><h3 style="margin-top:9px">${esc(x.title)}</h3><p class="muted">${esc(x.desc)}</p><button class="btn light small" onclick="alert('Байланысу функциясы сервер қосылғанда іске қосылады.')">Байланысу</button></div>`).join('')})}
+function requestDelivery(){let a=$('fromPlace').value.trim(),b=$('toPlace').value.trim();if(!a||!b){alert('Қай жерден және қай жерге екенін жазыңыз.');return}orders.push({id:String(Date.now()),type:$('deliveryType').value,name:a+' → '+b,quantity:1,total:0,status:'Жаңа өтінім'});save(ORD,orders);renderAll();alert('Өтінім демо түрде сақталды. Жүргізушіге жіберілген жоқ.')}
+function openMap(){let q=encodeURIComponent(($('fromPlace').value+' '+$('toPlace').value).trim()||'Шымкент');window.open('https://www.google.com/maps/search/'+q,'_blank')}
+function adminLogin(){if($('adminKey').value!=='IZDE2026'){alert('Демо код қате.');return}$('adminPanel').style.display='block';renderAdmin()}
+function renderAdmin(){$('statProducts').textContent=products.length;$('statOrders').textContent=orders.length;$('statSellers').textContent=sellerApps.length;$('adminOrders').innerHTML=orders.length?orders.map(o=>`<div class="item"><b>${esc(o.type)}:</b> ${esc(o.name)} <span class="badge">${esc(o.status)}</span><div class="smallmuted">Саны: ${o.quantity||1} • ${fmt(o.total||0)} ₸</div><button class="btn small light" onclick="setOrderStatus('${o.id}')">Мәртебесін өзгерту</button></div>`).join(''):'Өтінім жоқ.';$('adminSellers').innerHTML=sellerApps.length?sellerApps.map(a=>`<div class="item"><b>${esc(a.store)}</b> — ${esc(a.status)}<div class="smallmuted">${esc(a.owner)} / ${esc(a.phone)}</div><button class="btn small" onclick="approveSeller('${a.id}')">Мақұлдау</button></div>`).join(''):'Сатушы өтінімі жоқ.'}
+function approveSeller(id){let a=sellerApps.find(x=>x.id===id);if(a){a.status='Демо мақұлданды';save(APPS,sellerApps);renderApps();renderAdmin()}}
+function setOrderStatus(id){let o=orders.find(x=>x.id===id);if(!o)return;let s=prompt('Жаңа мәртебе:',o.status);if(s){o.status=s;save(ORD,orders);renderAdmin()}}
+function exportData(){let data={products,orders,sellerApps,posts,exportedAt:new Date().toISOString()};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='izde-backup.json';a.click();URL.revokeObjectURL(url)}
+function clearDemo(){if(!confirm('Осы браузердегі IZDE демо деректерін өшіресіз бе? Алдымен JSON көшірмесін сақтаңыз.'))return;[STORE,ORD,APPS,POSTS].forEach(k=>localStorage.removeItem(k));products=[];orders=[];sellerApps=[];posts=[];renderAll();renderAdmin()}
+const langs=['Қазақша','Орысша','Ағылшынша','Өзбекше','Қырғызша','Тәжікше','Түрікменше','Түрікше','Қытайша (мандарин)','Жапонша','Корейше','Моңғолша','Арабша','Парсыша','Иврит','Хинди','Урду','Бенгал','Пенджаби','Непал','Тай','Вьетнам','Индонезия','Малай','Филиппин','Французша','Немісше','Испанша','Португалша','Итальянша','Нидерландша','Полякша','Украинша','Чехше','Словакша','Венгрше','Румынша','Болгарша','Грекше','Сербше','Хорватша','Боснияша','Албанша','Шведше','Норвегше','Датша','Финше','Исландша','Ирландша','Уэльсше','Латынша','Суахили','Африкаанс','Амхар','Сомали','Йоруба','Зулу','Каталан','Грузинше','Армянша','Әзербайжанша','Беларусьша','Латышша','Литваша','Эстонша','Македонша','Маратхи','Тамил','Телугу','Каннада','Малаялам','Сингал','Бирма','Кхмер','Лаос','Пушту','Күрдше','Люксембургше','Мальташа','Гаити креолы','Гуджарати','Одия','Бходжпури','Қазақша ым тілі'];
+function initLanguages(){['fromLang','toLang'].forEach(id=>$(id).innerHTML=langs.map((l,i)=>`<option ${id==='fromLang'&&i===2||id==='toLang'&&i===0?'selected':''}>${esc(l)}</option>`).join(''));$('languageCount').textContent=langs.length+' тіл атауы енгізілді';$('languageList').textContent=langs.join(' • ')}
+function translateDemo(){let t=$('translateInput').value.trim();if(!t){alert('Аударатын мәтінді енгізіңіз.');return}$('translateResult').textContent='Демо режим: нақты аударма жасау үшін API қосылуы қажет. Таңдалған бағыт: '+$('fromLang').value+' → '+$('toLang').value+'. Мәтін: '+t}
+function voiceNotice(){alert('Дауыс тану және дыбыстап аудару үшін микрофон рұқсаты мен сөйлеу/аударма API қажет.')}
+function cameraNotice(){alert('Камерамен аудару үшін камера рұқсаты және OCR/аударма қызметі қажет.')}
+const securityItems=[
+'HTTPS және TLS арқылы байланыс шифрлау','Құпиясөздерді қауіпсіз хэштеу (Argon2/bcrypt)','SMS немесе электрондық пошта арқылы растау','Екі факторлы аутентификация (2FA)','Серверлік рөлдер мен рұқсаттарды басқару','Әр сатушы деректерін серверде оқшаулау','Әкімшіге қосымша қорғаныс және MFA','Сессия мерзімі және қауіпсіз шығу','Кіру әрекеттерін шектеу (rate limiting)','Қате құпиясөз әрекеттерін бақылау','CSRF қорғанысы','XSS шабуылдарынан қорғаныс және шығару тазалығы','SQL injection-нан қорғаныс (параметрленген сұрау)','Файл жүктеу түрі мен өлшемін тексеру','Зиянды файлдарды тексеру','Деректер базасының шифрланған резервтік көшірмесі','Қалпына келтіру жоспары және сынақ','Қауіпсіздік оқиғаларының аудит журналы','Құпия деректерді ең аз көлемде жинау','Құпиялық саясаты және келісім алу','Төлемді сертификатталған провайдер арқылы өңдеу','API кілттерін серверде сақтау','Осалдықтарды жаңарту және тәуелділіктерді тексеру','Мониторинг және күмәнді белсенділікті анықтау','Инцидентке жауап беру және қолжетімділікті тоқтату'
+];
+function renderSecurity(){let done=read('izde_security_demo_v1',[]);$('securityList').innerHTML=securityItems.map((s,i)=>`<label class="check"><input type="checkbox" ${done.includes(i)?'checked':''} onchange="toggleSecurity(${i},this.checked)"><span><b>${i+1}.</b> ${s}<br><small class="smallmuted">Жоспар / тексеру тармағы — нақты серверлік іске асу бөлек расталады.</small></span></label>`).join('');$('securityProgress').textContent=done.length+'/25 белгіленген'}
+function toggleSecurity(i,v){let d=read('izde_security_demo_v1',[]);d=v?[...new Set([...d,i])]:d.filter(x=>x!==i);save('izde_security_demo_v1',d);renderSecurity()}
+function globalFind(){let q=$('globalSearch').value.trim();if(!q){showTab('market');return}$('marketSearch').value=q;showTab('market');renderProducts()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmt(n){return Number(n||0).toLocaleString('kk-KZ')}
+function renderAll(){renderHome();renderProducts();renderApps();renderListings();renderAdmin();renderSecurity()}
+initLanguages();renderAll();
 </script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("IZDE іске қосылды"))
+      .catch(error => console.error("Қате:", error));
+  });
+}
+</script>
+
+<script src="./jobs.js"></script>
 
 </body>
 </html>
+ 
