@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#091914">
+<title>IZDE FIRE GUARD</title>
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:#091914;
+  color:#eafff5;
+  font-family:Arial,sans-serif;
+}
+
+header {
+  padding:20px;
+  background:#0c251d;
+  border-bottom:1px solid #15543e;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo {
+  color:#13d69a;
+  font-size:21px;
+  font-weight:bold;
+}
+
+.container {
+  max-width:850px;
+  margin:auto;
+  padding:16px;
+}
+
+h2 { font-size:20px; }
+
+.status {
+  background:#103b2c;
+  border:1px solid #087f62;
+  padding:18px;
+  border-radius:16px;
+  margin-bottom:16px;
+}
+
+.status h2 {
+  color:#19e6a1;
+  margin:0 0 8px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.card {
+  background:#102820;
+  border:1px solid #204b3b;
+  border-radius:14px;
+  padding:16px;
+  min-height:115px;
+}
+
+.card small { color:#9bb9aa; }
+
+.value {
+  font-size:25px;
+  font-weight:bold;
+  margin-top:12px;
+}
+
+.green { color:#19df96; }
+.yellow { color:#ffcc4d; }
+.red { color:#ff5757; }
+
+.section {
+  margin-top:24px;
+}
+
+button {
+  background:#087f62;
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:12px 16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:active { opacity:.7; }
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px;
+}
+
+.item {
+  padding:14px;
+  margin-top:9px;
+  background:#102820;
+  border:1px solid #204b3b;
+  border-radius:12px;
+}
+
+.item span {
+  float:right;
+  color:#19df96;
+}
+
+input {
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  background:#102820;
+  color:white;
+  border:1px solid #28604a;
+  border-radius:9px;
+}
+
+footer {
+  padding:25px;
+  text-align:center;
+  color:#82a596;
+  font-size:12px;
+}
+
+@media(max-width:420px) {
+  .grid { gap:8px; }
+  .card { padding:12px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <div class="logo">IZDE</div>
+    <small>FIRE GUARD</small>
+  </div>
+  <div>🛡️ Қауіпсіздік</div>
+</header>
+
+<main class="container">
+
+  <h2>Менің үйім</h2>
+
+  <div class="status">
+    <h2 id="mainStatus">ҚАЛЫПТЫ ЖАҒДАЙ</h2>
+    <p id="connection">Демонстрациялық режим</p>
+    <small>Үйдегі қауіпсіздік мониторингі</small>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <small>🌡️ Үй температурасы</small>
+      <div class="value" id="temperature">22°C</div>
+      <small id="coldStatus">Қалыпты</small>
+    </div>
+
+    <div class="card">
+      <small>🔥 Түтін датчигі</small>
+      <div class="value green" id="smoke">Қалыпты</div>
+      <small>Түтінді бақылау</small>
+    </div>
+
+    <div class="card">
+      <small>💨 Газ датчигі</small>
+      <div class="value green" id="gas">Қалыпты</div>
+      <small>Газ деңгейін бақылау</small>
+    </div>
+
+    <div class="card">
+      <small>⚠️ CO датчигі</small>
+      <div class="value green" id="co">Қалыпты</div>
+      <small>Иіс газын бақылау</small>
+    </div>
+
+    <div class="card">
+      <small>💧 Ылғалдылық</small>
+      <div class="value" id="humidity">45%</div>
+      <small>Үй ішіндегі ылғалдылық</small>
+    </div>
+
+    <div class="card">
+      <small>🔋 Аккумулятор</small>
+      <div class="value" id="battery">92%</div>
+      <small>Қуат деңгейі</small>
+    </div>
+
+  </div>
+
+  <section class="section">
+    <h2>🏠 Құрылғылар</h2>
+    <div class="item">
+      FIRE GUARD - 001
+      <span id="deviceStatus">Демо</span>
+      <p><small>Құрылғының жағдайы</small></p>
+    </div>
+    <div class="actions">
+      <button onclick="addDevice()">+ Құрылғы қосу</button>
+      <button onclick="checkDevice()">Тексеру</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>👨‍👩‍👧‍👦 Отбасы мүшелері</h2>
+    <div id="family">
+      <div class="item">Әке <span>Иесі</span></div>
+      <div class="item">Ана <span>Демо</span></div>
+    </div>
+    <input id="familyName" placeholder="Отбасы мүшесінің аты">
+    <button onclick="addFamily()">Мүше қосу</button>
+  </section>
+
+  <section class="section">
+    <h2>🔔 Қауіп туралы хабарламалар</h2>
+    <div id="alerts">
+      <div class="item">
+        Жүйе демонстрациялық режимде жұмыс істеп тұр.
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>📋 Оқиғалар тарихы</h2>
+    <div id="history">
+      <div class="item">Кабинет ашылды</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>🏡 Үй параметрлері</h2>
+    <input id="homeAddress" placeholder="Үй мекенжайы">
+    <button onclick="saveAddress()">Мекенжайды сақтау</button>
+    <div class="item" id="addressResult">
+      Мекенжай енгізілмеген
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  IZDE FIRE GUARD<br>
+  Отбасы қауіпсіздігі — басты мақсатымыз.
+</footer>
+
+<script>
+"use strict";
+
+// DEMO: нақты датчиктерге қосылмаған
+
+function addHistory(message) {
+  const history = document.getElementById("history");
+  const item = document.createElement("div");
+  item.className = "item";
+  item.textContent =
+    new Date().toLocaleString("kk-KZ") + " — " + message;
+  history.prepend(item);
+}
+
+function addAlert(message) {
+  const alerts = document.getElementById("alerts");
+  const item = document.createElement("div");
+  item.className = "item";
+  item.textContent = message;
+  alerts.prepend(item);
+}
+
+function addFamily() {
+  const input = document.getElementById("familyName");
+  const name = input.value.trim();
+
+  if (!name) {
+    alert("Атын енгізіңіз");
+    return;
+  }
+
+  const item = document.createElement("div");
+  item.className = "item";
+  item.textContent = name + " — шақыру қажет";
+
+  document.getElementById("family").appendChild(item);
+  input.value = "";
+
+  addHistory("Отбасы мүшесі қосылды");
+}
+
+function addDevice() {
+  addAlert("Жаңа құрылғыны тіркеу функциясы әзірленуде.");
+  addHistory("Құрылғы қосу сұралды");
+}
+
+function checkDevice() {
+  addAlert("Нақты датчик байланысы әлі орнатылмаған.");
+  addHistory("Құрылғы тексерілді");
+}
+
+function saveAddress() {
+  const address =
+    document.getElementById("homeAddress").value.trim();
+
+  if (!address) {
+    alert("Мекенжайды енгізіңіз");
+    return;
+  }
+
+  document.getElementById("addressResult").textContent =
+    address;
+
+  addHistory("Үй мекенжайы енгізілді");
+}
+
+// Температура шегінің демонстрациялық мысалы
+function showTemperature(value) {
+  const temperature =
+    document.getElementById("temperature");
+
+  const coldStatus =
+    document.getElementById("coldStatus");
+
+  const mainStatus =
+    document.getElementById("mainStatus");
+
+  temperature.textContent = value + "°C";
+
+  if (value < 10) {
+    temperature.className = "value red";
+    coldStatus.textContent = "Шұғыл суып кету қаупі";
+    mainStatus.textContent = "ТӨМЕН ТЕМПЕРАТУРА";
+  } else if (value < 18) {
+    temperature.className = "value yellow";
+    coldStatus.textContent = "Үй суып бара жатыр";
+    mainStatus.textContent = "ЕСКЕРТУ";
+  } else {
+    temperature.className = "value green";
+    coldStatus.textContent = "Қалыпты";
+    mainStatus.textContent = "ДЕМО ЖАҒДАЙЫ";
+  }
+}
+
+addHistory("Демонстрациялық кабинет іске қосылды");
+</script>
+
+</body>
+</html>
