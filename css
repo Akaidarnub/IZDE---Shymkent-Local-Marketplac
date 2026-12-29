@@ -28,44 +28,34 @@
   gap: 10px;
   padding: 17px;
   color: white;
-  background: linear-gradient(
-    120deg,
-    #064b3c,
-    #087f62
-  );
+  background: linear-gradient(120deg, #064b3c, #087f62);
   border-radius: 17px;
   border-bottom: 3px solid var(--taxi-gold);
 }
 
-.taxi-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.taxi-brand-icon {
-  font-size: 34px;
-  color: var(--taxi-gold);
-}
-
-.taxi-brand h2 {
-  margin: 0;
+.taxi-header strong {
+  display: block;
   font-size: 23px;
   letter-spacing: 1px;
 }
 
-.taxi-brand small {
+.taxi-header small {
+  display: block;
   color: #d7eee6;
   font-size: 11px;
+  margin-top: 4px;
 }
 
+.taxi-city,
 .taxi-kz {
   border: 1px solid var(--taxi-gold);
   border-radius: 20px;
   padding: 7px 10px;
   color: #f7df9a;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: bold;
+  white-space: nowrap;
+  background: var(--taxi-dark);
 }
 
 .taxi-hero {
@@ -74,20 +64,9 @@
   text-align: center;
   color: white;
   border-radius: 18px;
-  background: linear-gradient(
-    130deg,
-    #064b3c,
-    #087f62 65%,
-    #0ba98b
-  );
+  background: linear-gradient(130deg, #064b3c, #087f62 65%, #0ba98b);
   border: 2px solid var(--taxi-gold);
   overflow: hidden;
-}
-
-.taxi-ornament {
-  color: #e7c35f;
-  font-size: 24px;
-  letter-spacing: 12px;
 }
 
 .taxi-hero h2 {
@@ -98,11 +77,6 @@
 .taxi-hero p {
   font-size: 13px;
   color: #e5f4ed;
-}
-
-.taxi-car-symbol {
-  font-size: 65px;
-  margin-top: 10px;
 }
 
 .taxi-panel {
@@ -127,7 +101,8 @@
   margin: 12px 0 5px;
 }
 
-.taxi-panel input {
+.taxi-panel input,
+.taxi-panel select {
   width: 100%;
   min-height: 45px;
   border: 1px solid #cbded5;
@@ -140,10 +115,7 @@
 
 .taxi-vehicles {
   display: grid;
-  grid-template-columns: repeat(
-    3,
-    minmax(0, 1fr)
-  );
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -166,18 +138,13 @@
   background: #e8f6ef;
 }
 
-.taxi-vehicle img {
-  width: 100%;
-  height: 62px;
-  object-fit: contain;
-}
-
-.taxi-vehicle-icon {
-  font-size: 27px;
-}
-
 .taxi-vehicle strong {
   font-size: 11px;
+  text-align: center;
+}
+
+.taxi-vehicle span {
+  font-size: 10px;
   text-align: center;
 }
 
@@ -192,6 +159,22 @@
   text-align: center;
 }
 
+.taxi-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  padding: 12px;
+  background: #e8f6ef;
+  border-radius: 11px;
+}
+
+.taxi-price strong {
+  color: var(--taxi-green);
+  font-size: 18px;
+}
+
 .taxi-main-button,
 .taxi-online-button {
   display: block;
@@ -201,11 +184,7 @@
   border: none;
   border-radius: 12px;
   color: white;
-  background: linear-gradient(
-    110deg,
-    #087f62,
-    #0ba77e
-  );
+  background: linear-gradient(110deg, #087f62, #0ba77e);
   font-size: 15px;
   font-weight: bold;
   cursor: pointer;
@@ -216,6 +195,7 @@
   border: 1px solid var(--taxi-gold);
 }
 
+.taxi-note,
 .taxi-demo-note {
   color: #74877e;
   font-size: 11px;
@@ -223,6 +203,7 @@
   text-align: center;
 }
 
+.taxi-order,
 .taxi-order-card {
   background: #f4f9f6;
   border: 1px solid #dce8e1;
@@ -233,9 +214,16 @@
   overflow-wrap: anywhere;
 }
 
+.taxi-order p,
 .taxi-order-card p {
   font-size: 12px;
   margin: 6px 0;
+}
+
+.taxi-order small {
+  display: block;
+  margin-top: 7px;
+  color: #74877e;
 }
 
 .taxi-cancel {
@@ -244,6 +232,8 @@
   background: white;
   padding: 8px 13px;
   border-radius: 9px;
+  margin-top: 10px;
+  cursor: pointer;
 }
 
 .taxi-footer {
@@ -254,7 +244,17 @@
   font-weight: bold;
 }
 
-/* Телефон экраны */
+.taxi-main-button:active,
+.taxi-online-button:active {
+  transform: scale(0.98);
+}
+
+.taxi-vehicle:focus-visible,
+.taxi-main-button:focus-visible,
+.taxi-online-button:focus-visible {
+  outline: 3px solid var(--taxi-gold);
+  outline-offset: 3px;
+}
 
 @media (max-width: 360px) {
   .taxi-vehicles {
@@ -268,20 +268,4 @@
   .taxi-hero h2 {
     font-size: 18px;
   }
-}
-
-/* Басу эффектісі */
-
-.taxi-main-button:active,
-.taxi-online-button:active {
-  transform: scale(0.98);
-}
-
-/* Қолжетімділік */
-
-.taxi-vehicle:focus-visible,
-.taxi-main-button:focus-visible,
-.taxi-online-button:focus-visible {
-  outline: 3px solid var(--taxi-gold);
-  outline-offset: 3px;
 }
