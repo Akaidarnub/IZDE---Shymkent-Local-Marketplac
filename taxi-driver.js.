@@ -1,0 +1,174 @@
+/* IZDE TAXI — жүргізуші кабинеті (демо нұсқа) */
+
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "izde_taxi_driver_v1";
+
+  function getData() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+
+      return saved ? JSON.parse(saved) : {
+        name: "",
+        phone: "",
+        vehicle: "standard",
+        plate: "",
+        online: false,
+        registered: false
+      };
+    } catch (error) {
+      console.error("IZDE TAXI: жүргізуші дерегін оқу қатесі", error);
+
+      return {
+        name: "",
+        phone: "",
+        vehicle: "standard",
+        plate: "",
+        online: false,
+        registered: false
+      };
+    }
+  }
+
+  function save(data) {
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(data)
+      );
+
+      return true;
+    } catch (error) {
+      console.error("IZDE TAXI: сақтау қатесі", error);
+      return false;
+    }
+  }
+
+  function register(driver) {
+    const data = {
+      name: String(driver.name || "").trim(),
+      phone: String(driver.phone || "").trim(),
+      vehicle: String(driver.vehicle || "standard"),
+      plate: String(driver.plate || "").trim(),
+      online: false,
+      registered: true
+    };
+
+    if (!data.name || !data.phone || !data.plate) {
+      return {
+        success: false,
+        message: "Барлық мәліметті толтырыңыз."
+      };
+    }
+
+    if (!save(data)) {
+      return {
+        success: false,
+        message: "Мәлімет сақталмады."
+      };
+    }
+
+    return {
+      success: true,
+      message: "Жүргізуші демо кабинетке тіркелді."
+    };
+  }
+
+  function toggleOnline() {
+    const data = getData();
+
+    if (!data.registered) {
+      return {
+        success: false,
+        message: "Алдымен жүргізуші ретінде тіркеліңіз."
+      };
+    }
+
+    data.online = !data.online;
+
+    if (!save(data)) {
+      return {
+        success: false,
+        message: "Күйді сақтау мүмкін болмады."
+      };
+    }
+
+    return {
+      success: true,
+      online: data.online,
+      message: data.online
+        ? "Сіз демо режимде желідесіз."
+        : "Сіз желіден шықтыңыз."
+    };
+  }
+
+  function acceptOrder(orderId) {
+    const driver = getData();
+
+    if (!driver.registered || !driver.online) {
+      return {
+        success: false,
+        message: "Тапсырыс алу үшін жүргізуші желіде болуы керек."
+      };
+    }
+
+    let orders = [];
+
+    try {
+      orders = JSON.parse(
+        localStorage.getItem("izde_taxi_orders_v1") || "[]"
+      );
+    } catch (error) {
+      orders = [];
+    }
+
+    const order = orders.find(
+      item => String(item.id) === String(orderId)
+    );
+
+    if (!order) {
+      return {
+        success: false,
+        message: "Тапсырыс табылмады."
+      };
+    }
+
+    if (order.status !== "new") {
+      return {
+        success: false,
+        message: "Бұл тапсырыс бос емес."
+      };
+    }
+
+    order.status = "accepted";
+    order.driverName = driver.name;
+    order.driverPhone = driver.phone;
+    order.driverPlate = driver.plate;
+
+    try {
+      localStorage.setItem(
+        "izde_taxi_orders_v1",
+        JSON.stringify(orders)
+      );
+    } catch (error) {
+      return {
+        success: false,
+        message: "Тапсырысты сақтау мүмкін болмады."
+      };
+    }
+
+    return {
+      success: true,
+      message: "Тапсырыс қабылданды."
+    };
+  }
+
+  window.IZDE_TAXI_DRIVER = {
+    getData,
+    save,
+    register,
+    toggleOnline,
+    acceptOrder
+  };
+})();
