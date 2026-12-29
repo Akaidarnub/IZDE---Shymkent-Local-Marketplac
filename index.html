@@ -216,24 +216,33 @@ hr{border:0;border-top:1px solid var(--line);margin:13px 0}
 <section class="section" id="education">
  <h1>🎓 Білім және оқу</h1><div id="educationList" class="grid"></div><button class="btn" onclick="postListing('Білім')">Курс жариялау</button>
 </section>
+
 <section class="section" id="travel">
  <h1>🧳 Саяхат және туризм</h1><div id="travelList" class="grid"></div><button class="btn" onclick="postListing('Саяхат')">Ұсыныс қосу</button>
 </section>
 
-
-
+<!-- ДҰРЫСТАЛҒАН 15 ТІЛДІК АУДАРМА БӨЛІМІ -->
+<section class="section" id="translate">
   <h1>🌍 IZDE Translate</h1>
   <p class="muted">Қазақстан тұрғындары мен шетелдік қонақтарға арналған 15 тілдік аударма орталығы.</p>
 
-  
+  <div class="card stack">
+    <div class="formgrid">
+      <div>
+        <label>Қай тілден</label>
+        <select id="fromLang"></select>
+      </div>
+      <div>
+        <label>Қай тілге</label>
+        <select id="toLang"></select>
+      </div>
     </div>
 
     <button class="btn light" onclick="swapLanguages()">⇄ Тілдерді ауыстыру</button>
 
     <div>
       <label>Аударатын мәтін</label>
-      <textarea id="translateInput" rows="5" maxlength="5000"
-        placeholder="Мәтінді осында жазыңыз..."></textarea>
+      <textarea id="translateInput" rows="5" maxlength="5000" placeholder="Мәтінді осында жазыңыз..."></textarea>
       <div class="row between">
         <span class="smallmuted" id="translateChars">0 / 5000</span>
         <button class="btn light small" onclick="clearTranslation()">Тазалау</button>
@@ -244,11 +253,8 @@ hr{border:0;border-top:1px solid var(--line);margin:13px 0}
 
     <div>
       <label>Аударма нәтижесі</label>
-      <div class="transresult" id="translateResult">
-        Аударма нәтижесі осында көрінеді.
-      </div>
-      <button class="btn light small" style="margin-top:8px"
-        onclick="copyTranslation()">📋 Нәтижені көшіру</button>
+      <div class="transresult" id="translateResult">Аударма нәтижесі осында көрінеді.</div>
+      <button class="btn light small" style="margin-top:8px" onclick="copyTranslation()">📋 Нәтижені көшіру</button>
     </div>
   </div>
 
@@ -304,34 +310,8 @@ hr{border:0;border-top:1px solid var(--line);margin:13px 0}
   </div>
 </section>
 
-  
-  <div class="card stack">
-   <div class="formgrid">
-    <div><label>Қай тілден</label><select id="fromLang"></select></div>
-    <div><label>Қай тілге</label><select id="toLang"></select></div>
-   </div>
-   <label>Мәтін</label><textarea id="translateInput" rows="4" placeholder="Аударатын мәтінді жазыңыз..."></textarea>
-   <button class="btn" onclick="translateDemo()">Аудару</button>
-   <div><label>Нәтиже</label><div class="transresult" id="translateResult">Аударма нәтижесі осында көрінеді.</div></div>
-   <div class="grid2"><button class="btn light" onclick="voiceNotice()">🎙️ Дауыс арқылы аудару</button><button class="btn light" onclick="cameraNotice()">📷 Камерамен аудару</button></div>
-   <button class="btn light" onclick="alert('Екіжақты сөйлесу режимі серверлік дауыс аудармасы қосылғанда іске қосылады.')">👥 Екі адам сөйлесу режимі</button>
-  </div>
-  <div class="card" style="margin-top:12px">
-   <h2>Тілдер тізімі</h2>
-   <p class="muted">Тізім интерфейске енгізілді. Нақты аударма үшін сыртқы аударма API қажет; барлық тіл мен дауыс режимі бірдей қолжетімді болмауы мүмкін.</p>
-   <div id="languageCount" class="badge"></div>
-   <div id="languageList" class="muted" style="margin-top:10px;line-height:1.8"></div>
-  </div>
-  <div class="card" style="margin-top:12px">
-   <h2>Кәсіби аудармашы табу</h2>
-   <div class="formgrid">
-    <select id="humanLang"><option>Ағылшын</option><option>Қытай</option><option>Араб</option><option>Түрік</option><option>Орыс</option><option>Француз</option></select>
-    <select id="humanType"><option>Ауызша аударма</option><option>Жазбаша аударма</option><option>Туристік гид</option><option>Құжат аудармасы</option></select>
-   </div>
-   <button class="btn" onclick="alert('Аудармашы іздеу өтінімі демо режимде. Нақты мамандар базасы қосылуы керек.')">Аудармашы іздеу</button>
-  </div>
-</section>
-
+<!-- ДҰРЫСТАЛҒАН ТАКСИ ЖӘНЕ ЖЕТКІЗУ БӨЛІМІ -->
+<section class="section" id="delivery">
   <h1>🚕 Такси және жеткізу</h1>
   <div class="card stack">
    <div><label>Қай жерден?</label><input id="fromPlace" placeholder="Мекенжай"></div>
@@ -393,10 +373,7 @@ const categories=[
  ['market','🛒','Маркетплейс','Тауарлар мен дүкендер'],
  ['seller','🏬','Дүкен және қойма','Сатушы кабинеті'],
  ['animals','🐄','Жануарлар','Мал және үй жануарлары'],
-
- // FIRE GUARD — жеке бетке өтетін басты бет карточкасы
  ['fireguard','🛡️','Өрт және қауіпсіздік','Газ, түтін, температура және үй қауіпсіздігі'],
-
  ['vehicles','🚗','Көлік','Авто және арнайы техника'],
  ['jobs','👷','Жұмыс','Бос орындар мен түйіндеме'],
  ['agri','🌾','Ауыл шаруашылығы','Фермерлер мен өнімдер'],
@@ -435,7 +412,6 @@ $('nav').addEventListener('click',e=>{
  if(b)showTab(b.dataset.tab);
 });
 
-// Басты бет карточкалары: FIRE GUARD бөлек HTML бетіне ашылады.
 function renderHome(){
  $('homeCategories').innerHTML=categories.map(c=>`
   <button class="category" onclick="${c[0]==='fireguard'?"location.href='./fire-guard.html'":`showTab('${c[0]}')`}">
@@ -596,26 +572,28 @@ function clearDemo(){
 }
 
 const langs=[
-  'Қазақша',
-  'Ағылшынша',
-  'Қытайша (мандарин)',
-  'Испанша',
-  'Орысша',
-  'Арабша',
-  'Французша',
-  'Хинди',
-  'Португалша',
-  'Немісше',
-  'Жапонша',
-  'Түрікше',
-  'Корейше',
-  'Индонезияша',
-  'Өзбекше'
+ 'Қазақша',
+ 'Ағылшынша',
+ 'Қытайша (мандарин)',
+ 'Испанша',
+ 'Орысша',
+ 'Арабша',
+ 'Французша',
+ 'Хинди',
+ 'Португалша',
+ 'Немісше',
+ 'Жапонша',
+ 'Түрікше',
+ 'Корейше',
+ 'Индонезияша',
+ 'Өзбекше'
 ];
 
 function initLanguages(){
  ['fromLang','toLang'].forEach(id=>{
-  $(id).innerHTML=langs.map((l,i)=>`<option ${id==='fromLang'&&i===2||id==='toLang'&&i===0?'selected':''}>${esc(l)}</option>`).join('');
+  $(id).innerHTML=langs.map((l,i)=>
+   `<option value="${esc(l)}" ${id==='fromLang'&&i===2||id==='toLang'&&i===0?'selected':''}>${esc(l)}</option>`
+  ).join('');
  });
  $('languageCount').textContent=langs.length+' тіл атауы енгізілді';
  $('languageList').textContent=langs.join(' • ');
@@ -627,8 +605,61 @@ function translateDemo(){
  $('translateResult').textContent='Демо режим: нақты аударма жасау үшін API қосылуы қажет. Таңдалған бағыт: '+$('fromLang').value+' → '+$('toLang').value+'. Мәтін: '+t;
 }
 
-function voiceNotice(){alert('Дауыс тану және дыбыстап аудару үшін микрофон рұқсаты мен сөйлеу/аударма API қажет.')}
-function cameraNotice(){alert('Камерамен аудару үшін камера рұқсаты және OCR/аударма қызметі қажет.')}
+function swapLanguages(){
+ const from=$('fromLang');
+ const to=$('toLang');
+ const a=from.value;
+ const b=to.value;
+ from.value=b;
+ to.value=a;
+}
+
+function clearTranslation(){
+ $('translateInput').value='';
+ $('translateResult').textContent='Аударма нәтижесі осында көрінеді.';
+ $('translateChars').textContent='0 / 5000';
+}
+
+function copyTranslation(){
+ const result=$('translateResult').textContent.trim();
+
+ if(!result || result==='Аударма нәтижесі осында көрінеді.'){
+  alert('Көшіретін аударма жоқ.');
+  return;
+ }
+
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(result)
+   .then(()=>alert('Нәтиже көшірілді.'))
+   .catch(()=>alert('Көшіру мүмкін болмады.'));
+ }else{
+  const area=document.createElement('textarea');
+  area.value=result;
+  document.body.appendChild(area);
+  area.select();
+
+  try{
+   document.execCommand('copy');
+   alert('Нәтиже көшірілді.');
+  }catch(e){
+   alert('Көшіру мүмкін болмады.');
+  }
+
+  area.remove();
+ }
+}
+
+function voiceNotice(){
+ alert('Дауыс тану және дыбыстап аудару үшін микрофон рұқсаты мен сөйлеу/аударма API қажет.');
+}
+
+function cameraNotice(){
+ alert('Камерамен аудару үшін камера рұқсаты және OCR/аударма қызметі қажет.');
+}
+
+$('translateInput').addEventListener('input',()=>{
+ $('translateChars').textContent=$('translateInput').value.length+' / 5000';
+});
 
 const securityItems=[
 'HTTPS және TLS арқылы байланыс шифрлау','Құпиясөздерді қауіпсіз хэштеу (Argon2/bcrypt)','SMS немесе электрондық пошта арқылы растау','Екі факторлы аутентификация (2FA)','Серверлік рөлдер мен рұқсаттарды басқару','Әр сатушы деректерін серверде оқшаулау','Әкімшіге қосымша қорғаныс және MFA','Сессия мерзімі және қауіпсіз шығу','Кіру әрекеттерін шектеу (rate limiting)','Қате құпиясөз әрекеттерін бақылау','CSRF қорғанысы','XSS шабуылдарынан қорғаныс және шығару тазалығы','SQL injection-нан қорғаныс (параметрленген сұрау)','Файл жүктеу түрі мен өлшемін тексеру','Зиянды файлдарды тексеру','Деректер базасының шифрланған резервтік көшірмесі','Қалпына келтіру жоспары және сынақ','Қауіпсіздік оқиғаларының аудит журналы','Құпия деректерді ең аз көлемде жинау','Құпиялық саясаты және келісім алу','Төлемді сертификатталған провайдер арқылы өңдеу','API кілттерін серверде сақтау','Осалдықтарды жаңарту және тәуелділіктерді тексеру','Мониторинг және күмәнді белсенділікті анықтау','Инцидентке жауап беру және қолжетімділікті тоқтату'
