@@ -1,0 +1,287 @@
+
+/* =================================
+   IZDE TAXI
+   KAZAKHSTAN NATIONAL DESIGN
+   ================================= */
+
+.izde-taxi {
+  --taxi-green: #087f62;
+  --taxi-dark: #064b3c;
+  --taxi-gold: #d6aa36;
+  --taxi-bg: #f3f7f5;
+
+  background: var(--taxi-bg);
+  color: #17352e;
+  padding: 14px;
+  border-radius: 18px;
+  font-family: Arial, sans-serif;
+}
+
+.izde-taxi * {
+  box-sizing: border-box;
+}
+
+.taxi-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 17px;
+  color: white;
+  background: linear-gradient(
+    120deg,
+    #064b3c,
+    #087f62
+  );
+  border-radius: 17px;
+  border-bottom: 3px solid var(--taxi-gold);
+}
+
+.taxi-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.taxi-brand-icon {
+  font-size: 34px;
+  color: var(--taxi-gold);
+}
+
+.taxi-brand h2 {
+  margin: 0;
+  font-size: 23px;
+  letter-spacing: 1px;
+}
+
+.taxi-brand small {
+  color: #d7eee6;
+  font-size: 11px;
+}
+
+.taxi-kz {
+  border: 1px solid var(--taxi-gold);
+  border-radius: 20px;
+  padding: 7px 10px;
+  color: #f7df9a;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.taxi-hero {
+  margin: 14px 0;
+  padding: 23px 15px;
+  text-align: center;
+  color: white;
+  border-radius: 18px;
+  background: linear-gradient(
+    130deg,
+    #064b3c,
+    #087f62 65%,
+    #0ba98b
+  );
+  border: 2px solid var(--taxi-gold);
+  overflow: hidden;
+}
+
+.taxi-ornament {
+  color: #e7c35f;
+  font-size: 24px;
+  letter-spacing: 12px;
+}
+
+.taxi-hero h2 {
+  font-size: 21px;
+  margin: 12px 0 7px;
+}
+
+.taxi-hero p {
+  font-size: 13px;
+  color: #e5f4ed;
+}
+
+.taxi-car-symbol {
+  font-size: 65px;
+  margin-top: 10px;
+}
+
+.taxi-panel {
+  background: white;
+  border: 1px solid #dceae4;
+  border-radius: 17px;
+  padding: 16px;
+  margin: 13px 0;
+  box-shadow: 0 4px 15px #123c2810;
+}
+
+.taxi-panel h3 {
+  color: var(--taxi-dark);
+  font-size: 18px;
+  margin: 4px 0 14px;
+}
+
+.taxi-panel label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 12px 0 5px;
+}
+
+.taxi-panel input {
+  width: 100%;
+  min-height: 45px;
+  border: 1px solid #cbded5;
+  border-radius: 11px;
+  padding: 10px;
+  font-size: 15px;
+  background: #f8fbf9;
+  color: #17352e;
+}
+
+.taxi-vehicles {
+  display: grid;
+  grid-template-columns: repeat(
+    3,
+    minmax(0, 1fr)
+  );
+  gap: 8px;
+}
+
+.taxi-vehicle {
+  min-width: 0;
+  border: 1px solid #dce8e1;
+  border-radius: 13px;
+  padding: 9px 5px;
+  background: #f8fbf9;
+  color: #17352e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.taxi-vehicle.active {
+  border: 2px solid var(--taxi-green);
+  background: #e8f6ef;
+}
+
+.taxi-vehicle img {
+  width: 100%;
+  height: 62px;
+  object-fit: contain;
+}
+
+.taxi-vehicle-icon {
+  font-size: 27px;
+}
+
+.taxi-vehicle strong {
+  font-size: 11px;
+  text-align: center;
+}
+
+.taxi-vehicle small {
+  font-size: 10px;
+  text-align: center;
+}
+
+.taxi-vehicle b {
+  font-size: 10px;
+  color: var(--taxi-green);
+  text-align: center;
+}
+
+.taxi-main-button,
+.taxi-online-button {
+  display: block;
+  width: 100%;
+  min-height: 49px;
+  margin-top: 14px;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  background: linear-gradient(
+    110deg,
+    #087f62,
+    #0ba77e
+  );
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.taxi-online-button {
+  background: var(--taxi-dark);
+  border: 1px solid var(--taxi-gold);
+}
+
+.taxi-demo-note {
+  color: #74877e;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.taxi-order-card {
+  background: #f4f9f6;
+  border: 1px solid #dce8e1;
+  border-left: 4px solid var(--taxi-green);
+  border-radius: 11px;
+  padding: 12px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.taxi-order-card p {
+  font-size: 12px;
+  margin: 6px 0;
+}
+
+.taxi-cancel {
+  border: 1px solid #d99a9a;
+  color: #a52c2c;
+  background: white;
+  padding: 8px 13px;
+  border-radius: 9px;
+}
+
+.taxi-footer {
+  text-align: center;
+  padding: 18px 5px;
+  color: var(--taxi-dark);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* Телефон экраны */
+
+@media (max-width: 360px) {
+  .taxi-vehicles {
+    grid-template-columns: 1fr;
+  }
+
+  .taxi-header {
+    flex-wrap: wrap;
+  }
+
+  .taxi-hero h2 {
+    font-size: 18px;
+  }
+}
+
+/* Басу эффектісі */
+
+.taxi-main-button:active,
+.taxi-online-button:active {
+  transform: scale(0.98);
+}
+
+/* Қолжетімділік */
+
+.taxi-vehicle:focus-visible,
+.taxi-main-button:focus-visible,
+.taxi-online-button:focus-visible {
+  outline: 3px solid var(--taxi-gold);
+  outline-offset: 3px;
+}
