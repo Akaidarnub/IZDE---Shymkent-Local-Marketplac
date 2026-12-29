@@ -220,7 +220,99 @@ hr{border:0;border-top:1px solid var(--line);margin:13px 0}
  <h1>🧳 Саяхат және туризм</h1><div id="travelList" class="grid"></div><button class="btn" onclick="postListing('Саяхат')">Ұсыныс қосу</button>
 </section>
 
+
 <section class="section" id="translate">
+  <h1>🌍 IZDE Translate</h1>
+  <p class="muted">Қазақстан тұрғындары мен шетелдік қонақтарға арналған 15 тілдік аударма орталығы.</p>
+
+  <div class="card stack">
+    <div class="formgrid">
+      <div>
+        <label>Қай тілден</label>
+        <select id="fromLang"></select>
+      </div>
+      <div>
+        <label>Қай тілге</label>
+        <select id="toLang"></select>
+      </div>
+    </div>
+
+    <button class="btn light" onclick="swapLanguages()">⇄ Тілдерді ауыстыру</button>
+
+    <div>
+      <label>Аударатын мәтін</label>
+      <textarea id="translateInput" rows="5" maxlength="5000"
+        placeholder="Мәтінді осында жазыңыз..."></textarea>
+      <div class="row between">
+        <span class="smallmuted" id="translateChars">0 / 5000</span>
+        <button class="btn light small" onclick="clearTranslation()">Тазалау</button>
+      </div>
+    </div>
+
+    <button class="btn" id="translateButton" onclick="translateDemo()">🌍 Аудару</button>
+
+    <div>
+      <label>Аударма нәтижесі</label>
+      <div class="transresult" id="translateResult">
+        Аударма нәтижесі осында көрінеді.
+      </div>
+      <button class="btn light small" style="margin-top:8px"
+        onclick="copyTranslation()">📋 Нәтижені көшіру</button>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="card stack">
+      <h3>🎙️ Дауыс арқылы аудару</h3>
+      <p class="muted">Дауысты мәтінге айналдыру функциясы.</p>
+      <button class="btn light" onclick="voiceNotice()">Микрофонды қосу</button>
+    </div>
+    <div class="card stack">
+      <h3>📷 Камерамен аудару</h3>
+      <p class="muted">Суреттегі жазуды тану және аудару.</p>
+      <button class="btn light" onclick="cameraNotice()">Камераны ашу</button>
+    </div>
+  </div>
+
+  <div class="card stack" style="margin-top:12px">
+    <h2>👥 Екі адам сөйлесу режимі</h2>
+    <p class="muted">Екі тілде сөйлесуге арналған жеке режим.</p>
+    <button class="btn light" onclick="alert('Екіжақты сөйлесу режимі нақты дауыс аударма API қосылғаннан кейін іске қосылады.')">
+      Сөйлесу режимі
+    </button>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <h2>🌐 Қолдау көрсетілетін 15 тіл</h2>
+    <div id="languageCount" class="badge"></div>
+    <div id="languageList" class="muted" style="margin-top:10px;line-height:2"></div>
+  </div>
+
+  <div class="card stack" style="margin-top:12px">
+    <h2>👨‍💼 Кәсіби аудармашы табу</h2>
+    <div class="formgrid">
+      <select id="humanLang">
+        <option>Ағылшын</option>
+        <option>Қытай</option>
+        <option>Араб</option>
+        <option>Түрік</option>
+        <option>Орыс</option>
+        <option>Француз</option>
+        <option>Өзбек</option>
+      </select>
+      <select id="humanType">
+        <option>Ауызша аударма</option>
+        <option>Жазбаша аударма</option>
+        <option>Туристік гид</option>
+        <option>Құжат аудармасы</option>
+      </select>
+    </div>
+    <button class="btn" onclick="alert('Аудармашы іздеу базасы серверге қосылғанда іске қосылады.')">
+      Аудармашы іздеу
+    </button>
+  </div>
+</section>
+
   <h1>🌍 IZDE Translate</h1><p class="muted">Туристер мен қазақстандықтарға арналған аударма орталығы.</p>
   <div class="card stack">
    <div class="formgrid">
