@@ -319,3 +319,4 @@
     updatePrice
   };
 })();
+window.IZDE_TAXI.init();
