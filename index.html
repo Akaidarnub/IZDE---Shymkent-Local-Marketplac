@@ -11157,4 +11157,2778 @@ document.addEventListener("DOMContentLoaded", function() {
  36-БӨЛІМ АЯҚТАЛДЫ
 ================================================== -->
 
+<!-- ==================================================
+ 37-БӨЛІМ: IZDE АУЫЛ ШАРУАШЫЛЫҒЫ ТЕХНИКАСЫ
+ 35-БӨЛІМНІҢ ІШІНЕ ҚОСЫЛАДЫ
+================================================== -->
 
+<style>
+  #izdeAgriEquipment {
+    margin-top: 14px;
+    color: #183b30;
+  }
+
+  #izdeAgriEquipment .izde-equipment-toggle {
+    width: 100%;
+    min-height: 52px;
+    padding: 13px;
+    border: 1px solid #087f62;
+    border-radius: 12px;
+    background: #e5f5ec;
+    color: #087f62;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  #izdeAgriEquipment .izde-equipment-content[hidden] {
+    display: none !important;
+  }
+
+  #izdeAgriEquipment .izde-equipment-content {
+    margin-top: 12px;
+    padding: 15px;
+    border: 1px solid #dcebe5;
+    border-radius: 14px;
+    background: #f8fbf9;
+  }
+
+  #izdeAgriEquipment input,
+  #izdeAgriEquipment select,
+  #izdeAgriEquipment textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 44px;
+    margin: 7px 0 13px;
+    padding: 11px;
+    border: 1px solid #d8e7df;
+    border-radius: 10px;
+    background: #fff;
+    color: #183b30;
+    font-size: 14px;
+  }
+
+  #izdeAgriEquipment .izde-equipment-submit {
+    width: 100%;
+    min-height: 46px;
+    border: 0;
+    border-radius: 10px;
+    background: #087f62;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  #izdeAgriEquipment .izde-equipment-card {
+    margin-top: 11px;
+    padding: 13px;
+    border: 1px solid #dcebe5;
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  #izdeAgriEquipment .izde-equipment-price {
+    color: #087f62;
+    font-weight: 700;
+  }
+
+  #izdeAgriEquipment .izde-equipment-message {
+    color: #087f62;
+    font-size: 13px;
+  }
+
+  #izdeAgriEquipment .izde-equipment-empty {
+    padding: 17px 10px;
+    border: 1px dashed #c9ddd2;
+    border-radius: 11px;
+    color: #718078;
+    text-align: center;
+  }
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  var KEY = "izde_agri_equipment_v1";
+  var parent = document.getElementById("izdeAgriMarket");
+
+  if (!parent || document.getElementById("izdeAgriEquipment")) {
+    return;
+  }
+
+  var root = document.createElement("div");
+  root.id = "izdeAgriEquipment";
+
+  root.innerHTML = `
+    <button
+      type="button"
+      class="izde-equipment-toggle"
+      id="izdeEquipmentToggle"
+      aria-expanded="false"
+      aria-controls="izdeEquipmentContent">
+      🚜 Техника және жабдық
+      <span id="izdeEquipmentArrow">＋</span>
+    </button>
+
+    <div id="izdeEquipmentContent"
+         class="izde-equipment-content"
+         hidden>
+
+      <h3>🚜 Ауыл шаруашылығы техникасы</h3>
+      <p>Техниканы сату және жабдықтарды ұсыну.</p>
+
+      <h3>Жаңа хабарландыру қосу</h3>
+
+      <form id="izdeEquipmentForm">
+
+        <label>Техника немесе жабдық атауы</label>
+        <input id="izdeEquipmentName"
+               maxlength="100"
+               required
+               placeholder="Мысалы: Трактор">
+
+        <label>Санаты</label>
+        <select id="izdeEquipmentType" required>
+          <option value="">Санатты таңдаңыз</option>
+          <option value="tractor">Трактор</option>
+          <option value="combine">Комбайн</option>
+          <option value="plow">Соқа және жер өңдеу</option>
+          <option value="irrigation">Суару жабдығы</option>
+          <option value="sprayer">Бүріккіш</option>
+          <option value="other">Басқа жабдық</option>
+        </select>
+
+        <label>Жағдайы</label>
+        <select id="izdeEquipmentCondition" required>
+          <option value="new">Жаңа</option>
+          <option value="used">Қолданылған</option>
+        </select>
+
+        <label>Саны</label>
+        <input id="izdeEquipmentQuantity"
+               type="number"
+               min="1"
+               step="1"
+               required>
+
+        <label>Бағасы (₸)</label>
+        <input id="izdeEquipmentPrice"
+               type="number"
+               min="1"
+               step="1"
+               required>
+
+        <label>Өңір</label>
+        <select id="izdeEquipmentRegion" required>
+          <option value="">Өңірді таңдаңыз</option>
+          <option>Шымкент</option>
+          <option>Түркістан облысы</option>
+          <option>Алматы</option>
+          <option>Алматы облысы</option>
+          <option>Астана</option>
+          <option>Ақмола облысы</option>
+          <option>Ақтөбе облысы</option>
+          <option>Атырау облысы</option>
+          <option>Шығыс Қазақстан облысы</option>
+          <option>Жамбыл облысы</option>
+          <option>Батыс Қазақстан облысы</option>
+          <option>Қарағанды облысы</option>
+          <option>Қостанай облысы</option>
+          <option>Қызылорда облысы</option>
+          <option>Маңғыстау облысы</option>
+          <option>Павлодар облысы</option>
+          <option>Солтүстік Қазақстан облысы</option>
+          <option>Абай облысы</option>
+          <option>Жетісу облысы</option>
+          <option>Ұлытау облысы</option>
+        </select>
+
+        <label>Байланыс телефоны</label>
+        <input id="izdeEquipmentPhone"
+               type="tel"
+               maxlength="20"
+               required
+               placeholder="+7 700 000 00 00">
+
+        <label>Сипаттамасы</label>
+        <textarea id="izdeEquipmentDescription"
+                  rows="3"
+                  maxlength="1000"
+                  placeholder="Техника туралы мәлімет"></textarea>
+
+        <button type="submit" class="izde-equipment-submit">
+          Хабарландыруды сақтау
+        </button>
+      </form>
+
+      <p id="izdeEquipmentMessage"
+         class="izde-equipment-message"
+         aria-live="polite"></p>
+
+      <hr>
+
+      <h3>Жарияланған техника мен жабдықтар</h3>
+
+      <input id="izdeEquipmentSearch"
+             type="search"
+             placeholder="Техника немесе өңір іздеу">
+
+      <div id="izdeEquipmentList" aria-live="polite"></div>
+    </div>
+  `;
+
+  parent.appendChild(root);
+
+  var toggle = root.querySelector("#izdeEquipmentToggle");
+  var content = root.querySelector("#izdeEquipmentContent");
+  var arrow = root.querySelector("#izdeEquipmentArrow");
+  var form = root.querySelector("#izdeEquipmentForm");
+  var search = root.querySelector("#izdeEquipmentSearch");
+  var list = root.querySelector("#izdeEquipmentList");
+  var message = root.querySelector("#izdeEquipmentMessage");
+
+  function readProducts() {
+    try {
+      var data = JSON.parse(localStorage.getItem(KEY) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function createText(tag, value, className) {
+    var element = document.createElement(tag);
+    element.textContent = value;
+    if (className) element.className = className;
+    return element;
+  }
+
+  function render() {
+    var query = search.value.trim().toLocaleLowerCase("kk-KZ");
+
+    var products = readProducts().filter(function (item) {
+      var text = [
+        item.name,
+        item.typeLabel,
+        item.region,
+        item.description
+      ].join(" ").toLocaleLowerCase("kk-KZ");
+
+      return item.status === "approved" &&
+        (!query || text.includes(query));
+    });
+
+    list.replaceChildren();
+
+    if (!products.length) {
+      list.appendChild(createText(
+        "div",
+        "Әзірге мақұлданған техника хабарландырулары жоқ.",
+        "izde-equipment-empty"
+      ));
+      return;
+    }
+
+    products.forEach(function (item) {
+      var card = document.createElement("article");
+      card.className = "izde-equipment-card";
+
+      card.appendChild(createText("h4", item.name));
+      card.appendChild(createText("p", "Санаты: " + item.typeLabel));
+      card.appendChild(createText("p", "Жағдайы: " + item.conditionLabel));
+      card.appendChild(createText("p", "Саны: " + item.quantity));
+      card.appendChild(createText(
+        "p",
+        Number(item.price).toLocaleString("kk-KZ") + " ₸",
+        "izde-equipment-price"
+      ));
+      card.appendChild(createText("p", "Өңір: " + item.region));
+
+      if (item.description) {
+        card.appendChild(createText("p", item.description));
+      }
+
+      var phone = document.createElement("a");
+      phone.href = "tel:" + item.phone.replace(/[^\d+]/g, "");
+      phone.textContent = "Сатушымен байланысу";
+      card.appendChild(phone);
+
+      list.appendChild(card);
+    });
+  }
+
+  toggle.addEventListener("click", function () {
+    var opening = content.hidden;
+    content.hidden = !opening;
+    toggle.setAttribute("aria-expanded", String(opening));
+    arrow.textContent = opening ? "－" : "＋";
+    if (opening) render();
+  });
+
+  search.addEventListener("input", render);
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    var name = root.querySelector("#izdeEquipmentName").value.trim();
+    var type = root.querySelector("#izdeEquipmentType").value;
+    var condition = root.querySelector("#izdeEquipmentCondition").value;
+    var quantity = Number(
+      root.querySelector("#izdeEquipmentQuantity").value
+    );
+    var price = Number(
+      root.querySelector("#izdeEquipmentPrice").value
+    );
+    var region = root.querySelector("#izdeEquipmentRegion").value;
+    var phone = root.querySelector("#izdeEquipmentPhone").value.trim();
+
+    if (
+      !name || !type || !region || !phone ||
+      !Number.isSafeInteger(quantity) || quantity < 1 ||
+      !Number.isFinite(price) || price < 1 ||
+      phone.replace(/\D/g, "").length < 10
+    ) {
+      message.textContent = "Ақпаратты дұрыс толтырыңыз.";
+      return;
+    }
+
+    var typeLabels = {
+      tractor: "Трактор",
+      combine: "Комбайн",
+      plow: "Соқа және жер өңдеу",
+      irrigation: "Суару жабдығы",
+      sprayer: "Бүріккіш",
+      other: "Басқа жабдық"
+    };
+
+    var product = {
+      id: "EQUIP-" + Date.now() + "-" +
+        Math.random().toString(36).slice(2, 7),
+      name: name,
+      type: type,
+      typeLabel: typeLabels[type],
+      condition: condition,
+      conditionLabel: condition === "new" ? "Жаңа" : "Қолданылған",
+      quantity: quantity,
+      price: price,
+      region: region,
+      phone: phone,
+      description: root.querySelector(
+        "#izdeEquipmentDescription"
+      ).value.trim(),
+      status: "pending",
+      createdAt: new Date().toISOString()
+    };
+
+    try {
+      var products = readProducts();
+      products.push(product);
+      localStorage.setItem(KEY, JSON.stringify(products));
+
+      form.reset();
+      message.textContent =
+        "Хабарландыру сақталды. Модерациядан кейін жарияланады.";
+
+      render();
+
+      window.dispatchEvent(
+        new CustomEvent("izde:equipment-updated")
+      );
+    } catch (error) {
+      message.textContent = "Сақтау мүмкін болмады.";
+    }
+  });
+
+  window.addEventListener("storage", function (event) {
+    if (event.key === KEY) render();
+  });
+
+  window.IZDE_renderAgriEquipment = render;
+
+})();
+</script>
+
+<!-- 37-БӨЛІМ АЯҚТАЛДЫ -->
+<!-- ==================================================
+     38-БӨЛІМ: IZDE ЕГІН ӨНІМДЕРІ
+     35-БӨЛІМДЕГІ АУЫЛ ШАРУАШЫЛЫҒЫНЫҢ ІШІНЕ ҚОСЫЛАДЫ
+================================================== -->
+
+<style>
+#izdeCropProducts {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid #dce9e2;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #18372b;
+}
+
+#izdeCropProducts .izde-crop-toggle {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 12px;
+  background: #087f62;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+}
+
+#izdeCropProducts .izde-crop-content {
+  display: none;
+  padding-top: 15px;
+}
+
+#izdeCropProducts .izde-crop-content.active {
+  display: block;
+}
+
+#izdeCropProducts input,
+#izdeCropProducts select,
+#izdeCropProducts textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 6px 0;
+  padding: 12px;
+  border: 1px solid #cbdcd2;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #18372b;
+  font-size: 14px;
+}
+
+#izdeCropProducts button.izde-crop-submit {
+  width: 100%;
+  padding: 13px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: #087f62;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+#izdeCropProducts .izde-crop-card {
+  margin-top: 12px;
+  padding: 13px;
+  border: 1px solid #dce9e2;
+  border-radius: 12px;
+  background: #f5faf7;
+}
+
+#izdeCropProducts .izde-crop-card h4 {
+  margin: 0 0 8px;
+}
+
+#izdeCropProducts .izde-crop-muted {
+  color: #668074;
+  font-size: 13px;
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  const parent = document.getElementById("izdeAgriMarket");
+
+  if (!parent || document.getElementById("izdeCropProducts")) {
+    return;
+  }
+
+  const root = document.createElement("div");
+  root.id = "izdeCropProducts";
+
+  root.innerHTML = `
+    <button type="button" class="izde-crop-toggle"
+      id="izdeCropToggle">
+      🌾 38. Егін өнімдері
+    </button>
+
+    <div class="izde-crop-content" id="izdeCropContent">
+
+      <h3>Егін өнімдерін сату</h3>
+      <p class="izde-crop-muted">
+        Қазақстан бойынша егін өнімдерін орналастыру және іздеу.
+      </p>
+
+      <form id="izdeCropForm">
+
+        <input name="name" type="text"
+          placeholder="Өнім атауы (мысалы: бидай)"
+          required>
+
+        <select name="category" required>
+          <option value="">Өнім түрін таңдаңыз</option>
+          <option value="Бидай">Бидай</option>
+          <option value="Арпа">Арпа</option>
+          <option value="Күріш">Күріш</option>
+          <option value="Жүгері">Жүгері</option>
+          <option value="Мақта">Мақта</option>
+          <option value="Күнбағыс">Күнбағыс</option>
+          <option value="Картоп">Картоп</option>
+          <option value="Басқа">Басқа өнім</option>
+        </select>
+
+        <input name="quantity" type="number"
+          min="1" step="0.01"
+          placeholder="Саны (тонна)"
+          required>
+
+        <input name="price" type="number"
+          min="1" step="1"
+          placeholder="1 тонна бағасы (теңге)"
+          required>
+
+        <select name="region" required>
+          <option value="">Облысты таңдаңыз</option>
+          <option>Шымкент</option>
+          <option>Түркістан облысы</option>
+          <option>Алматы облысы</option>
+          <option>Жетісу облысы</option>
+          <option>Жамбыл облысы</option>
+          <option>Қызылорда облысы</option>
+          <option>Ақмола облысы</option>
+          <option>Қостанай облысы</option>
+          <option>Солтүстік Қазақстан облысы</option>
+          <option>Павлодар облысы</option>
+          <option>Қарағанды облысы</option>
+          <option>Ұлытау облысы</option>
+          <option>Абай облысы</option>
+          <option>Шығыс Қазақстан облысы</option>
+          <option>Ақтөбе облысы</option>
+          <option>Атырау облысы</option>
+          <option>Батыс Қазақстан облысы</option>
+          <option>Маңғыстау облысы</option>
+        </select>
+
+        <input name="phone" type="tel"
+          placeholder="Байланыс телефоны"
+          required>
+
+        <textarea name="description" rows="3"
+          placeholder="Өнім сапасы, өнімі жиналған жыл және қосымша ақпарат"></textarea>
+
+        <button class="izde-crop-submit" type="submit">
+          Өнімді орналастыру
+        </button>
+      </form>
+
+      <hr>
+
+      <h3>Орналастырылған өнімдер</h3>
+
+      <input id="izdeCropSearch" type="search"
+        placeholder="Егін өнімін іздеу...">
+
+      <div id="izdeCropList"></div>
+
+    </div>
+  `;
+
+  parent.appendChild(root);
+
+  const STORAGE_KEY = "izde_crop_products_v1";
+
+  function getProducts() {
+    try {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function saveProducts(products) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+  }
+
+  function renderProducts() {
+    const list = root.querySelector("#izdeCropList");
+    const search = root.querySelector("#izdeCropSearch");
+    const query = search.value.trim().toLowerCase();
+
+    const products = getProducts().filter(function (item) {
+      return item.status === "approved";
+    }).filter(function (item) {
+      return [
+        item.name,
+        item.category,
+        item.region
+      ].join(" ").toLowerCase().includes(query);
+    });
+
+    list.replaceChildren();
+
+    if (!products.length) {
+      const empty = document.createElement("p");
+      empty.className = "izde-crop-muted";
+      empty.textContent = "Әзірге жарияланған егін өнімі жоқ.";
+      list.appendChild(empty);
+      return;
+    }
+
+    products.forEach(function (item) {
+      const card = document.createElement("article");
+      card.className = "izde-crop-card";
+
+      const title = document.createElement("h4");
+      title.textContent = item.name || "Егін өнімі";
+
+      const details = document.createElement("p");
+      details.textContent =
+        "Түрі: " + (item.category || "Көрсетілмеген") +
+        " | Саны: " + item.quantity + " тонна";
+
+      const price = document.createElement("p");
+      price.textContent =
+        "Бағасы: " +
+        Number(item.price).toLocaleString("kk-KZ") +
+        " ₸ / тонна";
+
+      const region = document.createElement("p");
+      region.textContent = "Өңірі: " + (item.region || "Көрсетілмеген");
+
+      const phone = document.createElement("p");
+      phone.textContent = "Телефон: " + (item.phone || "Көрсетілмеген");
+
+      card.append(title, details, price, region, phone);
+
+      if (item.description) {
+        const description = document.createElement("p");
+        description.textContent = item.description;
+        card.appendChild(description);
+      }
+
+      list.appendChild(card);
+    });
+  }
+
+  root.querySelector("#izdeCropToggle").addEventListener("click", function () {
+    root.querySelector("#izdeCropContent").classList.toggle("active");
+  });
+
+  root.querySelector("#izdeCropForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const data = new FormData(form);
+
+    const product = {
+      id: "crop_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
+      name: String(data.get("name") || "").trim(),
+      category: String(data.get("category") || ""),
+      quantity: Number(data.get("quantity")),
+      price: Number(data.get("price")),
+      region: String(data.get("region") || ""),
+      phone: String(data.get("phone") || "").trim(),
+      description: String(data.get("description") || "").trim(),
+      status: "pending",
+      createdAt: new Date().toISOString()
+    };
+
+    if (
+      !product.name ||
+      !product.category ||
+      !Number.isFinite(product.quantity) ||
+      product.quantity <= 0 ||
+      !Number.isFinite(product.price) ||
+      product.price <= 0 ||
+      !product.region ||
+      !product.phone
+    ) {
+      alert("Барлық міндетті ақпаратты дұрыс толтырыңыз.");
+      return;
+    }
+
+    const products = getProducts();
+    products.unshift(product);
+    saveProducts(products);
+
+    form.reset();
+    renderProducts();
+
+    alert("Өнім модерацияға жіберілді. Тексеруден кейін жарияланады.");
+  });
+
+  root.querySelector("#izdeCropSearch").addEventListener(
+    "input",
+    renderProducts
+  );
+
+  window.IZDE_renderCropProducts = renderProducts;
+
+  renderProducts();
+})();
+</script>
+
+<!-- 38-БӨЛІМ АЯҚТАЛДЫ -->
+    
+<!-- ==================================================
+     39-БӨЛІМ: IZDE АУЫЛ ШАРУАШЫЛЫҒЫ ҚЫЗМЕТТЕРІ
+================================================== -->
+
+<style>
+#izdeAgriServices {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid #dce9e2;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #18372b;
+}
+
+#izdeAgriServices .izde-service-toggle {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 12px;
+  background: #087f62;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+}
+
+#izdeAgriServices .izde-service-content {
+  display: none;
+  padding-top: 15px;
+}
+
+#izdeAgriServices .izde-service-content.active {
+  display: block;
+}
+
+#izdeAgriServices input,
+#izdeAgriServices select,
+#izdeAgriServices textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 7px 0;
+  padding: 12px;
+  border: 1px solid #cbdcd2;
+  border-radius: 9px;
+  background: #fff;
+  color: #18372b;
+  font-size: 14px;
+}
+
+#izdeAgriServices .izde-service-submit {
+  width: 100%;
+  margin-top: 10px;
+  padding: 13px;
+  border: 0;
+  border-radius: 10px;
+  background: #087f62;
+  color: white;
+  font-weight: 700;
+}
+
+#izdeAgriServices .izde-service-card {
+  margin-top: 12px;
+  padding: 13px;
+  border: 1px solid #dce9e2;
+  border-radius: 12px;
+  background: #f5faf7;
+}
+
+#izdeAgriServices .izde-service-muted {
+  color: #668074;
+  font-size: 13px;
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  const parent = document.getElementById("izdeAgriMarket");
+
+  if (!parent || document.getElementById("izdeAgriServices")) {
+    return;
+  }
+
+  const root = document.createElement("div");
+  root.id = "izdeAgriServices";
+
+  root.innerHTML = `
+    <button type="button"
+      class="izde-service-toggle"
+      id="izdeAgriServiceToggle">
+      🚜 39. Ауыл шаруашылығы қызметтері
+    </button>
+
+    <div class="izde-service-content" id="izdeAgriServiceContent">
+
+      <h3>Ауыл шаруашылығы қызметін ұсыну</h3>
+      <p class="izde-service-muted">
+        Техника, жер өңдеу, егін егу және басқа да фермерлік қызметтер.
+      </p>
+
+      <form id="izdeAgriServiceForm">
+
+        <input name="title" type="text"
+          placeholder="Қызмет атауы"
+          required>
+
+        <select name="category" required>
+          <option value="">Қызмет түрін таңдаңыз</option>
+          <option value="Жер жырту">Жер жырту</option>
+          <option value="Егін егу">Егін егу</option>
+          <option value="Егін жинау">Егін жинау</option>
+          <option value="Жер тегістеу">Жер тегістеу</option>
+          <option value="Суару">Суару қызметі</option>
+          <option value="Тыңайтқыш шашу">Тыңайтқыш шашу</option>
+          <option value="Мал азығын дайындау">Мал азығын дайындау</option>
+          <option value="Ветеринариялық қызмет">Ветеринариялық қызмет</option>
+          <option value="Басқа">Басқа қызмет</option>
+        </select>
+
+        <input name="price" type="number"
+          min="1" step="1"
+          placeholder="Қызмет бағасы (теңге)"
+          required>
+
+        <select name="priceType" required>
+          <option value="">Баға өлшемін таңдаңыз</option>
+          <option value="Сағатына">Сағатына</option>
+          <option value="Гектарына">Гектарына</option>
+          <option value="Бір жұмысқа">Бір жұмысқа</option>
+          <option value="Келісім бойынша">Келісім бойынша</option>
+        </select>
+
+        <input name="region" type="text"
+          placeholder="Облыс, аудан немесе ауыл"
+          required>
+
+        <input name="phone" type="tel"
+          placeholder="Байланыс телефоны"
+          required>
+
+        <textarea name="description" rows="3"
+          placeholder="Қызмет сипаттамасы, техника түрі, жұмыс шарттары"></textarea>
+
+        <button class="izde-service-submit" type="submit">
+          Қызметті орналастыру
+        </button>
+      </form>
+
+      <hr>
+
+      <h3>Қолжетімді қызметтер</h3>
+
+      <input id="izdeAgriServiceSearch" type="search"
+        placeholder="Қызмет немесе өңір бойынша іздеу...">
+
+      <div id="izdeAgriServiceList"></div>
+    </div>
+  `;
+
+  parent.appendChild(root);
+
+  const STORAGE_KEY = "izde_agri_services_v1";
+
+  function getServices() {
+    try {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function saveServices(services) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(services));
+  }
+
+  function renderServices() {
+    const list = root.querySelector("#izdeAgriServiceList");
+    const query = root.querySelector("#izdeAgriServiceSearch")
+      .value.trim().toLowerCase();
+
+    const services = getServices()
+      .filter(function (service) {
+        return service.status === "approved";
+      })
+      .filter(function (service) {
+        return [
+          service.title,
+          service.category,
+          service.region,
+          service.description
+        ].join(" ").toLowerCase().includes(query);
+      });
+
+    list.replaceChildren();
+
+    if (!services.length) {
+      const empty = document.createElement("p");
+      empty.className = "izde-service-muted";
+      empty.textContent = "Әзірге жарияланған қызмет жоқ.";
+      list.appendChild(empty);
+      return;
+    }
+
+    services.forEach(function (service) {
+      const card = document.createElement("article");
+      card.className = "izde-service-card";
+
+      const title = document.createElement("h4");
+      title.textContent = service.title;
+
+      const category = document.createElement("p");
+      category.textContent = "Қызмет түрі: " + service.category;
+
+      const price = document.createElement("p");
+      price.textContent =
+        "Бағасы: " +
+        Number(service.price).toLocaleString("kk-KZ") +
+        " ₸ / " + service.priceType;
+
+      const region = document.createElement("p");
+      region.textContent = "Өңірі: " + service.region;
+
+      const phone = document.createElement("p");
+      phone.textContent = "Телефон: " + service.phone;
+
+      card.append(title, category, price, region, phone);
+
+      if (service.description) {
+        const description = document.createElement("p");
+        description.textContent = service.description;
+        card.appendChild(description);
+      }
+
+      list.appendChild(card);
+    });
+  }
+
+  root.querySelector("#izdeAgriServiceToggle")
+    .addEventListener("click", function () {
+      root.querySelector("#izdeAgriServiceContent")
+        .classList.toggle("active");
+    });
+
+  root.querySelector("#izdeAgriServiceForm")
+    .addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const form = event.currentTarget;
+      const data = new FormData(form);
+
+      const service = {
+        id: "agri_service_" + Date.now(),
+        title: String(data.get("title") || "").trim(),
+        category: String(data.get("category") || ""),
+        price: Number(data.get("price")),
+        priceType: String(data.get("priceType") || ""),
+        region: String(data.get("region") || "").trim(),
+        phone: String(data.get("phone") || "").trim(),
+        description: String(data.get("description") || "").trim(),
+        status: "pending",
+        createdAt: new Date().toISOString()
+      };
+
+      if (
+        !service.title ||
+        !service.category ||
+        !Number.isFinite(service.price) ||
+        service.price <= 0 ||
+        !service.priceType ||
+        !service.region ||
+        !service.phone
+      ) {
+        alert("Міндетті ақпараттарды дұрыс толтырыңыз.");
+        return;
+      }
+
+      const services = getServices();
+      services.unshift(service);
+      saveServices(services);
+
+      form.reset();
+      renderServices();
+
+      alert("Қызмет модерацияға жіберілді. Тексеруден кейін жарияланады.");
+    });
+
+  root.querySelector("#izdeAgriServiceSearch")
+    .addEventListener("input", renderServices);
+
+  window.IZDE_renderAgriServices = renderServices;
+
+  renderServices();
+})();
+</script>
+
+<!-- 39-БӨЛІМ АЯҚТАЛДЫ -->
+    <!-- ==================================================
+     40-БӨЛІМ: IZDE АУЫЛ ШАРУАШЫЛЫҒЫ ТАПСЫРЫСТАРЫ
+================================================== -->
+
+<style>
+#izdeAgriOrders {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid #dce9e2;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #18372b;
+}
+
+#izdeAgriOrders .izde-agri-order-toggle {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 12px;
+  background: #087f62;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+}
+
+#izdeAgriOrders .izde-agri-order-content {
+  display: none;
+  padding-top: 15px;
+}
+
+#izdeAgriOrders .izde-agri-order-content.active {
+  display: block;
+}
+
+#izdeAgriOrders input,
+#izdeAgriOrders select,
+#izdeAgriOrders textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 7px 0;
+  padding: 12px;
+  border: 1px solid #cbdcd2;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #18372b;
+  font-size: 14px;
+}
+
+#izdeAgriOrders .izde-agri-order-submit {
+  width: 100%;
+  margin-top: 10px;
+  padding: 13px;
+  border: 0;
+  border-radius: 10px;
+  background: #087f62;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+#izdeAgriOrders .izde-agri-order-card {
+  margin-top: 12px;
+  padding: 13px;
+  border: 1px solid #dce9e2;
+  border-radius: 12px;
+  background: #f5faf7;
+}
+
+#izdeAgriOrders .izde-agri-order-muted {
+  color: #668074;
+  font-size: 13px;
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  const parent = document.getElementById("izdeAgriMarket");
+
+  if (!parent || document.getElementById("izdeAgriOrders")) {
+    return;
+  }
+
+  const root = document.createElement("div");
+  root.id = "izdeAgriOrders";
+
+  root.innerHTML = `
+    <button type="button"
+      class="izde-agri-order-toggle"
+      id="izdeAgriOrderToggle">
+      📋 40. Ауыл шаруашылығы тапсырыстары
+    </button>
+
+    <div class="izde-agri-order-content"
+      id="izdeAgriOrderContent">
+
+      <h3>Жаңа тапсырыс беру</h3>
+      <p class="izde-agri-order-muted">
+        Фермерлерге өнім, техника немесе ауыл шаруашылығы қызметіне тапсырыс қалдырыңыз.
+      </p>
+
+      <form id="izdeAgriOrderForm">
+
+        <input name="title" type="text"
+          placeholder="Тапсырыс атауы"
+          required>
+
+        <select name="category" required>
+          <option value="">Тапсырыс түрін таңдаңыз</option>
+          <option value="Егін өнімі">Егін өнімі</option>
+          <option value="Тұқым және көшет">Тұқым және көшет</option>
+          <option value="Мал және мал өнімі">Мал және мал өнімі</option>
+          <option value="Ауыл шаруашылығы техникасы">Ауыл шаруашылығы техникасы</option>
+          <option value="Жер өңдеу қызметі">Жер өңдеу қызметі</option>
+          <option value="Егін жинау қызметі">Егін жинау қызметі</option>
+          <option value="Мал шаруашылығы қызметі">Мал шаруашылығы қызметі</option>
+          <option value="Басқа">Басқа</option>
+        </select>
+
+        <input name="quantity" type="text"
+          placeholder="Қажетті саны немесе көлемі"
+          required>
+
+        <input name="budget" type="number"
+          min="0" step="1"
+          placeholder="Бюджет (теңге), міндетті емес">
+
+        <input name="region" type="text"
+          placeholder="Облыс, аудан немесе ауыл"
+          required>
+
+        <input name="deadline" type="date"
+          placeholder="Қажетті мерзім">
+
+        <input name="phone" type="tel"
+          placeholder="Байланыс телефоны"
+          required>
+
+        <textarea name="description" rows="3"
+          placeholder="Тапсырыстың толық сипаттамасы"></textarea>
+
+        <button class="izde-agri-order-submit" type="submit">
+          Тапсырысты жариялау
+        </button>
+      </form>
+
+      <hr>
+
+      <h3>Жарияланған тапсырыстар</h3>
+
+      <input id="izdeAgriOrderSearch" type="search"
+        placeholder="Тапсырысты немесе өңірді іздеу...">
+
+      <div id="izdeAgriOrderList"></div>
+    </div>
+  `;
+
+  parent.appendChild(root);
+
+  const STORAGE_KEY = "izde_agri_orders_v1";
+
+  function getOrders() {
+    try {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function saveOrders(orders) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+  }
+
+  function renderOrders() {
+    const list = root.querySelector("#izdeAgriOrderList");
+    const query = root.querySelector("#izdeAgriOrderSearch")
+      .value.trim().toLowerCase();
+
+    const orders = getOrders()
+      .filter(function (order) {
+        return order.status === "approved";
+      })
+      .filter(function (order) {
+        return [
+          order.title,
+          order.category,
+          order.region,
+          order.description
+        ].join(" ").toLowerCase().includes(query);
+      });
+
+    list.replaceChildren();
+
+    if (!orders.length) {
+      const empty = document.createElement("p");
+      empty.className = "izde-agri-order-muted";
+      empty.textContent = "Әзірге жарияланған тапсырыс жоқ.";
+      list.appendChild(empty);
+      return;
+    }
+
+    orders.forEach(function (order) {
+      const card = document.createElement("article");
+      card.className = "izde-agri-order-card";
+
+      const title = document.createElement("h4");
+      title.textContent = order.title;
+
+      const category = document.createElement("p");
+      category.textContent = "Түрі: " + order.category;
+
+      const quantity = document.createElement("p");
+      quantity.textContent = "Қажетті көлемі: " + order.quantity;
+
+      const budget = document.createElement("p");
+      budget.textContent = order.budget > 0
+        ? "Бюджет: " + Number(order.budget).toLocaleString("kk-KZ") + " ₸"
+        : "Бюджет: келісім бойынша";
+
+      const region = document.createElement("p");
+      region.textContent = "Өңірі: " + order.region;
+
+      const phone = document.createElement("p");
+      phone.textContent = "Телефон: " + order.phone;
+
+      card.append(title, category, quantity, budget, region, phone);
+
+      if (order.deadline) {
+        const deadline = document.createElement("p");
+        deadline.textContent = "Қажетті мерзім: " + order.deadline;
+        card.appendChild(deadline);
+      }
+
+      if (order.description) {
+        const description = document.createElement("p");
+        description.textContent = order.description;
+        card.appendChild(description);
+      }
+
+      list.appendChild(card);
+    });
+  }
+
+  root.querySelector("#izdeAgriOrderToggle")
+    .addEventListener("click", function () {
+      root.querySelector("#izdeAgriOrderContent")
+        .classList.toggle("active");
+    });
+
+  root.querySelector("#izdeAgriOrderForm")
+    .addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const form = event.currentTarget;
+      const data = new FormData(form);
+
+      const order = {
+        id: "agri_order_" + Date.now(),
+        title: String(data.get("title") || "").trim(),
+        category: String(data.get("category") || ""),
+        quantity: String(data.get("quantity") || "").trim(),
+        budget: Number(data.get("budget") || 0),
+        region: String(data.get("region") || "").trim(),
+        deadline: String(data.get("deadline") || ""),
+        phone: String(data.get("phone") || "").trim(),
+        description: String(data.get("description") || "").trim(),
+        status: "pending",
+        createdAt: new Date().toISOString()
+      };
+
+      if (
+        !order.title ||
+        !order.category ||
+        !order.quantity ||
+        !order.region ||
+        !order.phone ||
+        !Number.isFinite(order.budget) ||
+        order.budget < 0
+      ) {
+        alert("Міндетті ақпараттарды дұрыс толтырыңыз.");
+        return;
+      }
+
+      const orders = getOrders();
+      orders.unshift(order);
+      saveOrders(orders);
+
+      form.reset();
+      renderOrders();
+
+      alert("Тапсырыс модерацияға жіберілді. Тексеруден кейін жарияланады.");
+    });
+
+  root.querySelector("#izdeAgriOrderSearch")
+    .addEventListener("input", renderOrders);
+
+  window.IZDE_renderAgriOrders = renderOrders;
+
+  renderOrders();
+})();
+</script>
+
+<!-- 40-БӨЛІМ АЯҚТАЛДЫ -->
+    <!-- ==================================================
+     41-БӨЛІМ: IZDE КӨЛІК БӨЛІМІ
+================================================== -->
+
+<style>
+#izdeTransport {
+  margin: 20px 0;
+  padding: 18px;
+  border: 1px solid #dce9e2;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #18372b;
+}
+
+#izdeTransport .izde-transport-header {
+  padding: 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #087f62, #075b48);
+  color: #ffffff;
+}
+
+#izdeTransport .izde-transport-header h2 {
+  margin: 0 0 7px;
+}
+
+#izdeTransport .izde-transport-header p {
+  margin: 0;
+  opacity: .9;
+  font-size: 13px;
+}
+
+#izdeTransport .izde-transport-toggle {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid #dce9e2;
+  border-radius: 12px;
+  background: #f5faf7;
+  color: #087f62;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+}
+
+#izdeTransport .izde-transport-content {
+  display: none;
+  padding-top: 15px;
+}
+
+#izdeTransport .izde-transport-content.active {
+  display: block;
+}
+
+#izdeTransport .izde-transport-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#izdeTransport .izde-transport-card {
+  padding: 14px;
+  border: 1px solid #dce9e2;
+  border-radius: 12px;
+  background: #f5faf7;
+}
+
+#izdeTransport .izde-transport-card strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #087f62;
+}
+
+#izdeTransport .izde-transport-card span {
+  color: #668074;
+  font-size: 12px;
+}
+
+#izdeTransport .izde-transport-muted {
+  color: #668074;
+  font-size: 13px;
+}
+
+@media (max-width: 420px) {
+  #izdeTransport .izde-transport-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<section id="izdeTransport">
+  <div class="izde-transport-header">
+    <h2>🚘 IZDE КӨЛІК</h2>
+    <p>Қазақстан бойынша көлік нарығы және автокөлік қызметтері</p>
+  </div>
+
+  <button type="button"
+    class="izde-transport-toggle"
+    id="izdeTransportToggle">
+    🚗 Көлік бөлімін ашу
+  </button>
+
+  <div class="izde-transport-content" id="izdeTransportContent">
+
+    <h3>Көлік қызметтері</h3>
+
+    <div class="izde-transport-grid">
+
+      <div class="izde-transport-card">
+        <strong>🚘 Көлік сату</strong>
+        <span>Жеке және коммерциялық көліктер</span>
+      </div>
+
+      <div class="izde-transport-card">
+        <strong>🔍 Көлік сатып алу</strong>
+        <span>Ұсыныстарды іздеу және салыстыру</span>
+      </div>
+
+      <div class="izde-transport-card">
+        <strong>🔑 Жалға беру</strong>
+        <span>Қысқа және ұзақ мерзімді жалдау</span>
+      </div>
+
+      <div class="izde-transport-card">
+        <strong>⚙️ Қосалқы бөлшектер</strong>
+        <span>Автокөлік бөлшектері мен жабдықтары</span>
+      </div>
+
+      <div class="izde-transport-card">
+        <strong>🛠️ Автосервис</strong>
+        <span>Жөндеу және техникалық қызмет</span>
+      </div>
+
+      <div class="izde-transport-card">
+        <strong>🚕 IZDE TAXI</strong>
+        <span>Такси қызметіне арналған бөлім</span>
+      </div>
+
+    </div>
+
+    <p class="izde-transport-muted">
+      Әр қызмет келесі бөлімдерде жеке функционалдық модуль ретінде қосылады.
+    </p>
+
+  </div>
+</section>
+
+<script>
+(function () {
+  "use strict";
+
+  const toggle = document.getElementById("izdeTransportToggle");
+  const content = document.getElementById("izdeTransportContent");
+
+  if (!toggle || !content || toggle.dataset.izdeReady === "1") {
+    return;
+  }
+
+  toggle.dataset.izdeReady = "1";
+
+  toggle.addEventListener("click", function () {
+    content.classList.toggle("active");
+
+    toggle.textContent = content.classList.contains("active")
+      ? "✖ Көлік бөлімін жабу"
+      : "🚗 Көлік бөлімін ашу";
+  });
+})();
+</script>
+
+<!-- 41-БӨЛІМ АЯҚТАЛДЫ -->
+    <!-- ==================================================
+     42-БӨЛІМ: IZDE КӨЛІК САТУ
+     41-БӨЛІМНІҢ ІШІНЕ ҚОСЫЛАДЫ
+================================================== -->
+
+<style>
+#izdeCarSale {
+  margin-top: 16px;
+  padding: 15px;
+  border: 1px solid #dce9e2;
+  border-radius: 15px;
+  background: #ffffff;
+  color: #18372b;
+}
+
+#izdeCarSale .izde-car-sale-toggle {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 11px;
+  background: #087f62;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+}
+
+#izdeCarSale .izde-car-sale-content {
+  display: none;
+  padding-top: 15px;
+}
+
+#izdeCarSale .izde-car-sale-content.active {
+  display: block;
+}
+
+#izdeCarSale input,
+#izdeCarSale select,
+#izdeCarSale textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 7px 0;
+  padding: 12px;
+  border: 1px solid #cbdcd2;
+  border-radius: 9px;
+  background: #fff;
+  color: #18372b;
+  font-size: 14px;
+}
+
+#izdeCarSale .izde-car-sale-submit {
+  width: 100%;
+  margin-top: 10px;
+  padding: 13px;
+  border: 0;
+  border-radius: 10px;
+  background: #087f62;
+  color: #fff;
+  font-weight: 700;
+}
+
+#izdeCarSale .izde-car-sale-card {
+  margin-top: 12px;
+  padding: 13px;
+  border: 1px solid #dce9e2;
+  border-radius: 12px;
+  background: #f5faf7;
+}
+
+#izdeCarSale .izde-car-muted {
+  color: #668074;
+  font-size: 13px;
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  const parent = document.getElementById("izdeTransportContent");
+
+  if (!parent || document.getElementById("izdeCarSale")) {
+    return;
+  }
+
+  const root = document.createElement("div");
+  root.id = "izdeCarSale";
+
+  root.innerHTML = `
+    <button type="button"
+      class="izde-car-sale-toggle"
+      id="izdeCarSaleToggle">
+      🚘 42. Көлік сату
+    </button>
+
+    <div class="izde-car-sale-content" id="izdeCarSaleContent">
+
+      <h3>Көлік сату хабарландыруы</h3>
+      <p class="izde-car-muted">
+        Қазақстан бойынша автокөлігіңізді сатуға орналастырыңыз.
+      </p>
+
+      <form id="izdeCarSaleForm">
+
+        <input name="brand" type="text"
+          placeholder="Көлік маркасы (Toyota, Hyundai...)"
+          required>
+
+        <input name="model" type="text"
+          placeholder="Модель"
+          required>
+
+        <input name="year" type="number"
+          min="1950" max="2100"
+          placeholder="Шығарылған жылы"
+          required>
+
+        <select name="bodyType" required>
+          <option value="">Көлік түрін таңдаңыз</option>
+          <option value="Седан">Седан</option>
+          <option value="Хэтчбек">Хэтчбек</option>
+          <option value="Универсал">Универсал</option>
+          <option value="Кроссовер">Кроссовер</option>
+          <option value="Жол талғамайтын көлік">Жол талғамайтын көлік</option>
+          <option value="Пикап">Пикап</option>
+          <option value="Микроавтобус">Микроавтобус</option>
+          <option value="Жүк көлігі">Жүк көлігі</option>
+          <option value="Басқа">Басқа</option>
+        </select>
+
+        <input name="mileage" type="number"
+          min="0" placeholder="Жүрген жолы (км)" required>
+
+        <select name="transmission" required>
+          <option value="">Беріліс қорабы</option>
+          <option value="Механика">Механика</option>
+          <option value="Автомат">Автомат</option>
+          <option value="Вариатор">Вариатор</option>
+          <option value="Робот">Робот</option>
+        </select>
+
+        <select name="fuel" required>
+          <option value="">Жанармай түрі</option>
+          <option value="Бензин">Бензин</option>
+          <option value="Дизель">Дизель</option>
+          <option value="Газ">Газ</option>
+          <option value="Гибрид">Гибрид</option>
+          <option value="Электр">Электр</option>
+        </select>
+
+        <input name="price" type="number"
+          min="1" placeholder="Бағасы (теңге)" required>
+
+        <input name="region" type="text"
+          placeholder="Қала немесе облыс" required>
+
+        <input name="phone" type="tel"
+          placeholder="Байланыс телефоны" required>
+
+        <textarea name="description" rows="3"
+          placeholder="Көліктің жағдайы, қосымша ақпарат"></textarea>
+
+        <button class="izde-car-sale-submit" type="submit">
+          Сату хабарландыруын жіберу
+        </button>
+      </form>
+
+      <hr>
+
+      <h3>Сатылымдағы көліктер</h3>
+
+      <input id="izdeCarSaleSearch" type="search"
+        placeholder="Марка, модель немесе қала бойынша іздеу">
+
+      <div id="izdeCarSaleList"></div>
+
+    </div>
+  `;
+
+  parent.appendChild(root);
+
+  const STORAGE_KEY = "izde_car_sales_v1";
+
+  function getCars() {
+    try {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function saveCars(cars) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cars));
+  }
+
+  function renderCars() {
+    const list = root.querySelector("#izdeCarSaleList");
+    const query = root.querySelector("#izdeCarSaleSearch")
+      .value.trim().toLowerCase();
+
+    const cars = getCars()
+      .filter(function (car) {
+        return car.status === "approved";
+      })
+      .filter(function (car) {
+        return [
+          car.brand,
+          car.model,
+          car.region,
+          car.bodyType,
+          car.fuel
+        ].join(" ").toLowerCase().includes(query);
+      });
+
+    list.replaceChildren();
+
+    if (!cars.length) {
+      const empty = document.createElement("p");
+      empty.className = "izde-car-muted";
+      empty.textContent = "Әзірге жарияланған көлік жоқ.";
+      list.appendChild(empty);
+      return;
+    }
+
+    cars.forEach(function (car) {
+      const card = document.createElement("article");
+      card.className = "izde-car-sale-card";
+
+      const title = document.createElement("h4");
+      title.textContent = car.brand + " " + car.model;
+
+      const details = document.createElement("p");
+      details.textContent =
+        "Жылы: " + car.year +
+        " | Жүрісі: " + Number(car.mileage).toLocaleString("kk-KZ") + " км";
+
+      const features = document.createElement("p");
+      features.textContent =
+        car.bodyType + " | " + car.transmission + " | " + car.fuel;
+
+      const price = document.createElement("p");
+      price.textContent =
+        "Бағасы: " + Number(car.price).toLocaleString("kk-KZ") + " ₸";
+
+      const region = document.createElement("p");
+      region.textContent = "Орналасқан жері: " + car.region;
+
+      const phone = document.createElement("p");
+      phone.textContent = "Телефон: " + car.phone;
+
+      card.append(title, details, features, price, region, phone);
+
+      if (car.description) {
+        const description = document.createElement("p");
+        description.textContent = car.description;
+        card.appendChild(description);
+      }
+
+      list.appendChild(card);
+    });
+  }
+
+  root.querySelector("#izdeCarSaleToggle")
+    .addEventListener("click", function () {
+      root.querySelector("#izdeCarSaleContent")
+        .classList.toggle("active");
+    });
+
+  root.querySelector("#izdeCarSaleForm")
+    .addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const form = event.currentTarget;
+      const data = new FormData(form);
+
+      const car = {
+        id: "car_" + Date.now(),
+        brand: String(data.get("brand") || "").trim(),
+        model: String(data.get("model") || "").trim(),
+        year: Number(data.get("year")),
+        bodyType: String(data.get("bodyType") || ""),
+        mileage: Number(data.get("mileage")),
+        transmission: String(data.get("transmission") || ""),
+        fuel: String(data.get("fuel") || ""),
+        price: Number(data.get("price")),
+        region: String(data.get("region") || "").trim(),
+        phone: String(data.get("phone") || "").trim(),
+        description: String(data.get("description") || "").trim(),
+        status: "pending",
+        createdAt: new Date().toISOString()
+      };
+
+      const currentYear = new Date().getFullYear();
+
+      if (
+        !car.brand ||
+        !car.model ||
+        !Number.isInteger(car.year) ||
+        car.year < 1950 ||
+        car.year > currentYear + 1 ||
+        !car.bodyType ||
+        !Number.isFinite(car.mileage) ||
+        car.mileage < 0 ||
+        !car.transmission ||
+        !car.fuel ||
+        !Number.isFinite(car.price) ||
+        car.price <= 0 ||
+        !car.region ||
+        !car.phone
+      ) {
+        alert("Көлік туралы міндетті мәліметтерді дұрыс толтырыңыз.");
+        return;
+      }
+
+      const cars = getCars();
+      cars.unshift(car);
+      saveCars(cars);
+
+      form.reset();
+      renderCars();
+
+      alert("Көлік хабарландыруы модерацияға жіберілді.");
+    });
+
+  root.querySelector("#izdeCarSaleSearch")
+    .addEventListener("input", renderCars);
+
+  window.IZDE_renderCarSales = renderCars;
+
+  renderCars();
+})();
+</script>
+
+<!-- 42-БӨЛІМ АЯҚТАЛДЫ -->
+    <!-- ==================================================
+     43-БӨЛІМ: IZDE КӨЛІКТІ ЖАЛҒА БЕРУ
+================================================== -->
+
+<style>
+#izdeCarRental {
+  margin-top: 16px;
+  padding: 15px;
+  border: 1px solid #dce9e2;
+  border-radius: 15px;
+  background: #fff;
+  color: #18372b;
+}
+
+#izdeCarRental .izde-rental-toggle {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 11px;
+  background: #087f62;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+}
+
+#izdeCarRental .izde-rental-content {
+  display: none;
+  padding-top: 15px;
+}
+
+#izdeCarRental .izde-rental-content.active {
+  display: block;
+}
+
+#izdeCarRental input,
+#izdeCarRental select,
+#izdeCarRental textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 7px 0;
+  padding: 12px;
+  border: 1px solid #cbdcd2;
+  border-radius: 9px;
+  background: #fff;
+  color: #18372b;
+  font-size: 14px;
+}
+
+#izdeCarRental .izde-rental-submit {
+  width: 100%;
+  margin-top: 10px;
+  padding: 13px;
+  border: 0;
+  border-radius: 10px;
+  background: #087f62;
+  color: #fff;
+  font-weight: 700;
+}
+
+#izdeCarRental .izde-rental-card {
+  margin-top: 12px;
+  padding: 13px;
+  border: 1px solid #dce9e2;
+  border-radius: 12px;
+  background: #f5faf7;
+}
+
+#izdeCarRental .izde-rental-muted {
+  color: #668074;
+  font-size: 13px;
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  const parent = document.getElementById("izdeTransportContent");
+
+  if (!parent || document.getElementById("izdeCarRental")) {
+    return;
+  }
+
+  const root = document.createElement("div");
+  root.id = "izdeCarRental";
+
+  root.innerHTML = `
+    <button type="button" class="izde-rental-toggle"
+      id="izdeRentalToggle">
+      🔑 43. Көлікті жалға беру және жалға алу
+    </button>
+
+    <div class="izde-rental-content" id="izdeRentalContent">
+
+      <h3>Көлікті жалға ұсыну</h3>
+      <p class="izde-rental-muted">
+        Көлігіңізді қысқа немесе ұзақ мерзімге жалға беріңіз.
+      </p>
+
+      <form id="izdeRentalForm">
+
+        <input name="brand" type="text"
+          placeholder="Көлік маркасы" required>
+
+        <input name="model" type="text"
+          placeholder="Көлік моделі" required>
+
+        <input name="year" type="number"
+          min="1950" max="2100"
+          placeholder="Шығарылған жылы" required>
+
+        <select name="transmission" required>
+          <option value="">Беріліс қорабы</option>
+          <option value="Механика">Механика</option>
+          <option value="Автомат">Автомат</option>
+          <option value="Вариатор">Вариатор</option>
+          <option value="Робот">Робот</option>
+        </select>
+
+        <select name="rentalType" required>
+          <option value="">Жалға беру мерзімі</option>
+          <option value="Сағаттық">Сағаттық</option>
+          <option value="Күндік">Күндік</option>
+          <option value="Апталық">Апталық</option>
+          <option value="Айлық">Айлық</option>
+          <option value="Ұзақ мерзімді">Ұзақ мерзімді</option>
+        </select>
+
+        <input name="price" type="number"
+          min="1" placeholder="Жалға беру бағасы (теңге)" required>
+
+        <select name="priceUnit" required>
+          <option value="">Баға өлшемі</option>
+          <option value="сағатына">Сағатына</option>
+          <option value="тәулігіне">Тәулігіне</option>
+          <option value="аптасына">Аптасына</option>
+          <option value="айына">Айына</option>
+        </select>
+
+        <input name="region" type="text"
+          placeholder="Қала немесе облыс" required>
+
+        <input name="phone" type="tel"
+          placeholder="Байланыс телефоны" required>
+
+        <textarea name="description" rows="3"
+          placeholder="Көлік жағдайы, жалға алу талаптары, кепілдік туралы ақпарат"></textarea>
+
+        <button class="izde-rental-submit" type="submit">
+          Жалға беру хабарландыруын жариялау
+        </button>
+      </form>
+
+      <hr>
+
+      <h3>Жалға берілетін көліктер</h3>
+
+      <input id="izdeRentalSearch" type="search"
+        placeholder="Марка, модель немесе қала бойынша іздеу">
+
+      <div id="izdeRentalList"></div>
+    </div>
+  `;
+
+  parent.appendChild(root);
+
+  const STORAGE_KEY = "izde_car_rentals_v1";
+
+  function getRentals() {
+    try {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function saveRentals(items) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  }
+
+  function renderRentals() {
+    const list = root.querySelector("#izdeRentalList");
+    const query = root.querySelector("#izdeRentalSearch")
+      .value.trim().toLowerCase();
+
+    const rentals = getRentals()
+      .filter(function (item) {
+        return item.status === "approved";
+      })
+      .filter(function (item) {
+        return [
+          item.brand,
+          item.model,
+          item.region,
+          item.rentalType
+        ].join(" ").toLowerCase().includes(query);
+      });
+
+    list.replaceChildren();
+
+    if (!rentals.length) {
+      const empty = document.createElement("p");
+      empty.className = "izde-rental-muted";
+      empty.textContent = "Әзірге жалға берілетін көлік жоқ.";
+      list.appendChild(empty);
+      return;
+    }
+
+    rentals.forEach(function (item) {
+      const card = document.createElement("article");
+      card.className = "izde-rental-card";
+
+      const title = document.createElement("h4");
+      title.textContent = item.brand + " " + item.model;
+
+      const year = document.createElement("p");
+      year.textContent =
+        "Шығарылған жылы: " + item.year +
+        " | Қорабы: " + item.transmission;
+
+      const type = document.createElement("p");
+      type.textContent = "Жалға беру: " + item.rentalType;
+
+      const price = document.createElement("p");
+      price.textContent =
+        "Бағасы: " +
+        Number(item.price).toLocaleString("kk-KZ") +
+        " ₸ / " + item.priceUnit;
+
+      const region = document.createElement("p");
+      region.textContent = "Орналасқан жері: " + item.region;
+
+      const phone = document.createElement("p");
+      phone.textContent = "Телефон: " + item.phone;
+
+      card.append(title, year, type, price, region, phone);
+
+      if (item.description) {
+        const description = document.createElement("p");
+        description.textContent = item.description;
+        card.appendChild(description);
+      }
+
+      list.appendChild(card);
+    });
+  }
+
+  root.querySelector("#izdeRentalToggle")
+    .addEventListener("click", function () {
+      root.querySelector("#izdeRentalContent")
+        .classList.toggle("active");
+    });
+
+  root.querySelector("#izdeRentalForm")
+    .addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const form = event.currentTarget;
+      const data = new FormData(form);
+
+      const rental = {
+        id: "rental_" + Date.now(),
+        brand: String(data.get("brand") || "").trim(),
+        model: String(data.get("model") || "").trim(),
+        year: Number(data.get("year")),
+        transmission: String(data.get("transmission") || ""),
+        rentalType: String(data.get("rentalType") || ""),
+        price: Number(data.get("price")),
+        priceUnit: String(data.get("priceUnit") || ""),
+        region: String(data.get("region") || "").trim(),
+        phone: String(data.get("phone") || "").trim(),
+        description: String(data.get("description") || "").trim(),
+        status: "pending",
+        createdAt: new Date().toISOString()
+      };
+
+      const currentYear = new Date().getFullYear();
+
+      if (
+        !rental.brand ||
+        !rental.model ||
+        !Number.isInteger(rental.year) ||
+        rental.year < 1950 ||
+        rental.year > currentYear + 1 ||
+        !rental.transmission ||
+        !rental.rentalType ||
+        !Number.isFinite(rental.price) ||
+        rental.price <= 0 ||
+        !rental.priceUnit ||
+        !rental.region ||
+        !rental.phone
+      ) {
+        alert("Мәліметтерді дұрыс толтырыңыз.");
+        return;
+      }
+
+      const rentals = getRentals();
+      rentals.unshift(rental);
+      saveRentals(rentals);
+
+      form.reset();
+      renderRentals();
+
+      alert("Жалға беру хабарландыруы модерацияға жіберілді.");
+    });
+
+  root.querySelector("#izdeRentalSearch")
+    .addEventListener("input", renderRentals);
+
+  window.IZDE_renderCarRentals = renderRentals;
+
+  renderRentals();
+})();
+</script>
+
+<!-- 43-БӨЛІМ АЯҚТАЛДЫ -->
+    <!-- ==================================================
+     44-БӨЛІМ: IZDE АВТОҚОСАЛҚЫ БӨЛШЕКТЕР
+     41-БӨЛІМНІҢ ІШІНЕ ҚОСЫЛАДЫ
+================================================== -->
+
+<style>
+#izdeAutoParts {
+  margin-top: 16px;
+  padding: 15px;
+  border: 1px solid #dce9e2;
+  border-radius: 15px;
+  background: #ffffff;
+  color: #18372b;
+}
+
+#izdeAutoParts .izde-parts-toggle {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 11px;
+  background: #087f62;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+}
+
+#izdeAutoParts .izde-parts-content {
+  display: none;
+  padding-top: 15px;
+}
+
+#izdeAutoParts .izde-parts-content.active {
+  display: block;
+}
+
+#izdeAutoParts input,
+#izdeAutoParts select,
+#izdeAutoParts textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 7px 0;
+  padding: 12px;
+  border: 1px solid #cbdcd2;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #18372b;
+  font-size: 14px;
+}
+
+#izdeAutoParts .izde-parts-submit {
+  width: 100%;
+  margin-top: 10px;
+  padding: 13px;
+  border: 0;
+  border-radius: 10px;
+  background: #087f62;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+#izdeAutoParts .izde-parts-card {
+  margin-top: 12px;
+  padding: 13px;
+  border: 1px solid #dce9e2;
+  border-radius: 12px;
+  background: #f5faf7;
+}
+
+#izdeAutoParts .izde-parts-muted {
+  color: #668074;
+  font-size: 13px;
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  const parent = document.getElementById("izdeTransportContent");
+
+  if (!parent || document.getElementById("izdeAutoParts")) {
+    return;
+  }
+
+  const root = document.createElement("div");
+  root.id = "izdeAutoParts";
+
+  root.innerHTML = `
+    <button type="button" class="izde-parts-toggle"
+      id="izdePartsToggle">
+      ⚙️ 44. Автокөлік қосалқы бөлшектері
+    </button>
+
+    <div class="izde-parts-content" id="izdePartsContent">
+
+      <h3>Қосалқы бөлшекті сату</h3>
+      <p class="izde-parts-muted">
+        Жаңа және қолданылған автокөлік бөлшектерін орналастырыңыз.
+      </p>
+
+      <form id="izdePartsForm">
+
+        <input name="name" type="text"
+          placeholder="Бөлшек атауы" required>
+
+        <select name="category" required>
+          <option value="">Бөлшек санатын таңдаңыз</option>
+          <option value="Қозғалтқыш">Қозғалтқыш</option>
+          <option value="Беріліс қорабы">Беріліс қорабы</option>
+          <option value="Тежегіш жүйесі">Тежегіш жүйесі</option>
+          <option value="Аспа жүйесі">Аспа жүйесі</option>
+          <option value="Электрика">Электрика</option>
+          <option value="Кузов бөлшектері">Кузов бөлшектері</option>
+          <option value="Салон бөлшектері">Салон бөлшектері</option>
+          <option value="Дөңгелек және шина">Дөңгелек және шина</option>
+          <option value="Май және сүзгі">Май және сүзгі</option>
+          <option value="Басқа">Басқа</option>
+        </select>
+
+        <input name="brand" type="text"
+          placeholder="Көлік маркасы (Toyota, Hyundai...)"
+          required>
+
+        <input name="model" type="text"
+          placeholder="Көлік моделі">
+
+        <select name="condition" required>
+          <option value="">Бөлшек жағдайы</option>
+          <option value="Жаңа">Жаңа</option>
+          <option value="Қолданылған">Қолданылған</option>
+          <option value="Қалпына келтірілген">Қалпына келтірілген</option>
+        </select>
+
+        <input name="price" type="number"
+          min="1" step="1"
+          placeholder="Бағасы (теңге)" required>
+
+        <input name="quantity" type="number"
+          min="1" step="1"
+          placeholder="Саны" required>
+
+        <input name="region" type="text"
+          placeholder="Қала немесе облыс" required>
+
+        <input name="phone" type="tel"
+          placeholder="Байланыс телефоны" required>
+
+        <textarea name="description" rows="3"
+          placeholder="Бөлшек сипаттамасы, үйлесімді көлік жылдары және қосымша ақпарат"></textarea>
+
+        <button class="izde-parts-submit" type="submit">
+          Бөлшекті сатуға орналастыру
+        </button>
+      </form>
+
+      <hr>
+
+      <h3>Сатылымдағы бөлшектер</h3>
+
+      <input id="izdePartsSearch" type="search"
+        placeholder="Бөлшек немесе көлік маркасы бойынша іздеу">
+
+      <div id="izdePartsList"></div>
+    </div>
+  `;
+
+  parent.appendChild(root);
+
+  const STORAGE_KEY = "izde_auto_parts_v1";
+
+  function getParts() {
+    try {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function saveParts(parts) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(parts));
+  }
+
+  function renderParts() {
+    const list = root.querySelector("#izdePartsList");
+    const query = root.querySelector("#izdePartsSearch")
+      .value.trim().toLowerCase();
+
+    const parts = getParts()
+      .filter(function (part) {
+        return part.status === "approved" &&
+          Number(part.quantity) > 0;
+      })
+      .filter(function (part) {
+        return [
+          part.name,
+          part.category,
+          part.brand,
+          part.model,
+          part.region
+        ].join(" ").toLowerCase().includes(query);
+      });
+
+    list.replaceChildren();
+
+    if (!parts.length) {
+      const empty = document.createElement("p");
+      empty.className = "izde-parts-muted";
+      empty.textContent = "Әзірге жарияланған қосалқы бөлшек жоқ.";
+      list.appendChild(empty);
+      return;
+    }
+
+    parts.forEach(function (part) {
+      const card = document.createElement("article");
+      card.className = "izde-parts-card";
+
+      const title = document.createElement("h4");
+      title.textContent = part.name;
+
+      const category = document.createElement("p");
+      category.textContent = "Санаты: " + part.category;
+
+      const vehicle = document.createElement("p");
+      vehicle.textContent =
+        "Көлік: " + part.brand +
+        (part.model ? " " + part.model : "");
+
+      const condition = document.createElement("p");
+      condition.textContent = "Жағдайы: " + part.condition;
+
+      const price = document.createElement("p");
+      price.textContent =
+        "Бағасы: " + Number(part.price).toLocaleString("kk-KZ") + " ₸";
+
+      const quantity = document.createElement("p");
+      quantity.textContent = "Қолжетімді саны: " + part.quantity;
+
+      const region = document.createElement("p");
+      region.textContent = "Өңірі: " + part.region;
+
+      const phone = document.createElement("p");
+      phone.textContent = "Телефон: " + part.phone;
+
+      card.append(
+        title,
+        category,
+        vehicle,
+        condition,
+        price,
+        quantity,
+        region,
+        phone
+      );
+
+      if (part.description) {
+        const description = document.createElement("p");
+        description.textContent = part.description;
+        card.appendChild(description);
+      }
+
+      list.appendChild(card);
+    });
+  }
+
+  root.querySelector("#izdePartsToggle")
+    .addEventListener("click", function () {
+      root.querySelector("#izdePartsContent")
+        .classList.toggle("active");
+    });
+
+  root.querySelector("#izdePartsForm")
+    .addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const form = event.currentTarget;
+      const data = new FormData(form);
+
+      const part = {
+        id: "auto_part_" + Date.now(),
+        name: String(data.get("name") || "").trim(),
+        category: String(data.get("category") || ""),
+        brand: String(data.get("brand") || "").trim(),
+        model: String(data.get("model") || "").trim(),
+        condition: String(data.get("condition") || ""),
+        price: Number(data.get("price")),
+        quantity: Number(data.get("quantity")),
+        region: String(data.get("region") || "").trim(),
+        phone: String(data.get("phone") || "").trim(),
+        description: String(data.get("description") || "").trim(),
+        status: "pending",
+        createdAt: new Date().toISOString()
+      };
+
+      if (
+        !part.name ||
+        !part.category ||
+        !part.brand ||
+        !part.condition ||
+        !Number.isFinite(part.price) ||
+        part.price <= 0 ||
+        !Number.isInteger(part.quantity) ||
+        part.quantity <= 0 ||
+        !part.region ||
+        !part.phone
+      ) {
+        alert("Бөлшек туралы міндетті мәліметтерді дұрыс толтырыңыз.");
+        return;
+      }
+
+      const parts = getParts();
+      parts.unshift(part);
+      saveParts(parts);
+
+      form.reset();
+      renderParts();
+
+      alert("Қосалқы бөлшек модерацияға жіберілді.");
+    });
+
+  root.querySelector("#izdePartsSearch")
+    .addEventListener("input", renderParts);
+
+  window.IZDE_renderAutoParts = renderParts;
+
+  renderParts();
+})();
+</script>
+
+<!-- 44-БӨЛІМ АЯҚТАЛДЫ -->
+    <!-- ==================================================
+     45-БӨЛІМ: IZDE АВТОСЕРВИС
+     41-БӨЛІМНІҢ ІШІНЕ ҚОСЫЛАДЫ
+================================================== -->
+
+<style>
+#izdeAutoService {
+  margin-top: 16px;
+  padding: 15px;
+  border: 1px solid #dce9e2;
+  border-radius: 15px;
+  background: #ffffff;
+  color: #18372b;
+}
+
+#izdeAutoService .izde-service-toggle {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 11px;
+  background: #087f62;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+}
+
+#izdeAutoService .izde-service-content {
+  display: none;
+  padding-top: 15px;
+}
+
+#izdeAutoService .izde-service-content.active {
+  display: block;
+}
+
+#izdeAutoService input,
+#izdeAutoService select,
+#izdeAutoService textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 7px 0;
+  padding: 12px;
+  border: 1px solid #cbdcd2;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #18372b;
+  font-size: 14px;
+}
+
+#izdeAutoService .izde-service-submit {
+  width: 100%;
+  margin-top: 10px;
+  padding: 13px;
+  border: 0;
+  border-radius: 10px;
+  background: #087f62;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+#izdeAutoService .izde-service-card {
+  margin-top: 12px;
+  padding: 13px;
+  border: 1px solid #dce9e2;
+  border-radius: 12px;
+  background: #f5faf7;
+}
+
+#izdeAutoService .izde-service-muted {
+  color: #668074;
+  font-size: 13px;
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  const parent = document.getElementById("izdeTransportContent");
+
+  if (!parent || document.getElementById("izdeAutoService")) {
+    return;
+  }
+
+  const root = document.createElement("div");
+  root.id = "izdeAutoService";
+
+  root.innerHTML = `
+    <button type="button"
+      class="izde-service-toggle"
+      id="izdeAutoServiceToggle">
+      🛠️ 45. IZDE автосервис
+    </button>
+
+    <div class="izde-service-content"
+      id="izdeAutoServiceContent">
+
+      <h3>Автосервис қызметін ұсыну</h3>
+
+      <p class="izde-service-muted">
+        Автокөлік жөндеу орталықтары мен жеке мамандар өз қызметтерін орналастыра алады.
+      </p>
+
+      <form id="izdeAutoServiceForm">
+
+        <input name="serviceName" type="text"
+          placeholder="Автосервис немесе шебер атауы"
+          required>
+
+        <select name="category" required>
+          <option value="">Қызмет түрін таңдаңыз</option>
+          <option value="Қозғалтқыш жөндеу">Қозғалтқыш жөндеу</option>
+          <option value="Компьютерлік диагностика">Компьютерлік диагностика</option>
+          <option value="Май ауыстыру">Май ауыстыру</option>
+          <option value="Дөңгелек жөндеу">Дөңгелек жөндеу</option>
+          <option value="Тежегіш жүйесі">Тежегіш жүйесі</option>
+          <option value="Электрика">Автоэлектрика</option>
+          <option value="Кузов жөндеу">Кузов жөндеу</option>
+          <option value="Бояу жұмыстары">Бояу жұмыстары</option>
+          <option value="Кондиционер жөндеу">Кондиционер жөндеу</option>
+          <option value="Басқа">Басқа қызмет</option>
+        </select>
+
+        <input name="brand" type="text"
+          placeholder="Қай көліктерге қызмет көрсетесіз?">
+
+        <input name="price" type="number"
+          min="0" step="1"
+          placeholder="Қызметтің бастапқы бағасы (теңге)">
+
+        <input name="region" type="text"
+          placeholder="Қала, аудан немесе мекенжай"
+          required>
+
+        <input name="phone" type="tel"
+          placeholder="Байланыс телефоны"
+          required>
+
+        <textarea name="description" rows="3"
+          placeholder="Жұмыс уақыты, кепілдік, қызмет сипаттамасы"></textarea>
+
+        <button class="izde-service-submit" type="submit">
+          Автосервисті орналастыру
+        </button>
+      </form>
+
+      <hr>
+
+      <h3>Автосервис іздеу</h3>
+
+      <input id="izdeAutoServiceSearch" type="search"
+        placeholder="Қызмет, көлік маркасы немесе қала">
+
+      <div id="izdeAutoServiceList"></div>
+    </div>
+  `;
+
+  parent.appendChild(root);
+
+  const STORAGE_KEY = "izde_auto_services_v1";
+
+  function getServices() {
+    try {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function saveServices(services) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(services));
+  }
+
+  function renderServices() {
+    const list = root.querySelector("#izdeAutoServiceList");
+    const query = root.querySelector("#izdeAutoServiceSearch")
+      .value.trim().toLowerCase();
+
+    const services = getServices()
+      .filter(function (service) {
+        return service.status === "approved";
+      })
+      .filter(function (service) {
+        return [
+          service.serviceName,
+          service.category,
+          service.brand,
+          service.region,
+          service.description
+        ].join(" ").toLowerCase().includes(query);
+      });
+
+    list.replaceChildren();
+
+    if (!services.length) {
+      const empty = document.createElement("p");
+      empty.className = "izde-service-muted";
+      empty.textContent = "Әзірге жарияланған автосервис жоқ.";
+      list.appendChild(empty);
+      return;
+    }
+
+    services.forEach(function (service) {
+      const card = document.createElement("article");
+      card.className = "izde-service-card";
+
+      const title = document.createElement("h4");
+      title.textContent = service.serviceName;
+
+      const category = document.createElement("p");
+      category.textContent = "Қызмет: " + service.category;
+
+      const brand = document.createElement("p");
+      brand.textContent =
+        "Көлік түрлері: " + (service.brand || "Көрсетілмеген");
+
+      const price = document.createElement("p");
+      price.textContent = service.price > 0
+        ? "Бастапқы баға: " +
+          Number(service.price).toLocaleString("kk-KZ") + " ₸"
+        : "Бағасы: келісім бойынша";
+
+      const region = document.createElement("p");
+      region.textContent = "Мекенжайы: " + service.region;
+
+      const phone = document.createElement("p");
+      phone.textContent = "Телефон: " + service.phone;
+
+      card.append(title, category, brand, price, region, phone);
+
+      if (service.description) {
+        const description = document.createElement("p");
+        description.textContent = service.description;
+        card.appendChild(description);
+      }
+
+      list.appendChild(card);
+    });
+  }
+
+  root.querySelector("#izdeAutoServiceToggle")
+    .addEventListener("click", function () {
+      root.querySelector("#izdeAutoServiceContent")
+        .classList.toggle("active");
+    });
+
+  root.querySelector("#izdeAutoServiceForm")
+    .addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const form = event.currentTarget;
+      const data = new FormData(form);
+
+      const service = {
+        id: "auto_service_" + Date.now(),
+        serviceName: String(data.get("serviceName") || "").trim(),
+        category: String(data.get("category") || ""),
+        brand: String(data.get("brand") || "").trim(),
+        price: Number(data.get("price") || 0),
+        region: String(data.get("region") || "").trim(),
+        phone: String(data.get("phone") || "").trim(),
+        description: String(data.get("description") || "").trim(),
+        status: "pending",
+        createdAt: new Date().toISOString()
+      };
+
+      if (
+        !service.serviceName ||
+        !service.category ||
+        !Number.isFinite(service.price) ||
+        service.price < 0 ||
+        !service.region ||
+        !service.phone
+      ) {
+        alert("Міндетті мәліметтерді дұрыс толтырыңыз.");
+        return;
+      }
+
+      const services = getServices();
+      services.unshift(service);
+      saveServices(services);
+
+      form.reset();
+      renderServices();
+
+      alert("Автосервис модерацияға жіберілді.");
+    });
+
+  root.querySelector("#izdeAutoServiceSearch")
+    .addEventListener("input", renderServices);
+
+  window.IZDE_renderAutoServices = renderServices;
+
+  renderServices();
+})();
+</script>
+
+<!-- 45-БӨЛІМ АЯҚТАЛДЫ -->
