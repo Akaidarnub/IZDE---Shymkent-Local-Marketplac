@@ -8808,3 +8808,1757 @@ document.addEventListener("DOMContentLoaded", function() {
 </section>
 
 <!-- 30-БӨЛІМ АЯҚТАЛДЫ --> 
+<!-- ==================================================
+     31-БӨЛІМ: IZDE МАЛ ШАРУАШЫЛЫҒЫ НАРЫҒЫ
+================================================== -->
+
+<style>
+  .izde-livestock {
+    display: none;
+    margin: 20px 0;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #dcebe5;
+    border-radius: 18px;
+    color: #183b30;
+  }
+
+  .izde-livestock.active {
+    display: block;
+  }
+
+  .izde-livestock-header {
+    margin-bottom: 18px;
+  }
+
+  .izde-livestock-header h2 {
+    margin: 0 0 7px;
+    color: #087f62;
+    font-size: 23px;
+    font-weight: 800;
+  }
+
+  .izde-livestock-header p {
+    margin: 0;
+    color: #718078;
+    font-size: 14px;
+  }
+
+  .izde-livestock-categories {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin-bottom: 17px;
+  }
+
+  .izde-livestock-category {
+    min-height: 75px;
+    padding: 10px 5px;
+    border: 1px solid #dcebe5;
+    border-radius: 13px;
+    background: #f5faf7;
+    color: #087f62;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .izde-livestock-category span {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 24px;
+  }
+
+  .izde-livestock-category.active {
+    border-color: #087f62;
+    background: #e5f5ec;
+  }
+
+  .izde-livestock-search {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 17px;
+  }
+
+  .izde-livestock-search input,
+  .izde-livestock-search select {
+    width: 100%;
+    min-height: 47px;
+    padding: 12px;
+    border: 1px solid #d8e7df;
+    border-radius: 11px;
+    background: #f8fbf9;
+    color: #183b30;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+
+  .izde-livestock-results {
+    display: grid;
+    gap: 12px;
+  }
+
+  .izde-livestock-empty {
+    padding: 22px 12px;
+    border: 1px dashed #c9ddd2;
+    border-radius: 13px;
+    color: #718078;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .izde-livestock-message {
+    margin-top: 12px;
+    color: #087f62;
+    font-size: 13px;
+  }
+
+  @media (max-width: 380px) {
+    .izde-livestock-categories {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
+
+<section id="izdeLivestock"
+         class="izde-livestock">
+
+  <div class="izde-livestock-header">
+    <h2>🐄 Мал шаруашылығы</h2>
+    <p>
+      Қазақстан бойынша мал сату және сатып алу нарығы
+    </p>
+  </div>
+
+  <div class="izde-livestock-categories">
+
+    <button type="button"
+            class="izde-livestock-category active"
+            data-livestock-category="all">
+      <span>🐾</span>
+      Барлығы
+    </button>
+
+    <button type="button"
+            class="izde-livestock-category"
+            data-livestock-category="cattle">
+      <span>🐄</span>
+      Ірі қара
+    </button>
+
+    <button type="button"
+            class="izde-livestock-category"
+            data-livestock-category="sheep">
+      <span>🐑</span>
+      Қой
+    </button>
+
+    <button type="button"
+            class="izde-livestock-category"
+            data-livestock-category="goat">
+      <span>🐐</span>
+      Ешкі
+    </button>
+
+    <button type="button"
+            class="izde-livestock-category"
+            data-livestock-category="horse">
+      <span>🐎</span>
+      Жылқы
+    </button>
+
+    <button type="button"
+            class="izde-livestock-category"
+            data-livestock-category="camel">
+      <span>🐪</span>
+      Түйе
+    </button>
+
+    <button type="button"
+            class="izde-livestock-category"
+            data-livestock-category="poultry">
+      <span>🐔</span>
+      Құс
+    </button>
+
+  </div>
+
+  <div class="izde-livestock-search">
+
+    <input
+      id="izdeLivestockSearch"
+      type="search"
+      placeholder="Мал атауын немесе тұқымын іздеу..."
+    >
+
+    <select id="izdeLivestockRegion">
+      <option value="">Барлық өңір</option>
+      <option value="Шымкент">Шымкент</option>
+      <option value="Түркістан облысы">Түркістан облысы</option>
+      <option value="Алматы">Алматы</option>
+      <option value="Алматы облысы">Алматы облысы</option>
+      <option value="Астана">Астана</option>
+      <option value="Ақмола облысы">Ақмола облысы</option>
+      <option value="Ақтөбе облысы">Ақтөбе облысы</option>
+      <option value="Атырау облысы">Атырау облысы</option>
+      <option value="Шығыс Қазақстан облысы">Шығыс Қазақстан облысы</option>
+      <option value="Жамбыл облысы">Жамбыл облысы</option>
+      <option value="Батыс Қазақстан облысы">Батыс Қазақстан облысы</option>
+      <option value="Қарағанды облысы">Қарағанды облысы</option>
+      <option value="Қостанай облысы">Қостанай облысы</option>
+      <option value="Қызылорда облысы">Қызылорда облысы</option>
+      <option value="Маңғыстау облысы">Маңғыстау облысы</option>
+      <option value="Павлодар облысы">Павлодар облысы</option>
+      <option value="Солтүстік Қазақстан облысы">Солтүстік Қазақстан облысы</option>
+      <option value="Абай облысы">Абай облысы</option>
+      <option value="Жетісу облысы">Жетісу облысы</option>
+      <option value="Ұлытау облысы">Ұлытау облысы</option>
+    </select>
+
+  </div>
+
+  <div id="izdeLivestockResults"
+       class="izde-livestock-results">
+
+    <div class="izde-livestock-empty">
+      Әзірге мал хабарландырулары жоқ.
+      Кейін сатушылардың хабарландырулары осы жерде көрсетіледі.
+    </div>
+
+  </div>
+
+  <div id="izdeLivestockMessage"
+       class="izde-livestock-message"
+       aria-live="polite">
+  </div>
+
+</section>
+
+<script>
+(function() {
+  "use strict";
+
+  var STORAGE_KEY = "izde_livestock_products_v1";
+
+  var selectedCategory = "all";
+
+  var searchInput = document.getElementById(
+    "izdeLivestockSearch"
+  );
+
+  var regionSelect = document.getElementById(
+    "izdeLivestockRegion"
+  );
+
+  var resultsContainer = document.getElementById(
+    "izdeLivestockResults"
+  );
+
+  var categoryButtons = document.querySelectorAll(
+    "[data-livestock-category]"
+  );
+
+  if (
+    !searchInput ||
+    !regionSelect ||
+    !resultsContainer
+  ) {
+    return;
+  }
+
+  function getProducts() {
+    try {
+      var data = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) || "[]"
+      );
+
+      return Array.isArray(data) ? data : [];
+
+    } catch (error) {
+      console.error(
+        "IZDE: Мал хабарландыруларын оқу қатесі:",
+        error
+      );
+
+      return [];
+    }
+  }
+
+  function normalize(value) {
+    return String(value || "").toLocaleLowerCase("kk-KZ");
+  }
+
+  function renderProducts() {
+    var products = getProducts();
+
+    var search = normalize(searchInput.value.trim());
+
+    var region = regionSelect.value;
+
+    var filtered = products.filter(function(product) {
+      var matchesCategory =
+        selectedCategory === "all" ||
+        product.category === selectedCategory;
+
+      var searchableText = normalize(
+        [
+          product.name,
+          product.breed,
+          product.region,
+          product.description
+        ].join(" ")
+      );
+
+      var matchesSearch =
+        !search || searchableText.includes(search);
+
+      var matchesRegion =
+        !region || product.region === region;
+
+      return (
+        matchesCategory &&
+        matchesSearch &&
+        matchesRegion &&
+        product.status !== "sold"
+      );
+    });
+
+    resultsContainer.replaceChildren();
+
+    if (filtered.length === 0) {
+      var empty = document.createElement("div");
+
+      empty.className = "izde-livestock-empty";
+
+      empty.textContent = products.length
+        ? "Іздеу бойынша мал табылмады."
+        : "Әзірге мал хабарландырулары жоқ.";
+
+      resultsContainer.appendChild(empty);
+
+      return;
+    }
+
+    filtered.forEach(function(product) {
+      var card = document.createElement("article");
+
+      card.style.padding = "15px";
+      card.style.border = "1px solid #dcebe5";
+      card.style.borderRadius = "14px";
+      card.style.background = "#f9fcfa";
+
+      var title = document.createElement("h3");
+
+      title.textContent =
+        product.name || "Мал атауы көрсетілмеген";
+
+      title.style.margin = "0 0 8px";
+      title.style.color = "#087f62";
+
+      var details = document.createElement("p");
+
+      details.textContent =
+        "Тұқымы: " + (product.breed || "Көрсетілмеген") +
+        " | Жасы: " + (product.age || "Көрсетілмеген");
+
+      var price = document.createElement("strong");
+
+      price.textContent =
+        (Number(product.price) || 0).toLocaleString("kk-KZ") +
+        " ₸";
+
+      var location = document.createElement("p");
+
+      location.textContent =
+        "Өңір: " + (product.region || "Көрсетілмеген");
+
+      card.appendChild(title);
+      card.appendChild(details);
+      card.appendChild(price);
+      card.appendChild(location);
+
+      resultsContainer.appendChild(card);
+    });
+  }
+
+  categoryButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+      selectedCategory = button.dataset.livestockCategory;
+
+      categoryButtons.forEach(function(item) {
+        item.classList.toggle(
+          "active",
+          item === button
+        );
+      });
+
+      renderProducts();
+    });
+  });
+
+  searchInput.addEventListener("input", renderProducts);
+
+  regionSelect.addEventListener("change", renderProducts);
+
+  window.IZDE_renderLivestock = renderProducts;
+
+  window.addEventListener("storage", function(event) {
+    if (event.key === STORAGE_KEY) {
+      renderProducts();
+    }
+  });
+
+  renderProducts();
+
+})();
+</script>
+
+<!-- ==================================================
+     31-БӨЛІМ АЯҚТАЛДЫ
+================================================== -->
+<!-- ==================================================
+     32-БӨЛІМ: IZDE МАЛ САТУ ЖАРНАМАСЫН ҚҰРУ
+================================================== -->
+
+<style>
+  .izde-livestock-create {
+    margin: 20px 0;
+    padding: 19px;
+    background: #ffffff;
+    border: 1px solid #dcebe5;
+    border-radius: 18px;
+    color: #183b30;
+  }
+
+  .izde-livestock-create h2 {
+    margin: 0 0 8px;
+    color: #087f62;
+    font-size: 22px;
+  }
+
+  .izde-livestock-create > p {
+    margin: 0 0 18px;
+    color: #718078;
+    font-size: 14px;
+  }
+
+  .izde-livestock-create-form {
+    display: grid;
+    gap: 13px;
+  }
+
+  .izde-livestock-create-field {
+    display: grid;
+    gap: 7px;
+  }
+
+  .izde-livestock-create-field label {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .izde-livestock-create-field input,
+  .izde-livestock-create-field select,
+  .izde-livestock-create-field textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px;
+    border: 1px solid #d8e7df;
+    border-radius: 11px;
+    background: #f8fbf9;
+    color: #183b30;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+
+  .izde-livestock-create-field textarea {
+    min-height: 90px;
+    resize: vertical;
+  }
+
+  .izde-livestock-create-submit {
+    min-height: 51px;
+    border: 0;
+    border-radius: 12px;
+    background: #087f62;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .izde-livestock-create-message {
+    min-height: 20px;
+    color: #087f62;
+    font-size: 13px;
+  }
+</style>
+
+<section id="izdeLivestockCreate"
+         class="izde-livestock-create">
+
+  <h2>Мал сату</h2>
+
+  <p>
+    Малыңызды IZDE нарығына орналастырыңыз.
+  </p>
+
+  <form id="izdeLivestockCreateForm"
+        class="izde-livestock-create-form">
+
+    <div class="izde-livestock-create-field">
+      <label for="izdeLivestockName">Мал атауы</label>
+      <input
+        id="izdeLivestockName"
+        type="text"
+        placeholder="Мысалы: Сиыр, қой, жылқы"
+        required
+        maxlength="100"
+      >
+    </div>
+
+    <div class="izde-livestock-create-field">
+      <label for="izdeLivestockCategory">Мал санаты</label>
+      <select id="izdeLivestockCategory" required>
+        <option value="">Санатты таңдаңыз</option>
+        <option value="cattle">Ірі қара</option>
+        <option value="sheep">Қой</option>
+        <option value="goat">Ешкі</option>
+        <option value="horse">Жылқы</option>
+        <option value="camel">Түйе</option>
+        <option value="poultry">Құс</option>
+      </select>
+    </div>
+
+    <div class="izde-livestock-create-field">
+      <label for="izdeLivestockBreed">Тұқымы</label>
+      <input
+        id="izdeLivestockBreed"
+        type="text"
+        placeholder="Мал тұқымын енгізіңіз"
+        maxlength="100"
+      >
+    </div>
+
+    <div class="izde-livestock-create-field">
+      <label for="izdeLivestockAge">Жасы</label>
+      <input
+        id="izdeLivestockAge"
+        type="text"
+        placeholder="Мысалы: 2 жас"
+        maxlength="40"
+      >
+    </div>
+
+    <div class="izde-livestock-create-field">
+      <label for="izdeLivestockQuantity">Саны</label>
+      <input
+        id="izdeLivestockQuantity"
+        type="number"
+        min="1"
+        max="100000"
+        step="1"
+        placeholder="Мал саны"
+        required
+      >
+    </div>
+
+    <div class="izde-livestock-create-field">
+      <label for="izdeLivestockPrice">Бағасы (₸)</label>
+      <input
+        id="izdeLivestockPrice"
+        type="number"
+        min="1"
+        step="1"
+        placeholder="Бағасын енгізіңіз"
+        required
+      >
+    </div>
+
+    <div class="izde-livestock-create-field">
+      <label for="izdeLivestockCreateRegion">Өңір</label>
+      <select id="izdeLivestockCreateRegion" required>
+        <option value="">Өңірді таңдаңыз</option>
+        <option value="Шымкент">Шымкент</option>
+        <option value="Түркістан облысы">Түркістан облысы</option>
+        <option value="Алматы">Алматы</option>
+        <option value="Алматы облысы">Алматы облысы</option>
+        <option value="Астана">Астана</option>
+        <option value="Ақмола облысы">Ақмола облысы</option>
+        <option value="Ақтөбе облысы">Ақтөбе облысы</option>
+        <option value="Атырау облысы">Атырау облысы</option>
+        <option value="Шығыс Қазақстан облысы">Шығыс Қазақстан облысы</option>
+        <option value="Жамбыл облысы">Жамбыл облысы</option>
+        <option value="Батыс Қазақстан облысы">Батыс Қазақстан облысы</option>
+        <option value="Қарағанды облысы">Қарағанды облысы</option>
+        <option value="Қостанай облысы">Қостанай облысы</option>
+        <option value="Қызылорда облысы">Қызылорда облысы</option>
+        <option value="Маңғыстау облысы">Маңғыстау облысы</option>
+        <option value="Павлодар облысы">Павлодар облысы</option>
+        <option value="Солтүстік Қазақстан облысы">Солтүстік Қазақстан облысы</option>
+        <option value="Абай облысы">Абай облысы</option>
+        <option value="Жетісу облысы">Жетісу облысы</option>
+        <option value="Ұлытау облысы">Ұлытау облысы</option>
+      </select>
+    </div>
+
+    <div class="izde-livestock-create-field">
+      <label for="izdeLivestockContact">Байланыс телефоны</label>
+      <input
+        id="izdeLivestockContact"
+        type="tel"
+        placeholder="+7 700 000 00 00"
+        required
+      >
+    </div>
+
+    <div class="izde-livestock-create-field">
+      <label for="izdeLivestockDescription">Қосымша ақпарат</label>
+      <textarea
+        id="izdeLivestockDescription"
+        placeholder="Мал туралы толық ақпарат..."
+        maxlength="1000"
+      ></textarea>
+    </div>
+
+    <button type="submit"
+            class="izde-livestock-create-submit">
+      Хабарландыруды жариялау
+    </button>
+
+    <div id="izdeLivestockCreateMessage"
+         class="izde-livestock-create-message"
+         aria-live="polite">
+    </div>
+
+  </form>
+</section>
+
+<script>
+(function() {
+  "use strict";
+
+  var STORAGE_KEY = "izde_livestock_products_v1";
+
+  var form = document.getElementById(
+    "izdeLivestockCreateForm"
+  );
+
+  var message = document.getElementById(
+    "izdeLivestockCreateMessage"
+  );
+
+  if (!form || !message) return;
+
+  function getProducts() {
+    try {
+      var data = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) || "[]"
+      );
+
+      return Array.isArray(data) ? data : [];
+
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function saveProducts(products) {
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(products)
+      );
+
+      return true;
+
+    } catch (error) {
+      console.error("IZDE: Сақтау қатесі:", error);
+      return false;
+    }
+  }
+
+  form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    var name = document.getElementById(
+      "izdeLivestockName"
+    ).value.trim();
+
+    var category = document.getElementById(
+      "izdeLivestockCategory"
+    ).value;
+
+    var breed = document.getElementById(
+      "izdeLivestockBreed"
+    ).value.trim();
+
+    var age = document.getElementById(
+      "izdeLivestockAge"
+    ).value.trim();
+
+    var quantity = Number(document.getElementById(
+      "izdeLivestockQuantity"
+    ).value);
+
+    var price = Number(document.getElementById(
+      "izdeLivestockPrice"
+    ).value);
+
+    var region = document.getElementById(
+      "izdeLivestockCreateRegion"
+    ).value;
+
+    var phone = document.getElementById(
+      "izdeLivestockContact"
+    ).value.trim();
+
+    var description = document.getElementById(
+      "izdeLivestockDescription"
+    ).value.trim();
+
+    if (
+      !name ||
+      !category ||
+      !region ||
+      !phone ||
+      !Number.isSafeInteger(quantity) ||
+      quantity < 1 ||
+      !Number.isSafeInteger(price) ||
+      price < 1
+    ) {
+      message.textContent =
+        "Міндетті мәліметтерді дұрыс толтырыңыз.";
+
+      return;
+    }
+
+    var products = getProducts();
+
+    var product = {
+      id: "LIV-" + Date.now() + "-" +
+          Math.random().toString(36).slice(2, 8),
+
+      name: name,
+      category: category,
+      breed: breed,
+      age: age,
+      quantity: quantity,
+      price: price,
+      region: region,
+      phone: phone,
+      description: description,
+
+      createdAt: Date.now(),
+      status: "pending"
+    };
+
+    products.unshift(product);
+
+    if (!saveProducts(products)) {
+      message.textContent =
+        "Хабарландыруды сақтау мүмкін болмады.";
+
+      return;
+    }
+
+    form.reset();
+
+    message.textContent =
+      "Хабарландыру демо режимінде сақталды. " +
+      "Жариялау үшін тексеруден өтуі керек.";
+
+    if (typeof window.IZDE_renderLivestock === "function") {
+      window.IZDE_renderLivestock();
+    }
+
+    window.dispatchEvent(
+      new CustomEvent("izde:livestock-updated")
+    );
+  });
+
+})();
+</script>
+
+<!-- ==================================================
+     32-БӨЛІМ АЯҚТАЛДЫ
+================================================== -->
+<!-- ==================================================
+     33-БӨЛІМ: IZDE МАЛ САТЫП АЛУ
+================================================== -->
+
+<style>
+  .izde-livestock-buy {
+    margin: 20px 0;
+    padding: 19px;
+    background: #ffffff;
+    border: 1px solid #dcebe5;
+    border-radius: 18px;
+    color: #183b30;
+  }
+
+  .izde-livestock-buy h2 {
+    margin: 0 0 8px;
+    color: #087f62;
+    font-size: 22px;
+  }
+
+  .izde-livestock-buy-intro {
+    margin: 0 0 17px;
+    color: #718078;
+    font-size: 14px;
+  }
+
+  .izde-livestock-buy-filters {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .izde-livestock-buy-filters input,
+  .izde-livestock-buy-filters select {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px;
+    border: 1px solid #d8e7df;
+    border-radius: 11px;
+    background: #f8fbf9;
+    color: #183b30;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+
+  .izde-livestock-buy-list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .izde-livestock-buy-card {
+    padding: 15px;
+    border: 1px solid #dcebe5;
+    border-radius: 14px;
+    background: #f8fbf9;
+  }
+
+  .izde-livestock-buy-card h3 {
+    margin: 0 0 10px;
+    color: #087f62;
+    font-size: 17px;
+  }
+
+  .izde-livestock-buy-card p {
+    margin: 6px 0;
+    color: #52665c;
+    font-size: 13px;
+  }
+
+  .izde-livestock-buy-price {
+    display: block;
+    margin: 10px 0;
+    color: #087f62;
+    font-size: 19px;
+    font-weight: 800;
+  }
+
+  .izde-livestock-buy-contact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 15px;
+    border-radius: 10px;
+    background: #087f62;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .izde-livestock-buy-empty {
+    padding: 22px 12px;
+    border: 1px dashed #c9ddd2;
+    border-radius: 13px;
+    color: #718078;
+    text-align: center;
+    font-size: 14px;
+  }
+</style>
+
+<section id="izdeLivestockBuy"
+         class="izde-livestock-buy">
+
+  <h2>Мал сатып алу</h2>
+
+  <p class="izde-livestock-buy-intro">
+    Қазақстан бойынша мал хабарландыруларын іздеу.
+  </p>
+
+  <div class="izde-livestock-buy-filters">
+
+    <input
+      id="izdeLivestockBuySearch"
+      type="search"
+      placeholder="Мал немесе тұқым атауын іздеу..."
+    >
+
+    <select id="izdeLivestockBuyCategory">
+      <option value="">Барлық мал түрі</option>
+      <option value="cattle">Ірі қара</option>
+      <option value="sheep">Қой</option>
+      <option value="goat">Ешкі</option>
+      <option value="horse">Жылқы</option>
+      <option value="camel">Түйе</option>
+      <option value="poultry">Құс</option>
+    </select>
+
+    <select id="izdeLivestockBuyRegion">
+      <option value="">Барлық өңір</option>
+      <option value="Шымкент">Шымкент</option>
+      <option value="Түркістан облысы">Түркістан облысы</option>
+      <option value="Алматы">Алматы</option>
+      <option value="Алматы облысы">Алматы облысы</option>
+      <option value="Астана">Астана</option>
+      <option value="Ақмола облысы">Ақмола облысы</option>
+      <option value="Ақтөбе облысы">Ақтөбе облысы</option>
+      <option value="Атырау облысы">Атырау облысы</option>
+      <option value="Шығыс Қазақстан облысы">Шығыс Қазақстан облысы</option>
+      <option value="Жамбыл облысы">Жамбыл облысы</option>
+      <option value="Батыс Қазақстан облысы">Батыс Қазақстан облысы</option>
+      <option value="Қарағанды облысы">Қарағанды облысы</option>
+      <option value="Қостанай облысы">Қостанай облысы</option>
+      <option value="Қызылорда облысы">Қызылорда облысы</option>
+      <option value="Маңғыстау облысы">Маңғыстау облысы</option>
+      <option value="Павлодар облысы">Павлодар облысы</option>
+      <option value="Солтүстік Қазақстан облысы">Солтүстік Қазақстан облысы</option>
+      <option value="Абай облысы">Абай облысы</option>
+      <option value="Жетісу облысы">Жетісу облысы</option>
+      <option value="Ұлытау облысы">Ұлытау облысы</option>
+    </select>
+
+    <select id="izdeLivestockBuySort">
+      <option value="newest">Алдымен жаңалары</option>
+      <option value="cheap">Бағасы: арзанырақ</option>
+      <option value="expensive">Бағасы: қымбатырақ</option>
+    </select>
+
+  </div>
+
+  <div id="izdeLivestockBuyList"
+       class="izde-livestock-buy-list"
+       aria-live="polite">
+
+    <div class="izde-livestock-buy-empty">
+      Әзірге тексерілген хабарландырулар жоқ.
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+(function() {
+  "use strict";
+
+  var STORAGE_KEY = "izde_livestock_products_v1";
+
+  var search = document.getElementById(
+    "izdeLivestockBuySearch"
+  );
+
+  var category = document.getElementById(
+    "izdeLivestockBuyCategory"
+  );
+
+  var region = document.getElementById(
+    "izdeLivestockBuyRegion"
+  );
+
+  var sort = document.getElementById(
+    "izdeLivestockBuySort"
+  );
+
+  var list = document.getElementById(
+    "izdeLivestockBuyList"
+  );
+
+  if (!search || !category || !region || !sort || !list) {
+    return;
+  }
+
+  function getProducts() {
+    try {
+      var data = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) || "[]"
+      );
+
+      return Array.isArray(data) ? data : [];
+
+    } catch (error) {
+      console.error("IZDE: Мал тізімін оқу қатесі:", error);
+      return [];
+    }
+  }
+
+  function formatPrice(price) {
+    return (Number(price) || 0).toLocaleString("kk-KZ") + " ₸";
+  }
+
+  function render() {
+    var query = search.value.trim().toLocaleLowerCase("kk-KZ");
+
+    var selectedCategory = category.value;
+    var selectedRegion = region.value;
+
+    var products = getProducts().filter(function(product) {
+      if (product.status !== "approved") {
+        return false;
+      }
+
+      var text = [
+        product.name,
+        product.breed,
+        product.description,
+        product.region
+      ].join(" ").toLocaleLowerCase("kk-KZ");
+
+      return (
+        (!query || text.includes(query)) &&
+        (!selectedCategory ||
+          product.category === selectedCategory) &&
+        (!selectedRegion ||
+          product.region === selectedRegion)
+      );
+    });
+
+    if (sort.value === "cheap") {
+      products.sort(function(a, b) {
+        return Number(a.price) - Number(b.price);
+      });
+    } else if (sort.value === "expensive") {
+      products.sort(function(a, b) {
+        return Number(b.price) - Number(a.price);
+      });
+    } else {
+      products.sort(function(a, b) {
+        return Number(b.createdAt) - Number(a.createdAt);
+      });
+    }
+
+    list.replaceChildren();
+
+    if (products.length === 0) {
+      var empty = document.createElement("div");
+
+      empty.className = "izde-livestock-buy-empty";
+      empty.textContent =
+        "Сұранысыңызға сәйкес тексерілген хабарландыру табылмады.";
+
+      list.appendChild(empty);
+      return;
+    }
+
+    products.forEach(function(product) {
+      var card = document.createElement("article");
+
+      card.className = "izde-livestock-buy-card";
+
+      var title = document.createElement("h3");
+      title.textContent = product.name || "Мал";
+
+      var details = document.createElement("p");
+      details.textContent =
+        "Тұқымы: " + (product.breed || "Көрсетілмеген");
+
+      var age = document.createElement("p");
+      age.textContent =
+        "Жасы: " + (product.age || "Көрсетілмеген");
+
+      var quantity = document.createElement("p");
+      quantity.textContent =
+        "Саны: " + (Number(product.quantity) || 1);
+
+      var location = document.createElement("p");
+      location.textContent =
+        "Өңір: " + (product.region || "Көрсетілмеген");
+
+      var price = document.createElement("strong");
+      price.className = "izde-livestock-buy-price";
+      price.textContent = formatPrice(product.price);
+
+      card.appendChild(title);
+      card.appendChild(details);
+      card.appendChild(age);
+      card.appendChild(quantity);
+      card.appendChild(location);
+      card.appendChild(price);
+
+      var phone = String(product.phone || "").trim();
+
+      if (/^[+0-9()\-\s]{7,25}$/.test(phone)) {
+        var contact = document.createElement("a");
+
+        contact.className = "izde-livestock-buy-contact";
+        contact.href = "tel:" + phone.replace(/[^\d+]/g, "");
+        contact.textContent = "Сатушымен байланысу";
+
+        card.appendChild(contact);
+      }
+
+      list.appendChild(card);
+    });
+  }
+
+  search.addEventListener("input", render);
+  category.addEventListener("change", render);
+  region.addEventListener("change", render);
+  sort.addEventListener("change", render);
+
+  window.addEventListener("storage", function(event) {
+    if (event.key === STORAGE_KEY) {
+      render();
+    }
+  });
+
+  window.addEventListener("izde:livestock-updated", render);
+
+  window.IZDE_renderLivestockBuy = render;
+
+  render();
+
+})();
+</script>
+
+<!-- ==================================================
+     33-БӨЛІМ АЯҚТАЛДЫ
+================================================== -->
+<!-- ==================================================
+     34-БӨЛІМ: IZDE МАЛ ТУРАЛЫ ТОЛЫҚ АҚПАРАТ
+================================================== -->
+
+<style>
+  .izde-livestock-details {
+    margin: 20px 0;
+    padding: 19px;
+    background: #ffffff;
+    border: 1px solid #dcebe5;
+    border-radius: 18px;
+    color: #183b30;
+  }
+
+  .izde-livestock-details h2 {
+    margin: 0 0 8px;
+    color: #087f62;
+    font-size: 22px;
+  }
+
+  .izde-livestock-details-intro {
+    margin: 0 0 17px;
+    color: #718078;
+    font-size: 14px;
+  }
+
+  .izde-livestock-details-search {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+
+  .izde-livestock-details-search input {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px;
+    border: 1px solid #d8e7df;
+    border-radius: 11px;
+    background: #f8fbf9;
+    color: #183b30;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+
+  .izde-livestock-details-list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .izde-livestock-details-card {
+    padding: 16px;
+    border: 1px solid #dcebe5;
+    border-radius: 14px;
+    background: #f8fbf9;
+  }
+
+  .izde-livestock-details-card h3 {
+    margin: 0 0 12px;
+    color: #087f62;
+    font-size: 18px;
+  }
+
+  .izde-livestock-details-card p {
+    margin: 7px 0;
+    color: #52665c;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .izde-livestock-details-price {
+    display: block;
+    margin: 12px 0;
+    color: #087f62;
+    font-size: 21px;
+    font-weight: 800;
+  }
+
+  .izde-livestock-details-contact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 43px;
+    padding: 0 16px;
+    border-radius: 10px;
+    background: #087f62;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .izde-livestock-details-empty {
+    padding: 20px;
+    border: 1px dashed #c9ddd2;
+    border-radius: 13px;
+    color: #718078;
+    text-align: center;
+    font-size: 14px;
+  }
+</style>
+
+<section id="izdeLivestockDetails"
+         class="izde-livestock-details">
+
+  <h2>Мал туралы толық ақпарат</h2>
+
+  <p class="izde-livestock-details-intro">
+    Тексерілген мал хабарландыруларының толық мәліметтері.
+  </p>
+
+  <div class="izde-livestock-details-search">
+    <input
+      id="izdeLivestockDetailsSearch"
+      type="search"
+      placeholder="Мал атауы немесе тұқымы..."
+    >
+  </div>
+
+  <div id="izdeLivestockDetailsList"
+       class="izde-livestock-details-list"
+       aria-live="polite">
+
+    <div class="izde-livestock-details-empty">
+      Әзірге тексерілген хабарландырулар жоқ.
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+(function() {
+  "use strict";
+
+  var STORAGE_KEY = "izde_livestock_products_v1";
+
+  var search = document.getElementById(
+    "izdeLivestockDetailsSearch"
+  );
+
+  var list = document.getElementById(
+    "izdeLivestockDetailsList"
+  );
+
+  if (!search || !list) return;
+
+  function getProducts() {
+    try {
+      var data = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) || "[]"
+      );
+
+      return Array.isArray(data) ? data : [];
+
+    } catch (error) {
+      console.error("IZDE: Мал деректерін оқу қатесі:", error);
+      return [];
+    }
+  }
+
+  function formatPrice(value) {
+    return (Number(value) || 0).toLocaleString("kk-KZ") + " ₸";
+  }
+
+  function createParagraph(label, value) {
+    var paragraph = document.createElement("p");
+
+    paragraph.textContent =
+      label + ": " + (value || "Көрсетілмеген");
+
+    return paragraph;
+  }
+
+  function render() {
+    var query = search.value
+      .trim()
+      .toLocaleLowerCase("kk-KZ");
+
+    var products = getProducts().filter(function(product) {
+      if (product.status !== "approved") return false;
+
+      var searchable = [
+        product.name,
+        product.breed,
+        product.age,
+        product.region,
+        product.description
+      ].join(" ").toLocaleLowerCase("kk-KZ");
+
+      return !query || searchable.includes(query);
+    });
+
+    list.replaceChildren();
+
+    if (products.length === 0) {
+      var empty = document.createElement("div");
+
+      empty.className = "izde-livestock-details-empty";
+      empty.textContent =
+        "Сәйкес тексерілген хабарландыру табылмады.";
+
+      list.appendChild(empty);
+      return;
+    }
+
+    products.forEach(function(product) {
+      var card = document.createElement("article");
+
+      card.className = "izde-livestock-details-card";
+
+      var title = document.createElement("h3");
+      title.textContent = product.name || "Мал туралы ақпарат";
+
+      card.appendChild(title);
+
+      card.appendChild(
+        createParagraph("Тұқымы", product.breed)
+      );
+
+      card.appendChild(
+        createParagraph("Жасы", product.age)
+      );
+
+      card.appendChild(
+        createParagraph("Саны", product.quantity)
+      );
+
+      card.appendChild(
+        createParagraph("Өңірі", product.region)
+      );
+
+      card.appendChild(
+        createParagraph("Сипаттамасы", product.description)
+      );
+
+      var price = document.createElement("strong");
+
+      price.className = "izde-livestock-details-price";
+      price.textContent = formatPrice(product.price);
+
+      card.appendChild(price);
+
+      var phone = String(product.phone || "").trim();
+
+      if (/^[+0-9()\-\s]{7,25}$/.test(phone)) {
+        var contact = document.createElement("a");
+
+        contact.className = "izde-livestock-details-contact";
+        contact.href = "tel:" + phone.replace(/[^\d+]/g, "");
+        contact.textContent = "Сатушымен байланысу";
+
+        card.appendChild(contact);
+      }
+
+      list.appendChild(card);
+    });
+  }
+
+  search.addEventListener("input", render);
+
+  window.addEventListener("storage", function(event) {
+    if (event.key === STORAGE_KEY) render();
+  });
+
+  window.addEventListener("izde:livestock-updated", render);
+
+  window.IZDE_renderLivestockDetails = render;
+
+  render();
+
+})();
+</script>
+
+<!-- ==================================================
+     34-БӨЛІМ АЯҚТАЛДЫ
+================================================== -->
+<!-- ==================================================
+     35-БӨЛІМ: IZDE АУЫЛ ШАРУАШЫЛЫҒЫ ТАУАРЛАРЫ
+================================================== -->
+
+<style>
+  .izde-agri-market {
+    margin: 20px 0;
+    padding: 19px;
+    background: #ffffff;
+    border: 1px solid #dcebe5;
+    border-radius: 18px;
+    color: #183b30;
+  }
+
+  .izde-agri-market h2 {
+    margin: 0 0 8px;
+    color: #087f62;
+    font-size: 22px;
+  }
+
+  .izde-agri-market-intro {
+    margin: 0 0 17px;
+    color: #718078;
+    font-size: 14px;
+  }
+
+  .izde-agri-categories {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin-bottom: 17px;
+  }
+
+  .izde-agri-category {
+    min-height: 76px;
+    padding: 10px 5px;
+    border: 1px solid #dcebe5;
+    border-radius: 13px;
+    background: #f5faf7;
+    color: #087f62;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .izde-agri-category span {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 23px;
+  }
+
+  .izde-agri-category.active {
+    border-color: #087f62;
+    background: #e5f5ec;
+  }
+
+  .izde-agri-filters {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .izde-agri-filters input,
+  .izde-agri-filters select {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px;
+    border: 1px solid #d8e7df;
+    border-radius: 11px;
+    background: #f8fbf9;
+    color: #183b30;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+
+  .izde-agri-list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .izde-agri-empty {
+    padding: 22px 12px;
+    border: 1px dashed #c9ddd2;
+    border-radius: 13px;
+    color: #718078;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  @media (max-width: 380px) {
+    .izde-agri-categories {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
+
+<section id="izdeAgriMarket"
+         class="izde-agri-market">
+
+  <h2>🌾 Ауыл шаруашылығы тауарлары</h2>
+
+  <p class="izde-agri-market-intro">
+    Қазақстан фермерлерінің өнімдері мен ауыл шаруашылығы тауарлары.
+  </p>
+
+  <div class="izde-agri-categories">
+
+    <button type="button"
+            class="izde-agri-category active"
+            data-agri-category="all">
+      <span>🌱</span>
+      Барлығы
+    </button>
+
+    <button type="button"
+            class="izde-agri-category"
+            data-agri-category="grain">
+      <span>🌾</span>
+      Астық
+    </button>
+
+    <button type="button"
+            class="izde-agri-category"
+            data-agri-category="meat">
+      <span>🥩</span>
+      Ет өнімдері
+    </button>
+
+    <button type="button"
+            class="izde-agri-category"
+            data-agri-category="dairy">
+      <span>🥛</span>
+      Сүт өнімдері
+    </button>
+
+    <button type="button"
+            class="izde-agri-category"
+            data-agri-category="vegetables">
+      <span>🥕</span>
+      Көкөністер
+    </button>
+
+    <button type="button"
+            class="izde-agri-category"
+            data-agri-category="fruits">
+      <span>🍎</span>
+      Жемістер
+    </button>
+
+    <button type="button"
+            class="izde-agri-category"
+            data-agri-category="feed">
+      <span>🌿</span>
+      Мал азығы
+    </button>
+
+    <button type="button"
+            class="izde-agri-category"
+            data-agri-category="honey">
+      <span>🍯</span>
+      Бал
+    </button>
+
+    <button type="button"
+            class="izde-agri-category"
+            data-agri-category="other">
+      <span>📦</span>
+      Басқа өнімдер
+    </button>
+
+  </div>
+
+  <div class="izde-agri-filters">
+
+    <input
+      id="izdeAgriSearch"
+      type="search"
+      placeholder="Өнім атауын іздеу..."
+    >
+
+    <select id="izdeAgriRegion">
+      <option value="">Барлық өңір</option>
+      <option value="Шымкент">Шымкент</option>
+      <option value="Түркістан облысы">Түркістан облысы</option>
+      <option value="Алматы">Алматы</option>
+      <option value="Алматы облысы">Алматы облысы</option>
+      <option value="Астана">Астана</option>
+      <option value="Ақмола облысы">Ақмола облысы</option>
+      <option value="Ақтөбе облысы">Ақтөбе облысы</option>
+      <option value="Атырау облысы">Атырау облысы</option>
+      <option value="Шығыс Қазақстан облысы">Шығыс Қазақстан облысы</option>
+      <option value="Жамбыл облысы">Жамбыл облысы</option>
+      <option value="Батыс Қазақстан облысы">Батыс Қазақстан облысы</option>
+      <option value="Қарағанды облысы">Қарағанды облысы</option>
+      <option value="Қостанай облысы">Қостанай облысы</option>
+      <option value="Қызылорда облысы">Қызылорда облысы</option>
+      <option value="Маңғыстау облысы">Маңғыстау облысы</option>
+      <option value="Павлодар облысы">Павлодар облысы</option>
+      <option value="Солтүстік Қазақстан облысы">Солтүстік Қазақстан облысы</option>
+      <option value="Абай облысы">Абай облысы</option>
+      <option value="Жетісу облысы">Жетісу облысы</option>
+      <option value="Ұлытау облысы">Ұлытау облысы</option>
+    </select>
+
+  </div>
+
+  <div id="izdeAgriList"
+       class="izde-agri-list"
+       aria-live="polite">
+
+    <div class="izde-agri-empty">
+      Әзірге ауыл шаруашылығы тауарлары жоқ.
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+(function() {
+  "use strict";
+
+  var STORAGE_KEY = "izde_agri_products_v1";
+
+  var search = document.getElementById("izdeAgriSearch");
+  var region = document.getElementById("izdeAgriRegion");
+  var list = document.getElementById("izdeAgriList");
+
+  var buttons = document.querySelectorAll(
+    "[data-agri-category]"
+  );
+
+  if (!search || !region || !list) return;
+
+  var selectedCategory = "all";
+
+  function getProducts() {
+    try {
+      var data = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) || "[]"
+      );
+
+      return Array.isArray(data) ? data : [];
+
+    } catch (error) {
+      console.error("IZDE: Ауыл өнімдерін оқу қатесі:", error);
+      return [];
+    }
+  }
+
+  function render() {
+    var query = search.value
+      .trim()
+      .toLocaleLowerCase("kk-KZ");
+
+    var selectedRegion = region.value;
+
+    var products = getProducts().filter(function(product) {
+      var matchesCategory =
+        selectedCategory === "all" ||
+        product.category === selectedCategory;
+
+      var text = [
+        product.name,
+        product.description,
+        product.region
+      ].join(" ").toLocaleLowerCase("kk-KZ");
+
+      return (
+        matchesCategory &&
+        (!query || text.includes(query)) &&
+        (!selectedRegion || product.region === selectedRegion) &&
+        product.status === "approved"
+      );
+    });
+
+    list.replaceChildren();
+
+    if (products.length === 0) {
+      var empty = document.createElement("div");
+
+      empty.className = "izde-agri-empty";
+      empty.textContent =
+        "Бұл санатта тексерілген тауарлар әзірге жоқ.";
+
+      list.appendChild(empty);
+      return;
+    }
+
+    products.forEach(function(product) {
+      var card = document.createElement("article");
+
+      card.style.padding = "15px";
+      card.style.border = "1px solid #dcebe5";
+      card.style.borderRadius = "14px";
+      card.style.background = "#f8fbf9";
+
+      var title = document.createElement("h3");
+      title.textContent = product.name || "Ауыл өнімі";
+      title.style.color = "#087f62";
+
+      var description = document.createElement("p");
+      description.textContent =
+        product.description || "Қосымша ақпарат көрсетілмеген.";
+
+      var price = document.createElement("strong");
+      price.textContent =
+        (Number(product.price) || 0).toLocaleString("kk-KZ") +
+        " ₸";
+
+      var location = document.createElement("p");
+      location.textContent =
+        "Өңір: " + (product.region || "Көрсетілмеген");
+
+      card.appendChild(title);
+      card.appendChild(description);
+      card.appendChild(price);
+      card.appendChild(location);
+
+      list.appendChild(card);
+    });
+  }
+
+  buttons.forEach(function(button) {
+    button.addEventListener("click", function() {
+      selectedCategory = button.dataset.agriCategory;
+
+      buttons.forEach(function(item) {
+        item.classList.toggle("active", item === button);
+      });
+
+      render();
+    });
+  });
+
+  search.addEventListener("input", render);
+  region.addEventListener("change", render);
+
+  window.addEventListener("storage", function(event) {
+    if (event.key === STORAGE_KEY) render();
+  });
+
+  window.addEventListener("izde:agri-updated", render);
+
+  window.IZDE_renderAgriMarket = render;
+
+  render();
+
+})();
+</script>
+
+<!-- ==================================================
+     35-БӨЛІМ АЯҚТАЛДЫ
+================================================== -->
