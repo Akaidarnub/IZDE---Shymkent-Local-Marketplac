@@ -831,6 +831,18 @@ const IZDE_SECTIONS = {
       "Қоғамдық ұсыныстар"
     ]
   },
+    izdeMap: {
+    title: "IZDE MAP",
+    description: "Қазақстан қалалары мен елді мекендеріндегі орындарды іздеу және бағытты жоспарлау.",
+    services: [
+      "Картадан орын іздеу",
+      "Мекенжай бойынша іздеу",
+      "Дүкендер мен ұйымдар",
+      "Қоғамдық орындар",
+      "Бағытты жоспарлау",
+      "IZDE TAXI және жеткізу"
+    ]
+  },
 
   /* ҚОСЫМША ЖҮЙЕЛІК БӨЛІМДЕР */
 
@@ -1975,6 +1987,392 @@ document.addEventListener("input",function(e){
  }
 });
 
+})();
+</script>
+/* =====================================
+   IZDE MAP — ІШКІ БЕТІ
+===================================== */
+(function () {
+  const oldOpenPage = window.openPage;
+
+  const categories = [
+    "Барлығы",
+    "Дүкендер",
+    "Дәріханалар",
+    "Ауруханалар",
+    "Мейрамханалар",
+    "Жанармай бекеттері",
+    "Мемлекеттік мекемелер",
+    "Қоғамдық орындар"
+  ];
+
+  function renderMapPage() {
+    const content = document.getElementById("pageContent");
+    if (!content) return;
+
+    content.innerHTML = `
+      <div class="izde-map-page">
+
+        <div class="izde-map-heading">
+          <div>
+            <h2>🗺️ IZDE MAP</h2>
+            <p>Қазақстандағы орындар мен бағыттарды іздеу</p>
+          </div>
+          <span class="izde-map-demo">ДЕМО</span>
+        </div>
+
+        <div class="izde-map-search">
+          <input
+            id="izdeMapSearch"
+            type="search"
+            placeholder="Қала, мекенжай немесе орын іздеу..."
+          >
+          <button type="button" data-map-action="search">
+            Іздеу
+          </button>
+        </div>
+
+        <div class="izde-map-location">
+          <span>📍</span>
+          <div>
+            <strong>Орналасқан жер</strong>
+            <p id="izdeMapLocation">
+              Мекенжайды іздеу арқылы таңдаңыз
+            </p>
+          </div>
+        </div>
+
+        <h3>Орын санаттары</h3>
+
+        <div class="izde-map-categories">
+          ${categories.map((name, i) => `
+            <button type="button"
+              class="izde-map-category ${i === 0 ? "active" : ""}"
+              data-map-category="${name}">
+              ${name}
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="izde-map-view">
+          <div class="izde-map-grid">
+            <div class="izde-map-road road-one"></div>
+            <div class="izde-map-road road-two"></div>
+            <div class="izde-map-road road-three"></div>
+            <div class="izde-map-pin">📍</div>
+            <div class="izde-map-label">IZDE MAP</div>
+          </div>
+          <div class="izde-map-notice">
+            Нақты карта қызметі әлі қосылған жоқ.
+            Карта провайдері жалғанғаннан кейін осы жерде
+            Қазақстан картасы көрсетіледі.
+          </div>
+        </div>
+
+        <div class="izde-map-results" id="izdeMapResults">
+          <h3>Іздеу нәтижелері</h3>
+          <p>Іздеу үшін қала немесе орын атауын енгізіңіз.</p>
+        </div>
+
+        <div class="izde-map-route">
+          <h3>🧭 Бағыт жоспарлау</h3>
+
+          <input id="izdeMapFrom"
+            type="text"
+            placeholder="Қай жерден шығасыз?">
+
+          <input id="izdeMapTo"
+            type="text"
+            placeholder="Қай жерге барасыз?">
+
+          <button type="button"
+            data-map-action="route">
+            Бағытты жоспарлау
+          </button>
+
+          <p id="izdeMapRouteResult">
+            Бастапқы және соңғы мекенжайды енгізіңіз.
+          </p>
+        </div>
+
+        <div class="izde-map-shortcuts">
+          <button type="button"
+            data-map-action="taxi">
+            🚕 IZDE TAXI
+          </button>
+
+          <button type="button"
+            data-map-action="delivery">
+            📦 Жеткізу
+          </button>
+        </div>
+
+      </div>
+    `;
+  }
+
+  const style = document.createElement("style");
+  style.textContent = `
+    .izde-map-page {
+      color: inherit;
+      padding: 14px 0 25px;
+    }
+
+    .izde-map-heading {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      margin-bottom:16px;
+    }
+
+    .izde-map-heading h2 {
+      margin:0 0 5px;
+      color:#087f62;
+    }
+
+    .izde-map-heading p,
+    .izde-map-location p {
+      margin:4px 0;
+      opacity:.75;
+      font-size:13px;
+    }
+
+    .izde-map-demo {
+      background:#e5f5ee;
+      color:#087f62;
+      padding:6px 10px;
+      border-radius:20px;
+      font-size:11px;
+      font-weight:bold;
+    }
+
+    .izde-map-search {
+      display:flex;
+      gap:8px;
+      margin-bottom:12px;
+    }
+
+    .izde-map-page input {
+      box-sizing:border-box;
+      width:100%;
+      min-width:0;
+      padding:13px;
+      border:1px solid #d6e4dc;
+      border-radius:12px;
+      background:#fff;
+      color:#17352b;
+      font-size:14px;
+      margin-bottom:9px;
+    }
+
+    .izde-map-search input {
+      margin:0;
+    }
+
+    .izde-map-page button {
+      border:0;
+      border-radius:11px;
+      padding:11px 14px;
+      background:#087f62;
+      color:white;
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    .izde-map-location,
+    .izde-map-route {
+      padding:14px;
+      border-radius:14px;
+      background:#edf6f1;
+      margin:12px 0;
+    }
+
+    .izde-map-location {
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    .izde-map-page h3 {
+      font-size:16px;
+      margin:17px 0 10px;
+    }
+
+    .izde-map-categories {
+      display:flex;
+      flex-wrap:wrap;
+      gap:7px;
+    }
+
+    .izde-map-category {
+      background:#eaf2ed !important;
+      color:#285344 !important;
+      font-size:12px;
+      padding:9px 11px !important;
+    }
+
+    .izde-map-category.active {
+      background:#087f62 !important;
+      color:white !important;
+    }
+
+    .izde-map-view {
+      margin-top:15px;
+      border-radius:15px;
+      overflow:hidden;
+      background:#e5eee8;
+    }
+
+    .izde-map-grid {
+      height:220px;
+      position:relative;
+      overflow:hidden;
+      background-color:#dceade;
+      background-image:
+        linear-gradient(35deg, transparent 47%, #fff 48%, #fff 51%, transparent 52%),
+        linear-gradient(125deg, transparent 45%, #fff 46%, #fff 49%, transparent 50%);
+      background-size:90px 80px, 110px 100px;
+    }
+
+    .izde-map-road {
+      position:absolute;
+      height:9px;
+      width:130%;
+      background:#fff;
+      border:1px solid #d3ddd5;
+      left:-10%;
+    }
+
+    .road-one { top:35%; transform:rotate(12deg); }
+    .road-two { top:65%; transform:rotate(-18deg); }
+    .road-three {
+      top:48%;
+      left:30%;
+      transform:rotate(75deg);
+    }
+
+    .izde-map-pin {
+      position:absolute;
+      top:42%;
+      left:48%;
+      font-size:30px;
+      z-index:2;
+    }
+
+    .izde-map-label {
+      position:absolute;
+      bottom:12px;
+      left:12px;
+      background:#087f62;
+      color:white;
+      padding:7px 11px;
+      border-radius:8px;
+      font-weight:bold;
+      font-size:12px;
+    }
+
+    .izde-map-notice {
+      padding:10px;
+      color:#486052;
+      font-size:12px;
+      line-height:1.5;
+    }
+
+    .izde-map-results {
+      padding:12px;
+      border:1px solid #e0e9e3;
+      border-radius:13px;
+      margin-top:13px;
+    }
+
+    .izde-map-results p,
+    .izde-map-route p {
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    .izde-map-route button {
+      width:100%;
+      margin-top:3px;
+    }
+
+    .izde-map-shortcuts {
+      display:flex;
+      gap:9px;
+      margin-top:13px;
+    }
+
+    .izde-map-shortcuts button {
+      flex:1;
+    }
+  `;
+  document.head.appendChild(style);
+
+  document.addEventListener("click", function (event) {
+    const category = event.target.closest("[data-map-category]");
+    if (category) {
+      document.querySelectorAll(".izde-map-category")
+        .forEach(button => button.classList.remove("active"));
+
+      category.classList.add("active");
+
+      const results = document.getElementById("izdeMapResults");
+      if (results) {
+        results.innerHTML = `
+          <h3>${category.dataset.mapCategory}</h3>
+          <p>Бұл санат бойынша нақты орындар карта қызметі қосылғаннан кейін көрсетіледі.</p>
+        `;
+      }
+      return;
+    }
+
+    const action = event.target.closest("[data-map-action]");
+    if (!action) return;
+
+    const type = action.dataset.mapAction;
+
+    if (type === "search") {
+      const value = document.getElementById("izdeMapSearch").value.trim();
+      const results = document.getElementById("izdeMapResults");
+
+      results.innerHTML = value
+        ? `<h3>Іздеу нәтижесі</h3><p>«${value.replace(/[&<>"']/g, "")}» бойынша нақты орындарды табу үшін карта қызметін қосу қажет.</p>`
+        : "<h3>Іздеу</h3><p>Алдымен іздеу сөзін енгізіңіз.</p>";
+    }
+
+    if (type === "route") {
+      const from = document.getElementById("izdeMapFrom").value.trim();
+      const to = document.getElementById("izdeMapTo").value.trim();
+      const output = document.getElementById("izdeMapRouteResult");
+
+      output.textContent = from && to
+        ? "Демо: " + from + " → " + to + ". Нақты маршрут пен жол уақытын көрсету үшін карта қызметі қажет."
+        : "Екі мекенжайды да енгізіңіз.";
+    }
+
+    if (type === "taxi") {
+      window.openPage("vehicles");
+    }
+
+    if (type === "delivery") {
+      window.openPage("food");
+    }
+  });
+
+  window.openPage = function (id) {
+    if (id === "izdeMap") {
+      if (typeof oldOpenPage === "function") {
+        oldOpenPage(id);
+      }
+      renderMapPage();
+      return;
+    }
+
+    if (typeof oldOpenPage === "function") {
+      return oldOpenPage.apply(this, arguments);
+    }
+  };
 })();
 </script>
 
