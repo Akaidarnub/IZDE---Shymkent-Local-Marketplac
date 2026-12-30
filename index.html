@@ -10719,4 +10719,442 @@ document.addEventListener("DOMContentLoaded", function() {
 <!-- IZDE ҚҰРЫЛЫМЫНЫҢ ҚОСЫМШАСЫ АЯҚТАЛДЫ -->
 <!-- ==================================================
 
+<!-- ==================================================
+ 36-БӨЛІМ: IZDE ТҰҚЫМ ЖӘНЕ КӨШЕТ БАЗАРЫ
+ 35-БӨЛІМНІҢ ІШІНДЕ АШЫЛАДЫ
+================================================== -->
+
+<style>
+  #izdeSeedModule {
+    margin-top: 15px;
+    color: #183b30;
+  }
+
+  #izdeSeedModule .izde-seed-open {
+    width: 100%;
+    min-height: 52px;
+    padding: 13px;
+    border: 1px solid #087f62;
+    border-radius: 12px;
+    background: #e5f5ec;
+    color: #087f62;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  #izdeSeedModule .izde-seed-content[hidden] {
+    display: none !important;
+  }
+
+  #izdeSeedModule .izde-seed-content {
+    margin-top: 12px;
+    padding: 15px;
+    border: 1px solid #dcebe5;
+    border-radius: 15px;
+    background: #f8fbf9;
+  }
+
+  #izdeSeedModule h3 {
+    color: #087f62;
+  }
+
+  #izdeSeedModule input,
+  #izdeSeedModule select,
+  #izdeSeedModule textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    margin: 7px 0 13px;
+    padding: 11px;
+    border: 1px solid #d8e7df;
+    border-radius: 10px;
+    background: #fff;
+    color: #183b30;
+    font-size: 14px;
+  }
+
+  #izdeSeedModule button.izde-seed-submit {
+    width: 100%;
+    min-height: 46px;
+    border: 0;
+    border-radius: 10px;
+    background: #087f62;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  #izdeSeedModule .izde-seed-card {
+    margin-top: 11px;
+    padding: 13px;
+    border: 1px solid #dcebe5;
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  #izdeSeedModule .izde-seed-price {
+    color: #087f62;
+    font-weight: 700;
+  }
+
+  #izdeSeedModule .izde-seed-message {
+    color: #087f62;
+    font-size: 13px;
+  }
+
+  #izdeSeedModule .izde-seed-empty {
+    padding: 17px 10px;
+    border: 1px dashed #c9ddd2;
+    border-radius: 11px;
+    color: #718078;
+    text-align: center;
+    font-size: 13px;
+  }
+</style>
+
+<div id="izdeSeedModule">
+
+  <button
+    type="button"
+    class="izde-seed-open"
+    id="izdeSeedToggle"
+    aria-expanded="false"
+    aria-controls="izdeSeedContent">
+    🌱 Тұқым және көшет базары
+    <span id="izdeSeedArrow">＋</span>
+  </button>
+
+  <div
+    id="izdeSeedContent"
+    class="izde-seed-content"
+    hidden>
+
+    <h3>🌱 Тұқым және көшет</h3>
+
+    <p>
+      Тұқымдар мен көшеттерді ұсыну, іздеу және сатып алу.
+    </p>
+
+    <h3>Жаңа ұсыныс қосу</h3>
+
+    <form id="izdeSeedForm">
+
+      <label for="izdeSeedName">Тауар атауы</label>
+      <input
+        id="izdeSeedName"
+        maxlength="100"
+        required
+        placeholder="Мысалы: Қызанақ тұқымы">
+
+      <label for="izdeSeedType">Тауар түрі</label>
+      <select id="izdeSeedType" required>
+        <option value="">Түрін таңдаңыз</option>
+        <option value="seed">Тұқым</option>
+        <option value="seedling">Көшет</option>
+        <option value="sapling">Жеміс ағашының көшеті</option>
+      </select>
+
+      <label for="izdeSeedQuantity">Саны</label>
+      <input
+        id="izdeSeedQuantity"
+        type="number"
+        min="1"
+        step="1"
+        required
+        placeholder="Саны">
+
+      <label for="izdeSeedUnit">Өлшем бірлігі</label>
+      <select id="izdeSeedUnit">
+        <option value="дана">Дана</option>
+        <option value="кг">Кг</option>
+        <option value="қап">Қап</option>
+        <option value="түп">Түп</option>
+      </select>
+
+      <label for="izdeSeedPrice">Бағасы (₸)</label>
+      <input
+        id="izdeSeedPrice"
+        type="number"
+        min="1"
+        step="1"
+        required
+        placeholder="Бағасы">
+
+      <label for="izdeSeedRegion">Өңір</label>
+      <select id="izdeSeedRegion" required>
+        <option value="">Өңірді таңдаңыз</option>
+        <option>Шымкент</option>
+        <option>Түркістан облысы</option>
+        <option>Алматы</option>
+        <option>Алматы облысы</option>
+        <option>Астана</option>
+        <option>Ақмола облысы</option>
+        <option>Ақтөбе облысы</option>
+        <option>Атырау облысы</option>
+        <option>Шығыс Қазақстан облысы</option>
+        <option>Жамбыл облысы</option>
+        <option>Батыс Қазақстан облысы</option>
+        <option>Қарағанды облысы</option>
+        <option>Қостанай облысы</option>
+        <option>Қызылорда облысы</option>
+        <option>Маңғыстау облысы</option>
+        <option>Павлодар облысы</option>
+        <option>Солтүстік Қазақстан облысы</option>
+        <option>Абай облысы</option>
+        <option>Жетісу облысы</option>
+        <option>Ұлытау облысы</option>
+      </select>
+
+      <label for="izdeSeedPhone">Байланыс телефоны</label>
+      <input
+        id="izdeSeedPhone"
+        type="tel"
+        maxlength="20"
+        required
+        placeholder="+7 700 000 00 00">
+
+      <label for="izdeSeedDescription">Сипаттамасы</label>
+      <textarea
+        id="izdeSeedDescription"
+        rows="3"
+        maxlength="1000"
+        placeholder="Тауар туралы мәлімет"></textarea>
+
+      <button
+        type="submit"
+        class="izde-seed-submit">
+        Ұсынысты сақтау
+      </button>
+
+    </form>
+
+    <p
+      id="izdeSeedMessage"
+      class="izde-seed-message"
+      aria-live="polite"></p>
+
+    <hr>
+
+    <h3>Сатылымдағы тұқымдар мен көшеттер</h3>
+
+    <input
+      id="izdeSeedSearch"
+      type="search"
+      placeholder="Тауар немесе өңір іздеу">
+
+    <div
+      id="izdeSeedList"
+      aria-live="polite">
+      <div class="izde-seed-empty">
+        Әзірге жарияланған ұсыныстар жоқ.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var KEY = "izde_seed_products_v1";
+
+  var root = document.getElementById("izdeSeedModule");
+
+  if (!root || root.dataset.initialized === "true") return;
+
+  root.dataset.initialized = "true";
+
+  var toggle = root.querySelector("#izdeSeedToggle");
+  var content = root.querySelector("#izdeSeedContent");
+  var arrow = root.querySelector("#izdeSeedArrow");
+  var form = root.querySelector("#izdeSeedForm");
+  var search = root.querySelector("#izdeSeedSearch");
+  var list = root.querySelector("#izdeSeedList");
+  var message = root.querySelector("#izdeSeedMessage");
+
+  function readProducts() {
+    try {
+      var data = JSON.parse(localStorage.getItem(KEY) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch (error) {
+      console.error("IZDE тұқым деректерін оқу қатесі:", error);
+      return [];
+    }
+  }
+
+  function saveProducts(products) {
+    localStorage.setItem(KEY, JSON.stringify(products));
+  }
+
+  function createText(tag, text, className) {
+    var element = document.createElement(tag);
+    element.textContent = text;
+
+    if (className) element.className = className;
+
+    return element;
+  }
+
+  function render() {
+    var query = search.value.trim().toLocaleLowerCase("kk-KZ");
+
+    var products = readProducts().filter(function (item) {
+      var text = [
+        item.name,
+        item.region,
+        item.typeLabel,
+        item.description
+      ].join(" ").toLocaleLowerCase("kk-KZ");
+
+      return item.status === "approved" &&
+        (!query || text.includes(query));
+    });
+
+    list.replaceChildren();
+
+    if (!products.length) {
+      list.appendChild(
+        createText(
+          "div",
+          "Әзірге мақұлданған ұсыныстар жоқ.",
+          "izde-seed-empty"
+        )
+      );
+      return;
+    }
+
+    products.forEach(function (item) {
+      var card = document.createElement("article");
+      card.className = "izde-seed-card";
+
+      card.appendChild(createText("h4", item.name));
+      card.appendChild(createText("p", "Түрі: " + item.typeLabel));
+      card.appendChild(
+        createText("p", "Саны: " + item.quantity + " " + item.unit)
+      );
+      card.appendChild(
+        createText(
+          "p",
+          Number(item.price).toLocaleString("kk-KZ") + " ₸",
+          "izde-seed-price"
+        )
+      );
+      card.appendChild(createText("p", "Өңір: " + item.region));
+
+      if (item.description) {
+        card.appendChild(createText("p", item.description));
+      }
+
+      var phone = document.createElement("a");
+      phone.href = "tel:" + item.phone.replace(/[^\d+]/g, "");
+      phone.textContent = "Сатушымен байланысу";
+
+      card.appendChild(phone);
+      list.appendChild(card);
+    });
+  }
+
+  toggle.addEventListener("click", function () {
+    var isOpening = content.hidden;
+
+    content.hidden = !isOpening;
+    toggle.setAttribute("aria-expanded", String(isOpening));
+    arrow.textContent = isOpening ? "－" : "＋";
+
+    if (isOpening) render();
+  });
+
+  search.addEventListener("input", render);
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    var name = root.querySelector("#izdeSeedName").value.trim();
+    var type = root.querySelector("#izdeSeedType").value;
+    var quantity = Number(
+      root.querySelector("#izdeSeedQuantity").value
+    );
+    var price = Number(
+      root.querySelector("#izdeSeedPrice").value
+    );
+    var region = root.querySelector("#izdeSeedRegion").value;
+    var phone = root.querySelector("#izdeSeedPhone").value.trim();
+
+    if (
+      !name || !type || !region || !phone ||
+      !Number.isSafeInteger(quantity) || quantity < 1 ||
+      !Number.isFinite(price) || price < 1
+    ) {
+      message.textContent = "Міндетті ақпаратты дұрыс толтырыңыз.";
+      return;
+    }
+
+    if (phone.replace(/\D/g, "").length < 10) {
+      message.textContent = "Телефон нөмірін тексеріңіз.";
+      return;
+    }
+
+    var labels = {
+      seed: "Тұқым",
+      seedling: "Көшет",
+      sapling: "Жеміс ағашының көшеті"
+    };
+
+    var product = {
+      id: "SEED-" + Date.now() + "-" +
+        Math.random().toString(36).slice(2, 8),
+      name: name,
+      type: type,
+      typeLabel: labels[type],
+      quantity: quantity,
+      unit: root.querySelector("#izdeSeedUnit").value,
+      price: price,
+      region: region,
+      phone: phone,
+      description: root.querySelector(
+        "#izdeSeedDescription"
+      ).value.trim(),
+      status: "pending",
+      createdAt: new Date().toISOString()
+    };
+
+    try {
+      var products = readProducts();
+      products.push(product);
+      saveProducts(products);
+
+      form.reset();
+
+      message.textContent =
+        "Ұсыныс сақталды. Модерациядан кейін жарияланады.";
+
+      render();
+
+      window.dispatchEvent(
+        new CustomEvent("izde:seeds-updated")
+      );
+
+    } catch (error) {
+      message.textContent =
+        "Сақтау мүмкін болмады. Құрылғы жадын тексеріңіз.";
+    }
+  });
+
+  window.addEventListener("storage", function (event) {
+    if (event.key === KEY) render();
+  });
+
+  window.IZDE_renderSeeds = render;
+
+})();
+</script>
+
+<!-- ==================================================
+ 36-БӨЛІМ АЯҚТАЛДЫ
+================================================== -->
+
 
