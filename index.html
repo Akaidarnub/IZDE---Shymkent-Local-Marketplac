@@ -1508,5 +1508,472 @@ function searchIZDE() {
 })();
 </script>
 
+<style>
+/* IZDE — 6–10 бөлімдерінің ішкі дизайны */
+.iz2-content {padding:16px;max-width:700px;margin:auto}
+.iz2-card {
+  background:#fff;border:1px solid #e1ece5;border-radius:17px;
+  padding:15px;margin-bottom:12px;box-shadow:0 4px 13px #123d2910
+}
+.iz2-card h3{margin:0 0 7px;font-size:16px;color:#18382e}
+.iz2-card p{font-size:13px;color:#64776d;margin:5px 0}
+.iz2-btn {
+  background:#087f62;color:white;border:0;border-radius:11px;
+  padding:11px 14px;font-weight:700;margin:4px 4px 4px 0;cursor:pointer
+}
+.iz2-btn.alt{background:#e8f3ed;color:#087f62}
+.iz2-input {
+  width:100%;padding:12px;border:1px solid #d8e6dd;border-radius:11px;
+  margin:7px 0;background:#fbfdfb;font-size:14px;color:#18382e
+}
+.iz2-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.iz2-stat{background:#e5f3eb;padding:13px;border-radius:14px}
+.iz2-stat strong{display:block;font-size:20px;color:#087f62}
+.iz2-heading{font-weight:800;font-size:17px;margin:20px 0 12px}
+.iz2-note{padding:12px;background:#fff8e8;border:1px solid #f2dfb1;border-radius:12px;color:#795a18;font-size:12px;margin:12px 0}
+.iz2-empty{text-align:center;padding:20px;color:#718078}
+@media(min-width:600px){.iz2-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+</style>
+
+<script>
+(function(){
+"use strict";
+
+const KEY="izde_sections_6_10_v1";
+
+function getData(){
+  try{
+    return JSON.parse(localStorage.getItem(KEY)) || {
+      jobs:[],properties:[],services:[],foodOrders:[],appointments:[]
+    };
+  }catch(e){
+    return {jobs:[],properties:[],services:[],foodOrders:[],appointments:[]};
+  }
+}
+let db=getData();
+
+function save(){
+  localStorage.setItem(KEY,JSON.stringify(db));
+}
+function safe(v){
+  return String(v??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+function money(v){
+  return Number(v||0).toLocaleString("kk-KZ")+" ₸";
+}
+
+const pages={
+
+jobs:{
+ title:"ЖҰМЫС",
+ subtitle:"Жұмыс іздеушілер мен жұмыс берушілер алаңы",
+ render:jobsPage
+},
+
+property:{
+ title:"ЖЫЛЖЫМАЙТЫН МҮЛІК",
+ subtitle:"Үй, пәтер, жер және жалға беру",
+ render:propertyPage
+},
+
+services:{
+ title:"ҚЫЗМЕТТЕР",
+ subtitle:"Қазақстандық мамандар мен қызмет көрсету орталығы",
+ render:servicesPage
+},
+
+food:{
+ title:"ТАМАҚ ЖӘНЕ ЖЕТКІЗУ",
+ subtitle:"Мейрамхана, кафе, азық-түлік және жеткізу",
+ render:foodPage
+},
+
+health:{
+ title:"ДЕНСАУЛЫҚ",
+ subtitle:"Клиникалар, дәрігерлер және медициналық қызметтер",
+ render:healthPage
+}
+
+};
+
+function layout(key,body){
+ const page=pages[key];
+ const root=document.getElementById("izdeInnerApp");
+ const content=document.getElementById("izdeInnerContent");
+
+ if(!root||!content){
+   alert("IZDE ішкі беті табылмады. Алдыңғы кодтың дұрыс қосылғанын тексер.");
+   return;
+ }
+
+ content.innerHTML=`
+  <header class="iz-top">
+    <button class="iz-back" data-iz2="back">← Басты бет</button>
+    <h2>${page.title}</h2>
+    <p>${page.subtitle}</p>
+  </header>
+  <main class="iz2-content">${body}</main>
+ `;
+ root.style.display="block";
+ window.scrollTo(0,0);
+}
+
+function jobsPage(){
+ return `
+ <div class="iz2-grid">
+  <div class="iz2-stat"><strong>${db.jobs.length}</strong>Жарияланған түйіндеме</div>
+  <div class="iz2-stat"><strong>IZDE</strong>Жұмыс алаңы</div>
+ </div>
+
+ <div class="iz2-heading">🔎 Жұмыс іздеу</div>
+ <input class="iz2-input" id="iz2JobSearch" placeholder="Мамандық немесе жұмыс атауы">
+
+ <div class="iz2-heading">📢 Вакансиялар</div>
+ <div id="iz2JobList">
+  ${[
+   ["Сату менеджері","Сауда","250 000 ₸"],
+   ["Жүргізуші","Көлік","300 000 ₸"],
+   ["Дәнекерлеуші","Өндіріс","350 000 ₸"]
+  ].map((j,i)=>`
+   <div class="iz2-card" data-job="${i}">
+    <h3>${j[0]}</h3><p>${j[1]}</p>
+    <strong>${j[2]}</strong>
+    <button class="iz2-btn" data-iz2="apply" data-name="${j[0]}">Өтінім беру</button>
+   </div>
+  `).join("")}
+ </div>
+
+ <div class="iz2-heading">📝 Түйіндеме / жұмыс беруші хабарландыруы</div>
+ <div class="iz2-card">
+  <form id="iz2JobForm">
+   <input class="iz2-input" name="title" required placeholder="Мамандық немесе вакансия атауы">
+   <input class="iz2-input" name="city" required placeholder="Қала">
+   <input class="iz2-input" name="salary" type="number" min="0" placeholder="Жалақы (₸)">
+   <select class="iz2-input" name="type">
+    <option value="Жұмыс іздеуші">Жұмыс іздеуші</option>
+    <option value="Жұмыс беруші">Жұмыс беруші</option>
+   </select>
+   <button class="iz2-btn">Жариялау</button>
+  </form>
+ </div>
+
+ <div class="iz2-heading">Менің жарияланымдарым</div>
+ ${db.jobs.length?db.jobs.map((j,i)=>`
+  <div class="iz2-card">
+   <h3>${safe(j.title)}</h3>
+   <p>${safe(j.city)} • ${safe(j.type)}</p>
+   <strong>${money(j.salary)}</strong>
+   <button class="iz2-btn alt" data-iz2="delete-job" data-index="${i}">Өшіру</button>
+  </div>
+ `).join(""):`<div class="iz2-card iz2-empty">Әзірге жарияланым жоқ.</div>`}
+
+ <div class="iz2-note">Нақты жұмыс берушілер, өтінімдер және байланыс деректері сервер қосылғанда ортақ базаға енгізіледі.</div>
+ `;
+}
+
+function propertyPage(){
+ const types=["Пәтер сату","Үй сату","Жер телімі","Пәтер жалдау","Үй жалдау","Коммерциялық нысан"];
+ return `
+ <div class="iz2-heading">🏠 Жылжымайтын мүлік санаттары</div>
+ <div class="iz2-list">
+ ${types.map(t=>`
+  <div class="iz2-card">
+   <h3>🏡 ${t}</h3>
+   <button class="iz2-btn alt" data-iz2="property-filter" data-type="${t}">Осы санатты таңдау</button>
+  </div>
+ `).join("")}
+ </div>
+ <div class="iz2-heading">Жаңа хабарландыру</div>
+ <div class="iz2-card">
+  <form id="iz2PropertyForm">
+   <input class="iz2-input" name="title" required placeholder="Нысан атауы">
+   <select class="iz2-input" name="type">
+    ${types.map(t=>`<option>${t}</option>`).join("")}
+   </select>
+   <input class="iz2-input" name="city" required placeholder="Қала / аудан">
+   <input class="iz2-input" name="price" type="number" min="1" required placeholder="Бағасы (₸)">
+   <input class="iz2-input" name="area" type="number" min="1" placeholder="Ауданы (м²)">
+   <button class="iz2-btn">Хабарландыруды сақтау</button>
+  </form>
+ </div>
+ <div class="iz2-heading">Жарияланған нысандар</div>
+ ${db.properties.length?db.properties.map((p,i)=>`
+  <div class="iz2-card">
+   <h3>${safe(p.title)}</h3>
+   <p>${safe(p.type)} • ${safe(p.city)}</p>
+   <p>Ауданы: ${safe(p.area||"Көрсетілмеген")} м²</p>
+   <div style="font-weight:800;color:#087f62">${money(p.price)}</div>
+   <button class="iz2-btn alt" data-iz2="delete-property" data-index="${i}">Өшіру</button>
+  </div>
+ `).join(""):`<div class="iz2-card iz2-empty">Әзірге жылжымайтын мүлік хабарландыруы жоқ.</div>`}
+ <div class="iz2-note">Мүлік құжаттарын тексеру, карта, меншік иесін растау және қауіпсіз мәміле қызметтері әлі қосылған жоқ.</div>
+ `;
+}
+
+function servicesPage(){
+ const categories=[
+  ["🔨","Құрылыс және жөндеу"],
+  ["⚡","Электрик"],
+  ["🚰","Сантехник"],
+  ["🧹","Үй тазалау"],
+  ["💻","Компьютер және техника"],
+  ["🚗","Автокөлік жөндеу"],
+  ["🌳","Аула және бақша"],
+  ["📦","Жүк тасымалдау"]
+ ];
+ return `
+ <div class="iz2-heading">Маман іздеу</div>
+ <input class="iz2-input" id="iz2ServiceSearch" placeholder="Қажетті қызметті іздеу">
+ <div class="iz2-list" id="iz2ServiceList">
+ ${categories.map((c,i)=>`
+  <div class="iz2-card">
+   <div style="font-size:27px">${c[0]}</div>
+   <h3>${c[1]}</h3>
+   <button class="iz2-btn alt" data-iz2="service-select" data-name="${c[1]}">Таңдау</button>
+  </div>
+ `).join("")}
+ </div>
+ <div class="iz2-heading">Қызмет ұсыну</div>
+ <div class="iz2-card">
+  <form id="iz2ServiceForm">
+   <input class="iz2-input" name="title" required placeholder="Қандай қызмет көрсетесіз?">
+   <input class="iz2-input" name="city" required placeholder="Қала">
+   <input class="iz2-input" name="price" type="number" min="0" placeholder="Бастапқы баға (₸)">
+   <input class="iz2-input" name="phone" type="tel" placeholder="Байланыс телефоны">
+   <button class="iz2-btn">Қызметті жариялау</button>
+  </form>
+ </div>
+ <div class="iz2-heading">Менің қызметтерім</div>
+ ${db.services.length?db.services.map((s,i)=>`
+  <div class="iz2-card">
+   <h3>${safe(s.title)}</h3>
+   <p>${safe(s.city)}</p>
+   <strong>${money(s.price)}</strong>
+   <button class="iz2-btn alt" data-iz2="delete-service" data-index="${i}">Өшіру</button>
+  </div>
+ `).join(""):`<div class="iz2-card iz2-empty">Әзірге қызмет жарияланбаған.</div>`}
+ <div class="iz2-note">Маманның жеке басын растау, пікірлер, нақты тапсырыс және төлем жүйесі сервермен бірге іске қосылады.</div>
+ `;
+}
+
+function foodPage(){
+ const menu=[
+  ["🍕","Пицца","3500"],
+  ["🍔","Бургер","2200"],
+  ["🥗","Салат","1800"],
+  ["🍚","Ыстық тағам","2500"],
+  ["🥤","Сусын","700"],
+  ["🛒","Азық-түлік","1500"]
+ ];
+ return `
+ <div class="iz2-heading">🍽️ Тағам санаттары</div>
+ <div class="iz2-list">
+ ${menu.map(m=>`
+  <div class="iz2-card">
+   <div style="font-size:28px">${m[0]}</div>
+   <h3>${m[1]}</h3>
+   <p>Демо бағасы: ${Number(m[2]).toLocaleString("kk-KZ")} ₸</p>
+   <button class="iz2-btn" data-iz2="food-add" data-name="${m[1]}" data-price="${m[2]}">Таңдау</button>
+  </div>
+ `).join("")}
+ </div>
+ <div class="iz2-heading">🧾 Менің демо тапсырысым</div>
+ ${db.foodOrders.length?db.foodOrders.map((o,i)=>`
+  <div class="iz2-card">
+   <h3>${safe(o.name)}</h3>
+   <div style="font-weight:800;color:#087f62">${money(o.price)}</div>
+   <button class="iz2-btn alt" data-iz2="delete-food" data-index="${i}">Өшіру</button>
+  </div>
+ `).join(""):`<div class="iz2-card iz2-empty">Әзірге таңдалған тағам жоқ.</div>`}
+ <div class="iz2-card">
+  <h3>Жеткізу мекенжайы</h3>
+  <input class="iz2-input" id="iz2FoodAddress" placeholder="Мекенжайыңызды енгізіңіз">
+  <button class="iz2-btn" data-iz2="food-checkout">Демо тапсырысты рәсімдеу</button>
+ </div>
+ <div class="iz2-note">Нақты кафе мәзірі, курьер, жеткізу уақыты, карта және онлайн төлем жүйесі серверге қосылғаннан кейін жұмыс істейді.</div>
+ `;
+}
+
+function healthPage(){
+ const categories=[
+  ["🏥","Клиникалар"],
+  ["👨‍⚕️","Дәрігерлер"],
+  ["💊","Дәріханалар"],
+  ["🦷","Стоматология"],
+  ["🧪","Зертханалар"],
+  ["🩺","Медициналық тексеру"]
+ ];
+ return `
+ <div class="iz2-grid">
+  <div class="iz2-stat"><strong>${db.appointments.length}</strong>Жазылған қабылдау</div>
+  <div class="iz2-stat"><strong>IZDE</strong>Денсаулық бөлімі</div>
+ </div>
+ <div class="iz2-heading">Медициналық қызметтер</div>
+ <div class="iz2-list">
+ ${categories.map(c=>`
+  <div class="iz2-card">
+   <div style="font-size:27px">${c[0]}</div>
+   <h3>${c[1]}</h3>
+   <button class="iz2-btn alt" data-iz2="health-select" data-name="${c[1]}">Қарау</button>
+  </div>
+ `).join("")}
+ </div>
+ <div class="iz2-heading">Дәрігер қабылдауына жазылу</div>
+ <div class="iz2-card">
+  <form id="iz2HealthForm">
+   <input class="iz2-input" name="doctor" required placeholder="Дәрігер немесе маман">
+   <input class="iz2-input" name="clinic" placeholder="Клиника атауы">
+   <input class="iz2-input" name="patient" required placeholder="Пациент аты">
+   <input class="iz2-input" name="date" type="date" required>
+   <input class="iz2-input" name="phone" type="tel" placeholder="Байланыс телефоны">
+   <button class="iz2-btn">Демо жазылуды сақтау</button>
+  </form>
+ </div>
+ <div class="iz2-heading">Менің жазылуларым</div>
+ ${db.appointments.length?db.appointments.map((a,i)=>`
+  <div class="iz2-card">
+   <h3>${safe(a.doctor)}</h3>
+   <p>${safe(a.clinic||"Клиника көрсетілмеген")}</p>
+   <p>Пациент: ${safe(a.patient)}</p>
+   <p>Күні: ${safe(a.date)}</p>
+   <button class="iz2-btn alt" data-iz2="delete-appointment" data-index="${i}">Өшіру</button>
+  </div>
+ `).join(""):`<div class="iz2-card iz2-empty">Әзірге жазылу жоқ.</div>`}
+ <div class="iz2-note">Бұл медициналық кеңес немесе нақты клиникаға жазылу емес. Денсаулыққа қатысты шұғыл жағдайда 103 немесе 112 нөміріне хабарласыңыз.</div>
+ `;
+}
+
+function open(key){
+ layout(key,pages[key].render());
+}
+
+const oldOpen=window.openPage;
+window.openPage=function(key){
+ if(pages[key]){
+  open(key);
+ }else if(typeof oldOpen==="function"){
+  oldOpen(key);
+ }
+};
+
+document.addEventListener("click",function(e){
+ const b=e.target.closest("#izdeInnerApp [data-iz2]");
+ if(!b)return;
+ const action=b.dataset.iz2;
+ const index=Number(b.dataset.index);
+
+ if(action==="back"){
+  if(typeof window.goHome==="function")window.goHome();
+  else document.getElementById("izdeInnerApp").style.display="none";
+ }
+ if(action==="apply"){
+  alert("«"+b.dataset.name+"» вакансиясына өтінім беру демо режимінде таңдалды.");
+ }
+ if(action==="delete-job"){
+  db.jobs.splice(index,1);save();open("jobs");
+ }
+ if(action==="delete-property"){
+  db.properties.splice(index,1);save();open("property");
+ }
+ if(action==="delete-service"){
+  db.services.splice(index,1);save();open("services");
+ }
+ if(action==="property-filter"){
+  alert("Таңдалған санат: "+b.dataset.type+". Нақты іздеу базасы серверге қосылады.");
+ }
+ if(action==="service-select"){
+  alert("Таңдалған қызмет: "+b.dataset.name+". Нақты мамандар базасы серверге қосылады.");
+ }
+ if(action==="food-add"){
+  db.foodOrders.push({name:b.dataset.name,price:Number(b.dataset.price)});
+  save();open("food");
+ }
+ if(action==="delete-food"){
+  db.foodOrders.splice(index,1);save();open("food");
+ }
+ if(action==="food-checkout"){
+  if(!db.foodOrders.length){alert("Алдымен тағам таңдаңыз.");return;}
+  const address=document.getElementById("iz2FoodAddress").value.trim();
+  if(!address){alert("Жеткізу мекенжайын енгізіңіз.");return;}
+  alert("Демо тапсырыс дайындалды. Мекенжай: "+address+". Нақты тапсырыс серверге жіберілмейді.");
+ }
+ if(action==="health-select"){
+  const input=document.querySelector('#izdeInnerApp [name="doctor"]');
+  if(input){input.value=b.dataset.name;input.scrollIntoView({behavior:"smooth",block:"center"});}
+  else alert("Таңдалған санат: "+b.dataset.name);
+ }
+});
+
+document.addEventListener("submit",function(e){
+ const form=e.target;
+ const f=new FormData(form);
+
+ if(form.id==="iz2JobForm"){
+  e.preventDefault();
+  db.jobs.push({
+   title:String(f.get("title")).trim(),
+   city:String(f.get("city")).trim(),
+   salary:Number(f.get("salary"))||0,
+   type:String(f.get("type"))
+  });
+  save();open("jobs");alert("Жарияланым демо режимінде сақталды.");
+ }
+
+ if(form.id==="iz2PropertyForm"){
+  e.preventDefault();
+  db.properties.push({
+   title:String(f.get("title")).trim(),
+   type:String(f.get("type")),
+   city:String(f.get("city")).trim(),
+   price:Number(f.get("price")),
+   area:Number(f.get("area"))||0
+  });
+  save();open("property");alert("Мүлік хабарландыруы демо режимінде сақталды.");
+ }
+
+ if(form.id==="iz2ServiceForm"){
+  e.preventDefault();
+  db.services.push({
+   title:String(f.get("title")).trim(),
+   city:String(f.get("city")).trim(),
+   price:Number(f.get("price"))||0,
+   phone:String(f.get("phone")||"").trim()
+  });
+  save();open("services");alert("Қызмет демо режимінде сақталды.");
+ }
+
+ if(form.id==="iz2HealthForm"){
+  e.preventDefault();
+  db.appointments.push({
+   doctor:String(f.get("doctor")).trim(),
+   clinic:String(f.get("clinic")||"").trim(),
+   patient:String(f.get("patient")).trim(),
+   date:String(f.get("date")),
+   phone:String(f.get("phone")||"").trim()
+  });
+  save();open("health");alert("Жазылу демо режимінде сақталды.");
+ }
+});
+
+document.addEventListener("input",function(e){
+ if(e.target.id==="iz2JobSearch"){
+  const q=e.target.value.toLowerCase();
+  document.querySelectorAll("#iz2JobList [data-job]").forEach(card=>{
+   card.style.display=card.textContent.toLowerCase().includes(q)?"":"none";
+  });
+ }
+ if(e.target.id==="iz2ServiceSearch"){
+  const q=e.target.value.toLowerCase();
+  document.querySelectorAll("#iz2ServiceList .iz2-card").forEach(card=>{
+   card.style.display=card.textContent.toLowerCase().includes(q)?"":"none";
+  });
+ }
+});
+
+})();
+</script>
+
 </body>
 </html>
