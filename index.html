@@ -2,156 +2,194 @@
 <html lang="kk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#087f62">
-<meta name="description" content="IZDE — Қазақстанның отандық цифрлық платформасы">
-<title>IZDE — Қазақстандық платформа</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#075b46">
+<meta name="description" content="IZDE — Қазақстанға арналған отандық цифрлық сауда және қызмет платформасы">
+<title>IZDE — Қазақстанның отандық платформасы</title>
 <style>
-:root{--green:#087f62;--deep:#064b3c;--mint:#0aa77e;--gold:#d6ad55;--bg:#f3f7f5;--white:#fff;--ink:#17382f;--muted:#71847d;--line:#e0ebe5;--shadow:0 8px 28px rgba(6,75,60,.09);--danger:#c74444}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}#izde-app{max-width:1100px;min-height:100vh;margin:auto;background:var(--bg);padding-bottom:88px}
-header{position:relative;overflow:hidden;padding:18px 17px 20px;color:white;background:linear-gradient(130deg,#053e32,#087f62 65%,#0aa77e);border-radius:0 0 26px 26px}
-header:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff20;border-radius:50%;right:-105px;top:-120px}
-.brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1}.logo{width:58px;height:58px;display:grid;place-items:center;border:1px solid #d6ad55aa;border-radius:18px;background:#ffffff12}.logo svg{width:49px;height:49px}.brand h1{font-size:27px;letter-spacing:2px;margin:0;font-weight:900}.brand p{font-size:11px;margin:4px 0 0;color:#e1f3eb}.location{display:inline-block;margin-top:15px;padding:7px 11px;border:1px solid #ffffff35;border-radius:20px;background:#0002;font-size:12px;position:relative;z-index:1}
-main{padding:16px}.page{display:none}.page.active{display:block}.welcome{margin:5px 0 17px}.welcome h2{font-size:23px;margin:0 0 6px}.welcome p,.muted{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
-.searchbar{width:100%;display:flex;gap:9px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:15px;background:white;box-shadow:var(--shadow);text-align:left;color:var(--muted)}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:23px 0 13px}.section-head h2,.section-head h3{font-size:18px;margin:0}.section-head small{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.categories{grid-template-columns:repeat(3,minmax(0,1fr))}
-.card,.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:0 4px 15px #064b3c09}.category{min-height:104px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--ink)}.category .emoji{font-size:27px}.category strong{font-size:12px;line-height:1.3}
-.feature{margin-top:18px;padding:19px;border-radius:20px;color:white;background:linear-gradient(120deg,#075b48,#0a9873);position:relative;overflow:hidden}.feature:after{content:"✦";position:absolute;right:18px;top:5px;font-size:45px;color:#d6ad5580}.feature h3{margin:0 0 7px}.feature p{font-size:13px;line-height:1.5;color:#e2f5ed;max-width:500px}
-.btn{border:0;border-radius:12px;padding:11px 15px;background:var(--green);color:white;font-weight:700}.btn.secondary{background:#e8f4ef;color:var(--green)}.btn.gold{background:var(--gold);color:#3b3016}.btn.danger{background:#fff0f0;color:var(--danger)}.btn:disabled{opacity:.45;cursor:not-allowed}
-.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:10px}.field{display:grid;gap:6px;margin:11px 0}.field label{font-size:12px;font-weight:700;color:#53685f}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--green)}.field textarea{min-height:85px;resize:vertical}
-.product{padding:0;overflow:hidden}.product-art{height:105px;display:grid;place-items:center;font-size:45px;background:linear-gradient(135deg,#e8f4ee,#f8fbf9)}.product-info{padding:12px}.product-info h3{font-size:14px;margin:0 0 7px}.price{font-weight:900;color:var(--green)}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#eaf5ef;color:var(--green);font-size:10px}
-.bottom-nav{position:fixed;z-index:20;bottom:0;left:50%;transform:translateX(-50%);width:min(1100px,100%);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:#ffffffef;backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -5px 20px #0000000c}.nav-btn{border:0;background:none;color:#81928b;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;padding:5px 1px}.nav-btn span:first-child{font-size:20px}.nav-btn.active{color:var(--green);font-weight:800}
-.notice{padding:12px;border-radius:12px;background:#fff8e8;color:#76591e;font-size:12px;line-height:1.5;margin:12px 0}.empty{text-align:center;padding:28px 12px;color:var(--muted)}.list-item{padding:12px 0;border-bottom:1px solid var(--line)}.list-item:last-child{border:0}
-.stat{padding:14px;border-radius:14px;background:#edf6f1}.stat b{display:block;font-size:21px;color:var(--green)}.stat small{color:var(--muted)}
-hr{border:0;border-top:1px solid var(--line);margin:15px 0}
-@media(min-width:650px){main{padding:22px}.categories{grid-template-columns:repeat(5,minmax(0,1fr))}.grid.products{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+:root{
+  --green:#087f62;--deep:#064b3c;--dark:#07372e;--mint:#e8f5ef;
+  --gold:#cda653;--bg:#f4f8f5;--card:#fff;--ink:#18332b;--muted:#71847c;
+  --line:#e2ece6;--danger:#c74747;--shadow:0 8px 28px rgba(5,66,48,.08);
+  --radius:20px
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:88px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(6,75,60,.97);color:white;padding:12px 16px;box-shadow:0 4px 18px #063d3030}
+.top-inner{max-width:1120px;margin:auto;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:46px;height:46px;flex:none;border:1px solid var(--gold);border-radius:15px;background:linear-gradient(145deg,#0c8064,#043d32);display:grid;place-items:center}
+.logo svg{width:34px;height:34px}
+.brand-name{font-size:22px;font-weight:900;letter-spacing:1.4px;line-height:1.05}
+.brand-sub{font-size:10px;color:#d7e9df;margin-top:4px}
+.top-actions{margin-left:auto;display:flex;gap:8px}
+.icon-btn{width:40px;height:40px;border:1px solid #ffffff35;border-radius:13px;background:#ffffff12;color:white;font-size:18px}
+main{max-width:1120px;margin:0 auto;padding:18px 16px}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:23px 22px;background:linear-gradient(125deg,#075541,#087f62 62%,#0b9b75);color:white;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff20;border-radius:50%;right:-52px;top:-78px;box-shadow:0 0 0 22px #ffffff0b,0 0 0 48px #ffffff08}
+.hero h1{font-size:clamp(23px,5vw,34px);margin:0 0 8px;max-width:620px}
+.hero p{margin:0;color:#e1f1e9;line-height:1.5;max-width:580px;font-size:14px}
+.hero-row{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
+.hero-dove{width:76px;height:76px;flex:none;filter:drop-shadow(0 5px 8px #003d2e66)}
+.pill{display:inline-flex;margin-top:15px;padding:7px 11px;border:1px solid #ffffff42;border-radius:30px;font-size:11px;color:#f7e7bd;background:#ffffff12}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:24px 2px 12px}
+.section-head h2{font-size:19px;margin:0;color:var(--deep)}
+.section-head small{color:var(--muted)}
+.searchbar{display:flex;gap:8px;margin-top:16px}
+.searchbar input,.field input,.field select,.field textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:13px;padding:13px 14px;background:#fff;color:var(--ink);outline:none}
+.searchbar input:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #087f6218}
+.primary,.secondary,.danger{border:0;border-radius:13px;padding:12px 16px;font-weight:750}
+.primary{background:var(--green);color:white}.primary:active{background:var(--deep)}
+.secondary{background:var(--mint);color:var(--deep)}.danger{background:#fff0f0;color:var(--danger)}
+.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.category{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px 8px;text-align:center;box-shadow:0 3px 12px #064b3c08;min-height:105px;color:var(--ink)}
+.category:active{transform:scale(.98)}.cat-icon{width:43px;height:43px;border-radius:14px;margin:0 auto 8px;background:var(--mint);display:grid;place-items:center;font-size:23px}
+.category b{display:block;font-size:12px}.category small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-top:14px}
+.panel h3{margin:0 0 12px;font-size:16px;color:var(--deep)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{padding:12px;border-radius:15px;background:#f4f9f6}.stat b{display:block;font-size:19px;color:var(--green)}.stat span{font-size:10px;color:var(--muted)}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.product{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:white}
+.product-art{height:112px;background:linear-gradient(145deg,#e8f5ef,#f9f2df);display:grid;place-items:center;font-size:43px}
+.product-info{padding:11px}.product-info b{font-size:13px;display:block;line-height:1.35}.product-info small{color:var(--muted);font-size:11px}
+.price{font-weight:850;color:var(--green);font-size:15px;margin:7px 0}
+.product-actions{display:flex;gap:6px}.product-actions button{flex:1;padding:9px 5px;font-size:11px}
+.page{display:none}.page.active{display:block}
+.backline{display:flex;align-items:center;gap:10px;margin:4px 0 15px}
+.backline button{border:0;background:var(--mint);color:var(--deep);border-radius:12px;padding:9px 12px;font-weight:700}
+.field{margin:11px 0}.field label{display:block;font-size:12px;font-weight:750;color:var(--deep);margin:0 0 6px}
+.field textarea{min-height:88px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.list-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.list-row:last-child{border-bottom:0}.list-row b{font-size:13px}.list-row small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:13px}
+.notice{border-radius:13px;background:#fff8e9;color:#76551b;padding:11px 12px;font-size:12px;line-height:1.45;margin:10px 0}
+.bottom-nav{position:fixed;z-index:30;bottom:0;left:0;right:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;box-shadow:0 -5px 20px #063d3010}
+.nav-inner{width:min(560px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.nav-item{border:0;background:transparent;color:#71847c;border-radius:13px;padding:6px 2px;font-size:10px;font-weight:650}
+.nav-item span{display:block;font-size:19px;margin-bottom:2px}.nav-item.active{background:var(--mint);color:var(--green)}
+.toast{position:fixed;z-index:50;left:50%;bottom:94px;transform:translateX(-50%);background:#123f33;color:white;padding:11px 16px;border-radius:13px;box-shadow:var(--shadow);font-size:12px;display:none;max-width:90%;text-align:center}
+.badge{font-size:10px;border-radius:20px;background:#e9f5ee;color:var(--green);padding:5px 8px;font-weight:750}
+footer{text-align:center;color:#8a9a93;font-size:10px;padding:24px 8px}
+@media(min-width:650px){.category-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.products{grid-template-columns:repeat(3,minmax(0,1fr))}.product-art{height:145px}.hero{padding:30px}.hero-dove{width:95px;height:95px}}
+@media(max-width:360px){main{padding:13px 11px}.category-grid{gap:7px}.category{padding:11px 4px}.cat-icon{width:38px;height:38px}.category b{font-size:11px}.hero{padding:18px}.hero-dove{width:60px;height:60px}}
 </style>
 </head>
 <body>
-<div id="izde-app">
-<header>
+<header class="topbar">
+ <div class="top-inner">
   <div class="brand">
-    <div class="logo" aria-label="IZDE көгершін логотипі">
-      <svg viewBox="0 0 100 100" role="img" aria-label="Ақ көгершін">
-        <path d="M12 59c12-3 20-15 24-29 7 9 13 14 21 15-5-12-4-23 6-33 4 16 14 24 27 25-9 6-15 13-19 23-6 13-19 20-34 17-11-2-20-8-25-18z" fill="#fff"/>
-        <path d="M35 51c10-5 19-15 24-27 1 15-5 29-16 37 12-4 22-10 31-18-4 15-17 27-33 29-11 0-19-6-24-13 8 0 13-3 18-8z" fill="#e5f5ee"/>
-        <path d="M58 24c5-5 12-6 18-3-6 1-10 4-13 9z" fill="#d6ad55"/><circle cx="69" cy="28" r="2" fill="#075b48"/><path d="m76 30 11 3-11 3z" fill="#d6ad55"/>
-        <path d="M23 78q27 10 54 0M17 84q33 11 66 0" fill="none" stroke="#d6ad55" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <div><h1>IZDE</h1><p>Қазақстанның отандық цифрлық платформасы</p></div>
+   <div class="logo" aria-label="IZDE көгершін логотипі">
+    <svg viewBox="0 0 100 100" role="img" aria-label="Ақ көгершін"><path fill="#fff" d="M12 61c15-2 23-11 30-25 4 13 14 19 27 18-7-7-10-15-8-25 10 8 17 18 17 30 9-2 15-8 20-16-1 20-13 34-33 36-20 3-39-4-53-18z"/><path fill="#d5ad5b" d="M61 25l11-8-2 15z"/><circle cx="71" cy="31" r="2.5" fill="#075541"/></svg>
+   </div>
+   <div><div class="brand-name">IZDE</div><div class="brand-sub">Қазақстанның отандық цифрлық платформасы</div></div>
   </div>
-  <div class="location">📍 Қазақстан • Шымкент демо-нұсқасы</div>
+  <div class="top-actions"><button class="icon-btn" onclick="openPage('notifications')" aria-label="Хабарландырулар">♧</button><button class="icon-btn" onclick="openPage('profile')" aria-label="Профиль">♙</button></div>
+ </div>
 </header>
-
 <main>
-<section class="page active" id="izde-home">
-  <div class="welcome"><h2>Қош келдіңіз!</h2><p>Тауар, қызмет, жұмыс және қажетті дүниенің бәрі бір платформада.</p></div>
-  <button class="searchbar" onclick="IZDE.openPage('search')">🔎 <span>Тауар, қызмет, жұмыс, көлік іздеу...</span></button>
-  <div class="section-head"><h2>Негізгі бөлімдер</h2><small>IZDE қызметтері</small></div>
-  <div class="grid categories" id="home-categories"></div>
-  <div class="feature"><h3>IZDE — бірлік пен сенім платформасы</h3><p>Қазақстандық сатушыларды, сатып алушыларды және қызмет көрсетушілерді бір ортаға біріктіреміз.</p><button class="btn gold" onclick="IZDE.openPage('market')">Маркетке өту →</button></div>
+<section id="page-home" class="page active">
+ <div class="hero">
+  <div class="hero-row">
+   <svg class="hero-dove" viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" d="M12 61c15-2 23-11 30-25 4 13 14 19 27 18-7-7-10-15-8-25 10 8 17 18 17 30 9-2 15-8 20-16-1 20-13 34-33 36-20 3-39-4-53-18z"/><path fill="#d5ad5b" d="M61 25l11-8-2 15z"/><circle cx="71" cy="31" r="2.5" fill="#075541"/></svg>
+   <div><h1>Қазақстанға арналған біртұтас платформа</h1><p>Тауар, қызмет, жұмыс және күнделікті қажетіңіздің бәрі — бір жерде.</p><span class="pill">🇰🇿 Қазақстан • Шымкент демо-нұсқасы</span></div>
+  </div>
+ </div>
+ <div class="searchbar"><input id="homeSearch" placeholder="Тауар, қызмет, жұмыс іздеу..." onkeydown="if(event.key==='Enter')searchProducts()"><button class="primary" onclick="searchProducts()">Іздеу</button></div>
+ <div class="section-head"><h2>Негізгі бөлімдер</h2><small>15 бағыт</small></div>
+ <div class="category-grid" id="categoryGrid"></div>
+ <div class="section-head"><h2>Ұсынылған тауарлар</h2><button class="secondary" onclick="openPage('market')">Барлығы</button></div>
+ <div id="homeProducts" class="products"></div>
+ <div class="panel"><h3>IZDE мүмкіндіктері</h3><div class="stats"><div class="stat"><b>15</b><span>негізгі бағыт</span></div><div class="stat"><b>24/7</b><span>қолжетімділік мақсаты</span></div><div class="stat"><b>🇰🇿</b><span>Қазақстанға арналған</span></div></div></div>
 </section>
 
-<section class="page" id="izde-search-page">
-  <div class="section-head"><h2>Іздеу</h2><small>Тауарлар мен қызметтер</small></div>
-  <div class="field"><label>Іздеу сөзі</label><input id="search-input" placeholder="Мысалы: алма, телефон, сантехник"></div>
-  <div id="search-results" class="grid products"></div>
-</section>
+<section id="page-market" class="page"><div class="backline"><button onclick="openPage('home')">← Басты бет</button><h2>Маркет</h2></div><div class="searchbar"><input id="marketSearch" placeholder="Тауар атауын енгізіңіз..." oninput="renderProducts()"><button class="secondary" onclick="document.getElementById('marketSearch').value='';renderProducts()">Тазарту</button></div><div id="marketProducts" class="products"></div></section>
 
-<section class="page" id="izde-profile-page">
-  <div class="section-head"><h2>Менің профилім</h2></div>
-  <div class="panel"><div class="row"><div style="font-size:38px">👤</div><div><b id="profile-name">Қонақ пайдаланушы</b><p class="muted">IZDE демо-профилі</p></div></div><hr><button class="btn" onclick="IZDE.openPage('auth')">Кіру / тіркелу</button></div>
-  <div class="section-head"><h3>Жеке бөлімдер</h3></div><div class="grid"><button class="btn secondary" onclick="IZDE.openPage('seller')">Сатушы кабинеті</button><button class="btn secondary" onclick="IZDE.openPage('buyer')">Сатып алушы кабинеті</button><button class="btn secondary" onclick="IZDE.openPage('language')">Тіл таңдау</button></div>
-</section>
+<section id="page-search" class="page"><div class="backline"><button onclick="openPage('home')">← Басты бет</button><h2>Іздеу</h2></div><div class="field"><label>Не іздеп жүрсіз?</label><input id="searchInput" placeholder="Мысалы: алма, жұмыс, көшет..."></div><button class="primary" onclick="searchFromPage()">Іздеу</button><div id="searchResults" class="products"></div></section>
 
-<section class="page" id="izde-auth-page"><div class="section-head"><h2>Кіру және тіркелу</h2></div><div class="panel"><div class="notice">Бұл — интерфейс демо-нұсқасы. Серверлік тіркелу әлі қосылмаған.</div><div class="field"><label>Аты-жөніңіз</label><input id="auth-name" placeholder="Аты-жөні"></div><div class="field"><label>Телефон нөмірі</label><input id="auth-phone" placeholder="+7 7XX XXX XX XX"></div><button class="btn" onclick="IZDE.demoLogin()">Демо-профильге кіру</button></div></section>
+<section id="page-seller" class="page"><div class="backline"><button onclick="openPage('home')">← Басты бет</button><h2>Сатушы кабинеті</h2></div><div class="panel"><h3>Тауар жариялау</h3><div class="field"><label>Тауар атауы</label><input id="newName" placeholder="Мысалы: Алма"></div><div class="form-grid"><div class="field"><label>Бағасы (₸)</label><input id="newPrice" type="number" min="0" placeholder="1500"></div><div class="field"><label>Санаты</label><select id="newCategory"><option>Тауар</option><option>Ауыл шаруашылығы</option><option>Мал</option><option>Көшет</option><option>Қызмет</option></select></div></div><div class="field"><label>Қысқаша сипаттама</label><textarea id="newDescription" placeholder="Тауар туралы ақпарат..."></textarea></div><button class="primary" onclick="publishProduct()">Жариялау</button></div><div class="panel"><h3>Менің тауарларым</h3><div id="sellerProducts"></div></div></section>
 
-<section class="page" id="izde-language-page"><div class="section-head"><h2>Тіл таңдау</h2></div><div class="panel"><p class="muted">Қолдау жоспарланған 15 тіл. Бұл нұсқада тіл таңдау интерфейсі бар; бүкіл интерфейстің толық аудармасы әлі енгізілмеген.</p><div class="field"><label>Қолайлы тілді таңдаңыз</label><select id="language-select"></select></div><button class="btn" onclick="IZDE.saveLanguage()">Тілді сақтау</button><p id="language-status" class="muted"></p></div></section>
+<section id="page-buyer" class="page"><div class="backline"><button onclick="openPage('home')">← Басты бет</button><h2>Сатып алушы кабинеті</h2></div><div class="panel"><h3>Менің тапсырыстарым</h3><div id="buyerOrders"></div></div></section>
 
-<section class="page" id="izde-notifications-page"><div class="section-head"><h2>Хабарландырулар</h2></div><div class="panel empty">Әзірге жаңа хабарландыру жоқ.</div></section>
+<section id="page-animals" class="page"><div class="backline"><button onclick="openPage('home')">← Басты бет</button><h2>Мал шаруашылығы</h2></div><div class="notice">Мал сату, сатып алу және шаруашылық ұсыныстары осы бағытта жарияланады.</div><button class="primary" onclick="openPage('seller')">Мал туралы хабарландыру қосу</button></section>
+<section id="page-vehicles" class="page"><div class="backline"><button onclick="openPage('home')">← Басты бет</button><h2>Көлік</h2></div><div class="notice">Жеңіл көлік, жүк көлігі және арнайы техника хабарландырулары.</div><button class="primary" onclick="openPage('seller')">Көлік жариялау</button></section>
+<section id="page-jobs" class="page"><div class="backline"><button onclick="openPage('home')">← Басты бет</button><h2>Жұмыс</h2></div><div class="notice">Жұмыс іздеу және бос жұмыс орындарын жариялау бөлімі.</div><button class="primary" onclick="openPage('seller')">Бос орын жариялау</button></section>
+<section id="page-agri" class="page"><div class="backline"><button onclick="openPage('home')">← Басты бет</button><h2>Ауыл шаруашылығы</h2></div><div class="notice">Тұқым, көшет, тыңайтқыш, өнім және ауыл шаруашылығы техникасы.</div><button class="primary" onclick="openPage('seller')">Өнім жариялау</button></section>
+<section id="page-property" class="page"><div class="backline"><button onclick="openPage('home')">← Басты бет</button><h2>Жылжымайтын мүлік</h2></div><div class="notice">Үй, пәтер, жер телімі және коммерциялық нысандар.</div><button class="primary" onclick="openPage('seller')">Нысан жариялау</button></section>
+<section id="page-services" class="page"><div class="backline"><button onclick="openPage('home')">← Басты бет</button><h2>Қызметтер</h2></div><div class="notice">Шеберлер, жөндеу, тазалық, тасымал және басқа қызметтер.</div><button class="primary" onclick="openPage('seller')">Қызмет жариялау</button></section>
+<section id="page-food" class="page"><div class="backline"><button onclick="openPage('home')">← Басты бет</button><h2>Тамақ және азық-түлік</h2></div><div class="notice">Дайын тағам, азық-түлік және жергілікті өндірушілер.</div><button class="primary" onclick="openPage('market')">Тауарларды қарау</button></section>
+<section id="page-health" class="page"><div class="backline"><button onclick="openPage('home')">← Басты бет</button><h2>Денсаулық</h2></div><div class="notice">Медициналық қызметтер мен денсаулыққа қатысты ақпараттық сервистер.</div></section>
+<section id="page-education" class="page"><div class="backline"><button onclick="openPage('home')">← Басты бет</button><h2>Білім</h2></div><div class="notice">Курстар, репетиторлар, оқу орталықтары және білім ресурстары.</div></section>
+<section id="page-travel" class="page"><div class="backline"><button onclick="openPage('home')">← Басты бет</button><h2>Саяхат</h2></div><div class="notice">Қазақстан ішіндегі демалыс орындары, турлар және сапар қызметтері.</div></section>
+<section id="page-translate" class="page"><div class="backline"><button onclick="openPage('home')">← Басты бет</button><h2>Аударма</h2></div><div class="field"><label>Мәтін</label><textarea id="translateText" placeholder="Аударатын мәтінді енгізіңіз..."></textarea></div><div class="field"><label>Тіл</label><select id="translateLang"><option>Қазақша</option><option>Орысша</option><option>Ағылшынша</option><option>Өзбекше</option><option>Түрікше</option></select></div><div class="notice">Бұл демо-нұсқада автоматты аударма сервері қосылмаған.</div></section>
+<section id="page-delivery" class="page"><div class="backline"><button onclick="openPage('home')">← Басты бет</button><h2>Жеткізу</h2></div><div class="notice">Жеткізу тапсырыстарын басқару бөлімі. Нақты курьерлік желі әзірге қосылмаған.</div></section>
 
-<section class="page" id="izde-seller-page"><div class="section-head"><h2>Сатушы кабинеті</h2></div><div class="grid stats"><div class="stat"><b id="seller-product-count">0</b><small>Тауарларым</small></div><div class="stat"><b id="seller-order-count">0</b><small>Тапсырыстар</small></div><div class="stat"><b id="seller-total">0 ₸</b><small>Тапсырыс сомасы</small></div></div><div class="section-head"><h3>Жаңа тауар жариялау</h3></div><div class="panel" id="seller-form"></div></section>
-
-<section class="page" id="izde-buyer-page"><div class="section-head"><h2>Сатып алушы кабинеті</h2></div><div class="panel"><h3>Менің тапсырыстарым</h3><div id="buyer-orders" class="empty">Әзірге тапсырыс жоқ.</div></div><div class="section-head"><h3>Себет</h3></div><div id="buyer-cart" class="panel"></div></section>
-
-<section class="page" id="izde-catalog-page"><div class="section-head"><h2>IZDE маркет</h2><small>Қазақстандық сауда</small></div><div class="row"><button class="btn secondary" onclick="IZDE.openPage('search')">🔎 Іздеу</button><button class="btn secondary" onclick="IZDE.openPage('publish')">＋ Тауар жариялау</button></div><div id="catalog-products" class="grid products" style="margin-top:14px"></div></section>
-
-<section class="page" id="izde-product-detail-page"><div id="product-detail"></div></section>
-
-<section class="page" id="izde-publish-page"><div class="section-head"><h2>Тауар жариялау</h2></div><div class="panel" id="publish-form"></div></section>
-
-<section class="page" id="izde-manage-products-page"><div class="section-head"><h2>Тауарларды басқару</h2></div><div id="manage-products" class="panel"></div></section>
-
-<section class="page" id="izde-edit-product-page"><div class="section-head"><h2>Тауарды өңдеу</h2></div><div class="panel" id="edit-product-form"></div></section>
-
-<section class="page" id="izde-cart-page"><div class="section-head"><h2>Себет</h2></div><div id="cart-content" class="panel"></div></section>
-
-<section class="page" id="izde-checkout-page"><div class="section-head"><h2>Тапсырысты рәсімдеу</h2></div><div class="panel" id="checkout-content"></div></section>
-
-<section class="page" id="izde-payment-page"><div class="section-head"><h2>Төлем әдісі</h2></div><div class="panel" id="payment-content"></div></section>
+<section id="page-product" class="page"><div class="backline"><button onclick="openPage('market')">← Маркет</button><h2>Тауар ақпараты</h2></div><div id="productDetail"></div></section>
+<section id="page-cart" class="page"><div class="backline"><button onclick="openPage('market')">← Маркет</button><h2>Себетім</h2></div><div id="cartItems" class="panel"></div><div class="panel"><div class="list-row"><b>Жалпы сома</b><b id="cartTotal">0 ₸</b></div><button class="primary" style="width:100%" onclick="openPage('checkout')">Тапсырысты рәсімдеу</button></div></section>
+<section id="page-checkout" class="page"><div class="backline"><button onclick="openPage('cart')">← Себет</button><h2>Тапсырысты рәсімдеу</h2></div><div class="panel"><div class="field"><label>Аты-жөніңіз</label><input id="buyerName" placeholder="Аты-жөні"></div><div class="field"><label>Телефон</label><input id="buyerPhone" type="tel" placeholder="+7 7XX XXX XX XX"></div><div class="field"><label>Жеткізу мекенжайы</label><textarea id="buyerAddress" placeholder="Қала, көше, үй..."></textarea></div><div class="notice">Төлем мен жеткізу — демо режимде. Нақты ақша алынбайды.</div><button class="primary" style="width:100%" onclick="createOrder()">Тапсырысты растау</button></div></section>
+<section id="page-payment" class="page"><div class="backline"><button onclick="openPage('home')">← Басты бет</button><h2>Төлем</h2></div><div class="panel"><h3>Демо төлем мәртебесі</h3><p>IZDE нақты банк немесе төлем жүйесіне қосылмаған. Бұл бетте ақша алынбайды.</p><span class="badge">ДЕМО РЕЖИМІ</span></div></section>
+<section id="page-profile" class="page"><div class="backline"><button onclick="openPage('home')">← Басты бет</button><h2>Профиль</h2></div><div class="panel"><h3>Жеке кабинет</h3><div class="field"><label>Аты-жөніңіз</label><input id="profileName" placeholder="Аты-жөні"></div><div class="field"><label>Телефон</label><input id="profilePhone" placeholder="+7..."></div><button class="primary" onclick="saveProfile()">Сақтау</button><div class="list-row"><b>Сатушы кабинеті</b><button class="secondary" onclick="openPage('seller')">Ашу</button></div><div class="list-row"><b>Сатып алушы кабинеті</b><button class="secondary" onclick="openPage('buyer')">Ашу</button></div><div class="list-row"><b>Тіл таңдау</b><select id="languageSelect" onchange="setLanguage(this.value)"><option value="kk">Қазақша</option><option value="ru">Русский</option><option value="en">English</option><option value="uz">O‘zbekcha</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="hi">हिन्दी</option><option value="az">Azərbaycanca</option><option value="ky">Кыргызча</option><option value="tg">Тоҷикӣ</option></select></div></div></section>
+<section id="page-notifications" class="page"><div class="backline"><button onclick="openPage('home')">← Басты бет</button><h2>Хабарландырулар</h2></div><div class="panel"><div class="empty">Әзірге жаңа хабарландыру жоқ.</div></div></section>
+<section id="page-auth" class="page"><div class="backline"><button onclick="openPage('home')">← Басты бет</button><h2>Кіру / тіркелу</h2></div><div class="panel"><div class="field"><label>Телефон нөмірі</label><input type="tel" placeholder="+7..."></div><div class="notice">Бұл — интерфейс демосы. SMS растау сервері қосылмаған.</div><button class="primary" onclick="toast('Демо: тіркелу сервері әлі қосылмаған')">Жалғастыру</button></div></section>
 </main>
-
-<nav class="bottom-nav" aria-label="Негізгі навигация">
-  <button class="nav-btn active" data-page="home" onclick="IZDE.openPage('home')"><span>⌂</span>Басты бет</button>
-  <button class="nav-btn" data-page="market" onclick="IZDE.openPage('market')"><span>▦</span>Маркет</button>
-  <button class="nav-btn" data-page="search" onclick="IZDE.openPage('search')"><span>⌕</span>Іздеу</button>
-  <button class="nav-btn" data-page="cart" onclick="IZDE.openPage('cart')"><span>🛒</span>Себет</button>
-  <button class="nav-btn" data-page="profile" onclick="IZDE.openPage('profile')"><span>♙</span>Профиль</button>
-</nav>
-</div>
-
+<footer>IZDE © 2026 • Қазақстанға арналған отандық цифрлық платформа<br>Демо нұсқа — нақты төлем, SMS және жеткізу қызметтері қосылмаған.</footer>
+<nav class="bottom-nav"><div class="nav-inner">
+ <button class="nav-item active" data-page="home" onclick="openPage('home')"><span>⌂</span>Басты бет</button>
+ <button class="nav-item" data-page="market" onclick="openPage('market')"><span>▦</span>Маркет</button>
+ <button class="nav-item" data-page="search" onclick="openPage('search')"><span>⌕</span>Іздеу</button>
+ <button class="nav-item" data-page="cart" onclick="openPage('cart')"><span>🛒</span>Себет <i id="cartCount"></i></button>
+ <button class="nav-item" data-page="profile" onclick="openPage('profile')"><span>♙</span>Профиль</button>
+</div></nav>
+<div id="toast" class="toast" role="status"></div>
 <script>
-(function(){
-"use strict";
-const IZDE=window.IZDE=window.IZDE||{};
-const $=id=>document.getElementById(id);
-const money=n=>Number(n||0).toLocaleString("kk-KZ")+" ₸";
-const KEYS={products:"izde_unified_products_v1",cart:"izde_unified_cart_v1",orders:"izde_unified_orders_v1",profile:"izde_unified_profile_v1",language:"izde_unified_language_v1"};
-function read(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
-function write(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){alert("Құрылғы жадына сақтау мүмкін болмады.");return false}}
-IZDE.products=read(KEYS.products,[
-{id:"p1",name:"Жаңа піскен алма",price:850,category:"Тағам",emoji:"🍎",description:"Қазақстандық бақтан алынған алма."},
-{id:"p2",name:"Қолдан жасалған керамика",price:4500,category:"Қолөнер",emoji:"🏺",description:"Жергілікті шебердің бұйымы."},
-{id:"p3",name:"Көшет",price:1200,category:"Ауыл шаруашылығы",emoji:"🌱",description:"Бақшаға арналған көшет."}
-]);
-IZDE.cart=read(KEYS.cart,[]);
-IZDE.orders=read(KEYS.orders,[]);
-IZDE.currentProduct=null;IZDE.currentPage="home";
-const categories=[["market","🛍️","Маркет"],["seller","🏪","Сатушы"],["buyer","🛒","Сатып алушы"],["animals","🐎","Мал шаруашылығы"],["vehicles","🚘","Көлік"],["jobs","💼","Жұмыс"],["agri","🌱","Ауыл шаруашылығы"],["property","🏠","Жылжымайтын мүлік"],["services","🛠️","Қызметтер"],["food","🍽️","Тағам"],["health","🏥","Денсаулық"],["education","🎓","Білім"],["travel","🧳","Саяхат"],["translate","🌐","Аударма"],["delivery","🚚","Жеткізу"]];
-$("home-categories").innerHTML=categories.map(c=>`<button class="card category" onclick="IZDE.openCategory('${c[0]}')"><span class="emoji">${c[1]}</span><strong>${c[2]}</strong></button>`).join("");
-const aliases={home:"izde-home",market:"izde-catalog-page",catalog:"izde-catalog-page",seller:"izde-seller-page",buyer:"izde-buyer-page",profile:"izde-profile-page",search:"izde-search-page",auth:"izde-auth-page",language:"izde-language-page",notifications:"izde-notifications-page","product-detail":"izde-product-detail-page",publish:"izde-publish-page","manage-products":"izde-manage-products-page","edit-product":"izde-edit-product-page",cart:"izde-cart-page",checkout:"izde-checkout-page",payment:"izde-payment-page"};
-IZDE.openPage=function(name){const id=aliases[name]||("izde-"+name+"-page");const target=$(id);if(!target){console.warn("IZDE: бөлім әлі жасалмаған:",name);return false}document.querySelectorAll("#izde-app .page").forEach(p=>p.classList.remove("active"));target.classList.add("active");document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===name));IZDE.currentPage=name;window.scrollTo({top:0,behavior:"smooth"});if(name==="catalog")renderCatalog();if(name==="seller")renderSeller();if(name==="buyer")renderBuyer();if(name==="cart")renderCart();if(name==="checkout")renderCheckout();if(name==="payment")renderPayment();if(name==="publish")renderPublishForm("publish-form");if(name==="manage-products")renderManage();return true};
-IZDE.openCategory=function(key){const c=categories.find(x=>x[0]===key);if(c){$("catalog-products").dataset.category=c[2];$("catalog-products").innerHTML="";renderCatalog(c[2]);IZDE.openPage("market")}else{alert("Бұл санаттың жеке қызмет беті келесі әзірлеу кезеңінде қосылады.")}};
-function productCard(p){return `<article class="card product"><div class="product-art">${p.emoji||"📦"}</div><div class="product-info"><span class="tag">${p.category||"Тауар"}</span><h3>${escapeHTML(p.name)}</h3><div class="between"><span class="price">${money(p.price)}</span><button class="btn secondary" onclick="IZDE.openProduct('${p.id}')">Көру</button></div></div></article>`}
-function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function renderCatalog(category){const list=category?IZDE.products.filter(p=>p.category===category||category==="Маркет"):IZDE.products;$("catalog-products").innerHTML=list.length?list.map(productCard).join(""):'<div class="empty">Бұл санатта әзірге тауар жоқ.</div>'}
-IZDE.openProduct=function(id){const p=IZDE.products.find(x=>x.id===id);if(!p)return;IZDE.currentProduct=id;$("product-detail").innerHTML=`<button class="btn secondary" onclick="IZDE.openPage('market')">← Маркетке қайту</button><div class="panel" style="margin-top:13px"><div class="product-art" style="height:170px;font-size:70px">${p.emoji||"📦"}</div><h2>${escapeHTML(p.name)}</h2><div class="price">${money(p.price)}</div><p class="muted">${escapeHTML(p.description||"Сипаттама берілмеген.")}</p><span class="tag">${escapeHTML(p.category||"Тауар")}</span><hr><div class="row"><button class="btn" onclick="IZDE.addToCart('${p.id}')">Себетке қосу</button><button class="btn gold" onclick="IZDE.addToCart('${p.id}');IZDE.openPage('checkout')">Сатып алу</button></div></div>`;IZDE.openPage("product-detail")};
-IZDE.addToCart=function(id){const p=IZDE.products.find(x=>x.id===id);if(!p)return false;const old=JSON.stringify(IZDE.cart);const item=IZDE.cart.find(x=>x.productId===id);if(item)item.quantity++;else IZDE.cart.push({productId:id,quantity:1});if(!write(KEYS.cart,IZDE.cart)){IZDE.cart=JSON.parse(old);return false}alert("Тауар себетке қосылды.");return true};
-IZDE.changeQty=function(id,delta){const old=JSON.stringify(IZDE.cart);const item=IZDE.cart.find(x=>x.productId===id);if(!item)return;item.quantity+=delta;if(item.quantity<=0)IZDE.cart=IZDE.cart.filter(x=>x.productId!==id);if(!write(KEYS.cart,IZDE.cart))IZDE.cart=JSON.parse(old);renderCart()};
-function cartRows(){return IZDE.cart.map(i=>{const p=IZDE.products.find(x=>x.id===i.productId);return p?{...i,product:p}:null}).filter(Boolean)}
-function total(){return cartRows().reduce((s,i)=>s+i.product.price*i.quantity,0)}
-function renderCart(){const rows=cartRows();$("cart-content").innerHTML=rows.length?rows.map(i=>`<div class="list-item"><div class="between"><div><b>${escapeHTML(i.product.name)}</b><p class="muted">${money(i.product.price)} × ${i.quantity}</p></div><div class="row"><button class="btn secondary" onclick="IZDE.changeQty('${i.productId}',-1)">−</button><button class="btn secondary" onclick="IZDE.changeQty('${i.productId}',1)">＋</button></div></div></div>`).join("")+`<hr><div class="between"><b>Барлығы</b><b class="price">${money(total())}</b></div><button class="btn" style="width:100%;margin-top:14px" onclick="IZDE.openPage('checkout')">Тапсырысты рәсімдеу</button>`:'<div class="empty">Себет әзірге бос.</div>'}
-function renderCheckout(){const rows=cartRows();$("checkout-content").innerHTML=rows.length?`<div>${rows.map(i=>`<div class="list-item between"><span>${escapeHTML(i.product.name)} × ${i.quantity}</span><b>${money(i.product.price*i.quantity)}</b></div>`).join("")}</div><hr><div class="between"><b>Жалпы сома</b><b class="price">${money(total())}</b></div><div class="field"><label>Аты-жөніңіз</label><input id="customer-name" placeholder="Аты-жөні"></div><div class="field"><label>Телефон</label><input id="customer-phone" placeholder="+7"></div><div class="field"><label>Жеткізу мекенжайы</label><textarea id="customer-address" placeholder="Қала, көше, үй"></textarea></div><button class="btn" style="width:100%" onclick="IZDE.createOrder()">Тапсырысты растау</button>`:'<div class="empty">Алдымен себетке тауар қосыңыз.</div>'}
-IZDE.createOrder=function(){const rows=cartRows();if(!rows.length){alert("Себет бос.");return}const name=$("customer-name").value.trim(),phone=$("customer-phone").value.trim(),address=$("customer-address").value.trim();if(!name||!phone||!address){alert("Аты-жөніңізді, телефонды және мекенжайды толтырыңыз.");return}const order={id:"IZ-"+Date.now(),items:rows.map(i=>({productId:i.productId,name:i.product.name,price:i.product.price,quantity:i.quantity})),total:total(),customer:{name,phone,address},status:"Төлем әдісін таңдау күтілуде",paymentStatus:"Төленбеген",paymentMethod:"",createdAt:new Date().toISOString()};IZDE.orders.unshift(order);if(!write(KEYS.orders,IZDE.orders)){IZDE.orders.shift();return}IZDE.currentOrderId=order.id;IZDE.openPage("payment")};
-function renderPayment(){const o=IZDE.orders.find(x=>x.id===IZDE.currentOrderId)||IZDE.orders[0];$("payment-content").innerHTML=o?`<p>Тапсырыс: <b>${o.id}</b></p><p>Сома: <b class="price">${money(o.total)}</b></p><div class="notice">Демо режимі: Kaspi немесе банк картасынан нақты ақша алынбайды. Нақты төлем провайдері қосылмаған.</div><div class="field"><label>Төлем әдісі</label><select id="payment-method"><option value="kaspi">Kaspi (демо)</option><option value="card">Банк картасы (демо)</option><option value="cash">Жеткізгенде төлеу</option></select></div><button class="btn" onclick="IZDE.confirmPayment()">Таңдауды сақтау</button>`:'<div class="empty">Тапсырыс табылмады.</div>'}
-IZDE.confirmPayment=function(){const o=IZDE.orders.find(x=>x.id===IZDE.currentOrderId);if(!o)return;const method=$("payment-method").value;o.paymentMethod=method;o.paymentStatus=method==="cash"?"Жеткізгенде төлеу таңдалды":"Нақты төлем провайдері қосылмаған";o.status="Тапсырыс демо режимінде тіркелді";if(!write(KEYS.orders,IZDE.orders))return;IZDE.cart=[];if(!write(KEYS.cart,IZDE.cart))return;alert("Тапсырыс демо режимінде сақталды. Ақша алынған жоқ.");IZDE.openPage("buyer")};
-function renderBuyer(){const rows=cartRows();$("buyer-cart").innerHTML=rows.length?rows.map(i=>`<div class="list-item">${escapeHTML(i.product.name)} × ${i.quantity}</div>`).join("")+`<b>${money(total())}</b>`:'<div class="empty">Себет бос.</div>';$("buyer-orders").innerHTML=IZDE.orders.length?IZDE.orders.map(o=>`<div class="list-item"><div class="between"><b>${o.id}</b><b>${money(o.total)}</b></div><p class="muted">${escapeHTML(o.status)}</p><p class="muted">${o.items.map(i=>escapeHTML(i.name)+" × "+i.quantity).join(", ")}</p></div>`).join(""):'<div class="empty">Әзірге тапсырыс жоқ.</div>'}
-function renderSeller(){$("seller-product-count").textContent=IZDE.products.length;$("seller-order-count").textContent=IZDE.orders.length;$("seller-total").textContent=money(IZDE.orders.reduce((s,o)=>s+o.total,0));renderPublishForm("seller-form")}
-function renderPublishForm(target){$(target).innerHTML=`<div class="field"><label>Тауар атауы</label><input id="${target}-name" placeholder="Мысалы: Қолдан жасалған бұйым"></div><div class="field"><label>Бағасы (₸)</label><input id="${target}-price" type="number" min="1" placeholder="5000"></div><div class="field"><label>Санаты</label><select id="${target}-category">${categories.map(c=>`<option>${c[2]}</option>`).join("")}</select></div><div class="field"><label>Эмодзи белгісі</label><input id="${target}-emoji" maxlength="4" placeholder="📦"></div><div class="field"><label>Сипаттама</label><textarea id="${target}-description" placeholder="Тауар туралы ақпарат"></textarea></div><button class="btn" onclick="IZDE.publishProduct('${target}')">Тауарды жариялау</button>`}
-IZDE.publishProduct=function(target){const name=$(`${target}-name`).value.trim(),price=Number($(`${target}-price`).value),category=$(`${target}-category`).value,emoji=$(`${target}-emoji`).value.trim()||"📦",description=$(`${target}-description`).value.trim();if(!name||!Number.isFinite(price)||price<=0){alert("Тауар атауы мен дұрыс бағасын енгізіңіз.");return}const p={id:"p"+Date.now(),name,price,category,emoji,description};IZDE.products.unshift(p);if(!write(KEYS.products,IZDE.products)){IZDE.products.shift();return}alert("Тауар демо каталогқа қосылды.");renderCatalog();renderManage();renderSeller();IZDE.openPage("market")};
-function renderManage(){$("manage-products").innerHTML=IZDE.products.length?IZDE.products.map(p=>`<div class="list-item between"><div><b>${escapeHTML(p.name)}</b><p class="muted">${money(p.price)}</p></div><button class="btn danger" onclick="IZDE.deleteProduct('${p.id}')">Өшіру</button></div>`).join(""):'<div class="empty">Тауар жоқ.</div>'}
-IZDE.deleteProduct=function(id){if(!confirm("Осы тауарды өшіресіз бе?"))return;const old=IZDE.products;IZDE.products=old.filter(p=>p.id!==id);if(!write(KEYS.products,IZDE.products)){IZDE.products=old;return}renderManage();renderCatalog()};
-$("search-input").addEventListener("input",e=>{const q=e.target.value.toLocaleLowerCase("kk");const found=IZDE.products.filter(p=>(p.name+" "+p.category+" "+(p.description||"")).toLocaleLowerCase("kk").includes(q));$("search-results").innerHTML=found.length?found.map(productCard).join(""):'<div class="empty">Сәйкес тауар табылмады.</div>'});
-IZDE.demoLogin=function(){const name=$("auth-name").value.trim();if(!name){alert("Атыңызды енгізіңіз.");return}const profile={name,phone:$("auth-phone").value.trim()};if(!write(KEYS.profile,profile))return;$("profile-name").textContent=name;alert("Демо профиль сақталды.");IZDE.openPage("profile")};
-const languages=["Қазақша","Русский","English","O‘zbekcha","Türkçe","中文","한국어","العربية","हिन्दी","Deutsch","Français","Español","فارسی","Кыргызча","Тоҷикӣ"];
-$("language-select").innerHTML=languages.map((l,i)=>`<option value="${i}">${l}</option>`).join("");
-IZDE.saveLanguage=function(){const name=languages[Number($("language-select").value)];if(write(KEYS.language,name))$("language-status").textContent="Таңдалған тіл: "+name+". Толық интерфейс аудармасы келесі кезеңде қосылады."};
-function renderBuyerAndCart(){renderBuyer();renderCart()}
-function initialize(){renderCatalog();renderSeller();renderBuyerAndCart();renderManage();renderCart();const profile=read(KEYS.profile,null);if(profile)$("profile-name").textContent=profile.name}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initialize,{once:true});else initialize();
-})();
+'use strict';
+const KEY={products:'izde_v2_products',cart:'izde_v2_cart',orders:'izde_v2_orders',profile:'izde_v2_profile',language:'izde_v2_language'};
+const categories=[
+ ['market','🛍️','Маркет','Тауарлар'],['seller','🏪','Сатушы','Сату кабинеті'],['buyer','📦','Сатып алушы','Тапсырыстар'],
+ ['animals','🐄','Мал','Мал сату'],['vehicles','🚗','Көлік','Көлік нарығы'],['jobs','💼','Жұмыс','Бос орындар'],
+ ['agri','🌱','Агро','Көшет, тұқым'],['property','🏠','Мүлік','Үй және жер'],['services','🛠️','Қызметтер','Мамандар'],
+ ['food','🥬','Азық-түлік','Дайын тағам'],['health','🩺','Денсаулық','Медициналық қызмет'],['education','🎓','Білім','Оқу және курс'],
+ ['travel','🧭','Саяхат','Туризм'],['translate','🌐','Аударма','15 тіл'],['delivery','🚚','Жеткізу','Тапсырыс жеткізу']
+];
+const seed=[
+ {id:1,name:'Жаңа піскен алма',price:1200,category:'Азық-түлік',description:'Жергілікті бақтан жиналған алма.',emoji:'🍎',owner:'IZDE демо'},
+ {id:2,name:'Керамикалық ыдыс',price:4500,category:'Тауар',description:'Қолдан жасалған сәндік ыдыс.',emoji:'🏺',owner:'IZDE демо'},
+ {id:3,name:'Жеміс ағашының көшеті',price:1800,category:'Көшет',description:'Отырғызуға дайын көшет.',emoji:'🌳',owner:'IZDE демо'}
+];
+let products=load(KEY.products,seed),cart=load(KEY.cart,[]),orders=load(KEY.orders,[]),profile=load(KEY.profile,{name:'',phone:''}),activeProduct=null;
+function load(k,f){try{const v=JSON.parse(localStorage.getItem(k));return v??structuredClone(f)}catch(e){return structuredClone(f)}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('Сақтау мүмкін болмады: жад толған болуы мүмкін')}}
+function money(v){return Number(v||0).toLocaleString('kk-KZ')+' ₸'}
+function toast(s){const el=document.getElementById('toast');el.textContent=s;el.style.display='block';clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>el.style.display='none',2400)}
+function openPage(name){
+ const target=document.getElementById('page-'+name);if(!target){toast('Бұл бөлім әзірге дайындалуда');return}
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));target.classList.add('active');
+ document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+ if(name==='market')renderProducts();if(name==='seller')renderSeller();if(name==='buyer')renderOrders();if(name==='cart')renderCart();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderCategories(){document.getElementById('categoryGrid').innerHTML=categories.map(c=>`<button class="category" onclick="openPage('${c[0]}')"><span class="cat-icon">${c[1]}</span><b>${c[2]}</b><small>${c[3]}</small></button>`).join('')}
+function productCard(p){return `<article class="product"><div class="product-art">${p.emoji||'📦'}</div><div class="product-info"><b>${escapeHTML(p.name)}</b><small>${escapeHTML(p.category||'Тауар')} • ${escapeHTML(p.owner||'Сатушы')}</small><div class="price">${money(p.price)}</div><div class="product-actions"><button class="secondary" onclick="viewProduct(${p.id})">Толығырақ</button><button class="primary" onclick="addCart(${p.id})">＋ Себет</button></div></div></article>`}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderProducts(){const q=(document.getElementById('marketSearch')?.value||'').trim().toLowerCase();const list=products.filter(p=>(p.name+' '+p.category+' '+p.description).toLowerCase().includes(q));const out=list.length?list.map(productCard).join(''):'<div class="empty">Сәйкес тауар табылмады.</div>';document.getElementById('marketProducts').innerHTML=out;document.getElementById('homeProducts').innerHTML=products.slice(0,4).map(productCard).join('')}
+function searchProducts(){const q=document.getElementById('homeSearch').value;document.getElementById('marketSearch').value=q;openPage('market');renderProducts()}
+function searchFromPage(){const q=document.getElementById('searchInput').value.toLowerCase();const list=products.filter(p=>(p.name+' '+p.category+' '+p.description).toLowerCase().includes(q));document.getElementById('searchResults').innerHTML=list.length?list.map(productCard).join(''):'<div class="empty">Нәтиже табылмады.</div>'}
+function viewProduct(id){activeProduct=products.find(p=>p.id===id);if(!activeProduct)return;document.getElementById('productDetail').innerHTML=`<div class="panel"><div class="product-art" style="border-radius:15px">${activeProduct.emoji||'📦'}</div><h2>${escapeHTML(activeProduct.name)}</h2><div class="price">${money(activeProduct.price)}</div><p>${escapeHTML(activeProduct.description||'Сипаттама жоқ')}</p><small>${escapeHTML(activeProduct.category)} • ${escapeHTML(activeProduct.owner||'Сатушы')}</small><p><button class="primary" onclick="addCart(${activeProduct.id});openPage('cart')">Себетке қосу</button></p></div>`;openPage('product')}
+function addCart(id){const p=products.find(x=>x.id===id);if(!p)return;const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});save(KEY.cart,cart);updateCartCount();toast('Тауар себетке қосылды')}
+function updateCartCount(){document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0)||''}
+function renderCart(){const el=document.getElementById('cartItems');if(!cart.length){el.innerHTML='<div class="empty">Себетіңіз әзірге бос.</div>';document.getElementById('cartTotal').textContent=money(0);return}let total=0;el.innerHTML=cart.map(item=>{const p=products.find(x=>x.id===item.id);if(!p)return '';total+=p.price*item.qty;return `<div class="list-row"><div><b>${escapeHTML(p.name)}</b><small>${money(p.price)} × ${item.qty}</small></div><div><b>${money(p.price*item.qty)}</b><button class="danger" onclick="removeCart(${p.id})">Өшіру</button></div></div>`}).join('');document.getElementById('cartTotal').textContent=money(total)}
+function removeCart(id){cart=cart.filter(x=>x.id!==id);save(KEY.cart,cart);updateCartCount();renderCart()}
+function publishProduct(){const name=document.getElementById('newName').value.trim(),price=Number(document.getElementById('newPrice').value),category=document.getElementById('newCategory').value,description=document.getElementById('newDescription').value.trim();if(!name||!Number.isFinite(price)||price<=0){toast('Тауар атауы мен дұрыс бағаны енгізіңіз');return}const icons={'Ауыл шаруашылығы':'🌱','Мал':'🐄','Көшет':'🌳','Қызмет':'🛠️','Тауар':'📦'};products.unshift({id:Date.now(),name,price,category,description,emoji:icons[category]||'📦',owner:profile.name||'Жеке сатушы'});save(KEY.products,products);['newName','newPrice','newDescription'].forEach(id=>document.getElementById(id).value='');renderSeller();renderProducts();toast('Тауар демо каталогқа жарияланды')}
+function renderSeller(){const mine=products.filter(p=>p.owner!=='IZDE демо');document.getElementById('sellerProducts').innerHTML=mine.length?mine.map(p=>`<div class="list-row"><div><b>${escapeHTML(p.name)}</b><small>${money(p.price)}</small></div><button class="danger" onclick="deleteProduct(${p.id})">Өшіру</button></div>`).join(''):'<div class="empty">Сіз әлі тауар жарияламадыңыз.</div>'}
+function deleteProduct(id){products=products.filter(p=>p.id!==id);cart=cart.filter(x=>x.id!==id);save(KEY.products,products);save(KEY.cart,cart);renderSeller();renderProducts();updateCartCount();toast('Тауар өшірілді')}
+function createOrder(){if(!cart.length){toast('Себет бос');return}const name=document.getElementById('buyerName').value.trim(),phone=document.getElementById('buyerPhone').value.trim(),address=document.getElementById('buyerAddress').value.trim();if(!name||!phone||!address){toast('Барлық өрісті толтырыңыз');return}const items=cart.map(x=>{const p=products.find(y=>y.id===x.id);return p?{name:p.name,price:p.price,qty:x.qty}:null}).filter(Boolean);const total=items.reduce((s,x)=>s+x.price*x.qty,0);orders.unshift({id:Date.now(),name,phone,address,items,total,status:'Демо тапсырыс қабылданды',date:new Date().toLocaleString('kk-KZ')});save(KEY.orders,orders);cart=[];save(KEY.cart,cart);updateCartCount();openPage('payment');toast('Демо тапсырыс сақталды')}
+function renderOrders(){const el=document.getElementById('buyerOrders');el.innerHTML=orders.length?orders.map(o=>`<div class="list-row"><div><b>№${o.id.toString().slice(-6)} • ${money(o.total)}</b><small>${escapeHTML(o.date)}<br>${escapeHTML(o.status)}</small></div><span class="badge">ДЕМО</span></div>`).join(''):'<div class="empty">Әзірге тапсырыс жоқ.</div>'}
+function saveProfile(){profile={name:document.getElementById('profileName').value.trim(),phone:document.getElementById('profilePhone').value.trim()};save(KEY.profile,profile);toast('Профиль осы құрылғыда сақталды')}
+function setLanguage(v){save(KEY.language,v);toast('Тіл параметрі сақталды. Толық аударма кезең-кезеңімен қосылады.')}
+function init(){renderCategories();renderProducts();updateCartCount();document.getElementById('profileName').value=profile.name||'';document.getElementById('profilePhone').value=profile.phone||'';document.getElementById('languageSelect').value=load(KEY.language,'kk')}
+init();
 </script>
 </body>
 </html>
