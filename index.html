@@ -1,110 +1,4040 @@
 <!DOCTYPE html>
 <html lang="kk">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#087f62"><meta name="description" content="IZDE — Қазақстанның отандық цифрлық платформасы">
-<link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon-192.png"><title>IZDE — Қазақстан</title>
-<style>
-:root{--g:#087f62;--g2:#0aa77e;--bg:#f3f7f5;--ink:#17352d;--muted:#71847d;--line:#dce9e3;--gold:#c99a37;--red:#c83e45}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
-header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:10px 14px}.head{max-width:1100px;margin:auto;display:flex;align-items:center;gap:10px}.logo{font-size:25px;font-weight:900;color:var(--g);letter-spacing:1px}.city{font-size:11px;color:var(--muted);background:#eaf5f0;padding:5px 9px;border-radius:20px}.spacer{flex:1}.wrap{max-width:1100px;margin:auto;padding:14px}.hero{padding:22px;border-radius:19px;color:white;background:linear-gradient(120deg,#075d49,#0aa77e);margin:6px 0 13px}.hero h1{margin:0 0 6px;font-size:23px}.hero p{margin:0;font-size:13px;opacity:.92}.search{display:flex;gap:8px;margin:12px 0}.field{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);outline-color:var(--g)}.btn{border:0;border-radius:12px;padding:10px 14px;background:var(--g);color:white;font-weight:700}.btn.light{background:#e8f4ef;color:var(--g)}.btn.gold{background:var(--gold)}.btn.red{background:var(--red)}.btn.sm{padding:7px 10px;font-size:12px}
-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:12px 0 18px}nav button{min-height:66px;border:1px solid var(--line);border-radius:13px;background:white;color:var(--ink);font-size:11px;padding:7px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}nav button .em{font-size:20px}nav button.active{border:2px solid var(--g);background:#eaf6f1;color:var(--g);font-weight:800}
-.panel{display:none}.panel.active{display:block}.title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 12px}.title h2{font-size:20px;margin:0}.muted{font-size:12px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:13px;min-width:0}.card h3{margin:0 0 6px;font-size:15px}.card p{font-size:12px;color:var(--muted);margin:5px 0}.stack{display:grid;gap:9px;margin-top:10px}.item{background:white;border:1px solid var(--line);border-radius:13px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:9px}.item strong{font-size:14px}.item small{display:block;color:var(--muted);margin-top:3px}.pill{font-size:10px;border-radius:20px;padding:4px 8px;background:#e8f4ef;color:var(--g);white-space:nowrap}.pill.red{background:#fff0f0;color:var(--red)}.ad{border:1px dashed #c9a85e;background:#fffaf0;border-radius:13px;padding:11px;margin:12px 0;color:#765817;font-size:12px}.ad b{display:block;font-size:10px;letter-spacing:1px;margin-bottom:3px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.full{grid-column:1/-1}.empty{text-align:center;color:var(--muted);padding:20px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bottom{text-align:center;color:var(--muted);font-size:11px;padding:25px 0 35px}
-@media(min-width:720px){nav{grid-template-columns:repeat(8,minmax(0,1fr))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:28px}.hero h1{font-size:28px}}
-@media(max-width:390px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-template-columns:1fr}.city{display:none}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087f62">
+  <meta name="description" content="IZDE — Қазақстанға арналған отандық сауда және қызмет көрсету платформасы">
+  <meta name="application-name" content="IZDE">
+  <title>IZDE — Бір қолданба, барлық қызмет</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+
+  <style>
+    :root {
+      --green: #087f62;
+      --green-light: #0aa77e;
+      --green-dark: #075743;
+      --gold: #c9a34a;
+      --bg: #f3f7f5;
+      --surface: #ffffff;
+      --text: #18352b;
+      --muted: #71877c;
+      --border: #dce8e1;
+      --danger: #c0392b;
+      --warning: #a66b00;
+      --radius: 15px;
+      --shadow: 0 5px 20px rgba(15, 60, 42, .07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      min-height: 100vh;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-light));
+      color: white;
+      padding: 17px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 3px 12px rgba(0,0,0,.12);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      margin: 0;
+    }
+
+    .brand-subtitle {
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      margin-top: 4px;
+      color: #d5f4e9;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .header-button {
+      border: 1px solid rgba(255,255,255,.35);
+      color: white;
+      background: rgba(255,255,255,.12);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 1180px;
+      margin: auto;
+      padding: 14px;
+    }
+
+    .welcome-card {
+      background: linear-gradient(120deg, #087f62, #0aa77e);
+      color: white;
+      border-radius: 18px;
+      padding: 19px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .welcome-card h2 {
+      margin: 7px 0;
+      font-size: 23px;
+    }
+
+    .welcome-card p {
+      margin: 0;
+      color: #dcf8ed;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .location-label {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 10px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.16);
+      font-size: 11px;
+    }
+
+    .global-search {
+      width: 100%;
+      padding: 14px 15px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: white;
+      outline: none;
+      margin-bottom: 13px;
+      font-size: 14px;
+    }
+
+    .global-search:focus,
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--green-light);
+      outline: 2px solid rgba(10,167,126,.12);
+    }
+
+    .section-navigation {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .nav-button {
+      min-height: 67px;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: bold;
+      box-shadow: 0 2px 7px rgba(15,60,42,.03);
+    }
+
+    .nav-button .nav-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .nav-button.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: white;
+    }
+
+    .app-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid #e8efeb;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 15px;
+      box-shadow: var(--shadow);
+      min-height: 220px;
+    }
+
+    .app-panel.active {
+      display: block;
+    }
+
+    .panel-heading {
+      margin: 2px 0 6px;
+      font-size: 20px;
+      color: var(--text);
+    }
+
+    .panel-description {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      margin: 0 0 15px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .content-card {
+      background: #f5f9f6;
+      border: 1px solid #e8f0eb;
+      border-radius: 13px;
+      padding: 13px;
+      min-width: 0;
+    }
+
+    .content-card h4 {
+      margin: 5px 0 7px;
+      font-size: 14px;
+    }
+
+    .content-card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      margin: 5px 0;
+    }
+
+    .card-icon {
+      font-size: 25px;
+    }
+
+    .field-label {
+      display: block;
+      margin: 10px 0 4px;
+      color: #536e61;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .field {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 5px 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .primary-button,
+    .secondary-button,
+    .danger-button {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .primary-button {
+      background: var(--green);
+      color: white;
+    }
+
+    .secondary-button {
+      background: #e7f3ed;
+      color: var(--green);
+    }
+
+    .danger-button {
+      background: #ffe9e6;
+      color: var(--danger);
+    }
+
+    .full-button {
+      width: 100%;
+      margin-top: 7px;
+    }
+
+    .muted-text {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .notice {
+      background: #fff5df;
+      color: #75531a;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+      margin: 10px 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 25px 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .app-footer {
+      text-align: center;
+      padding: 22px 12px;
+      color: #81958b;
+      font-size: 11px;
+    }
+
+    @media (min-width: 650px) {
+      .section-navigation {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .content-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .app-container {
+        padding: 20px;
+      }
+    }
+
+    @media (min-width: 1000px) {
+      .section-navigation {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+      }
+
+      .content-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header><div class="head"><div class="logo">ІЗДЕ</div><span class="city">Қазақстан • Шымкент демо</span><span class="spacer"></span><button class="btn light sm" onclick="showTab('notifications')">🔔 <span id="noticeCount">0</span></button><button class="btn light sm" onclick="showTab('account')">👤</button></div></header>
-<main class="wrap">
-<section class="hero"><h1>Қазақстанның отандық цифрлық алаңы</h1><p>Тауар, қызмет, жұмыс, көлік және күнделікті қажетіңіздің бәрі бір қолданбада.</p></section>
-<div class="search"><input id="globalSearch" class="field" placeholder="Тауар, қызмет, жұмыс, көлік іздеу..." oninput="renderAll()"><button class="btn" onclick="voiceSearch(
-)">🎙️</button></div>
-<nav id="mainNav">
-<button class="active" data-tab="market" onclick="showTab('market')"><span class="em">🛍️</span>Маркет</button>
-<button data-tab="seller" onclick="showTab('seller')"><span class="em">🏪</span>Сатушы</button>
-<button data-tab="animals" onclick="showTab('animals')"><span class="em">🐄</span>Мал</button>
-<button data-tab="safety" onclick="showTab('safety')"><span class="em">🛡️</span>Өрт және қауіпсіздік</button>
-<button data-tab="vehicles" onclick="showTab('vehicles')"><span class="em">🚗</span>Көлік</button>
-<button data-tab="jobs" onclick="showTab('jobs')"><span class="em">💼</span>Жұмыс</button>
-<button data-tab="agri" onclick="showTab('agri')"><span class="em">🌾</span>Агро</button>
-<button data-tab="property" onclick="showTab('property')"><span class="em">🏠</span>Мүлік</button>
-<button data-tab="services" onclick="showTab('services')"><span class="em">🧰</span>Қызмет</button>
-<button data-tab="food" onclick="showTab('food')"><span class="em">🍲</span>Тамақ</button>
-<button data-tab="health" onclick="showTab('health')"><span class="em">➕</span>Денсаулық</button>
-<button data-tab="education" onclick="showTab('education')"><span class="em">🎓</span>Білім</button>
-<button data-tab="travel" onclick="showTab('travel')"><span class="em">🧭</span>Саяхат</button>
-<button data-tab="translate" onclick="showTab('translate')"><span class="em">🌐</span>Аударма</button>
-<button data-tab="delivery" onclick="showTab('delivery')"><span class="em">🚕</span>Такси / Жеткізу</button>
-</nav>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1 class="brand-name">IZDE</h1>
+        <div class="brand-subtitle">ОТАНДЫҚ ЦИФРЛЫҚ ПЛАТФОРМА</div>
+      </div>
 
-<section class="panel active" id="tab-market">
-<div class="title"><h2>Маркетплейс</h2><span class="muted">Қазақстан бойынша</span></div>
-<div class="ad"><b>ЖАРНАМА ОРНЫ 1 / 2</b>Отандық кәсіпкерлерге арналған жарнама.</div>
-<div class="row"><select id="categoryFilter" class="field" onchange="renderAll()"><option value="">Барлық санат</option><option>Электроника</option><option>Үйге қажет</option><option>Киім</option><option>Азық-түлік</option><option>Басқа</option></select><select id="sortFilter" class="field" onchange="renderAll()"><option value="new">Жаңалары</option><option value="cheap">Арзаннан</option><option value="expensive">Қымбаттан</option></select></div>
-<div id="productList" class="stack"></div><div class="ad"><b>ЖАРНАМА ОРНЫ 2 / 2</b>Екінші жарнама орны — әкімші басқарады.</div>
-</section>
+      <div class="header-actions">
+        <button class="header-button" id="languageButton" type="button">
+          ҚАЗ
+        </button>
+        <button class="header-button" id="accountButton" type="button">
+          Кіру
+        </button>
+      </div>
+    </div>
+  </header>
 
-<section class="panel" id="tab-seller">
-<div class="title"><h2>Сатушы кабинеті</h2><span class="pill">Демо</span></div>
-<div class="card"><h3>Жаңа тауар қосу</h3><div class="formgrid">
-<input id="pName" class="field" placeholder="Тауар атауы"><input id="pPrice" class="field" type="number" min="0" placeholder="Бағасы (₸)">
-<select id="pCategory" class="field"><option>Электроника</option><option>Үйге қажет</option><option>Киім</option><option>Азық-түлік</option><option>Басқа</option></select><input id="pStock" class="field" type="number" min="0" placeholder="Қойма саны">
-<input id="pShop" class="field full" placeholder="Дүкен / сатушы атауы"><input id="pDesc" class="field full" placeholder="Сипаттама"><button class="btn full" onclick="addProduct()">Тауарды жариялау</button></div></div>
-<div class="title"><h2>Қойма және сөре</h2></div><div id="sellerStock" class="stack"></div>
-</section>
+  <main class="app-container">
+    <section class="welcome-card">
+      <div>IZDE платформасына қош келдіңіз!</div>
+      <h2>Бір қолданба — барлық қызмет</h2>
+      <p>Қазақстандағы тауарлар, дүкендер, жұмыс, қызметтер және күнделікті қажеттіліктер бір жерде.</p>
+      <span class="location-label">Қазақстан • Шымкент пилоттық аймағы</span>
+    </section>
 
-<section class="panel" id="tab-animals"><div class="title"><h2>Мал базары</h2><button class="btn sm" onclick="quickListing('animals')">Хабарландыру қосу</button></div><div id="list-animals" class="stack"></div></section>
-<section class="panel" id="tab-safety"><div class="title"><h2>Өрт және қауіпсіздік</h2><span class="pill">IZDE FIRE GUARD</span></div><div class="grid"><div class="card"><h3>🏠 Үй қауіпсіздігі</h3><p>Газ, түтін, CO және температураны бақылау.</p><a class="btn light" href="./security.html">Жеке кабинет</a></div><div class="card"><h3>🔥 FIRE GUARD</h3><p>Датчиктер мен дабыл тарихы.</p><a class="btn" href="./fire-guard.html">Модульді ашу</a></div></div><p class="muted">Диспетчерлік кабинет тек ресми рұқсаты бар өрт сөндіру қызметкерлеріне арналған. Бұл мәзірде көрсетілмейді.</p></section>
-<section class="panel" id="tab-vehicles"><div class="title"><h2>Көлік</h2><button class="btn sm" onclick="quickListing('vehicles')">Хабарландыру қосу</button></div><div id="list-vehicles" class="stack"></div></section>
-<section class="panel" id="tab-jobs"><div class="title"><h2>Жұмыс және түйіндеме</h2><button class="btn sm" onclick="quickListing('jobs')">Вакансия қосу</button></div><div class="card"><h3>Түйіндеме жасау</h3><div class="formgrid"><input id="cvName" class="field" placeholder="Аты-жөні"><input id="cvJob" class="field" placeholder="Мамандық"><input id="cvPhone" 
-                                                                                                                                                                                                                                                      class="field full" placeholder="Телефон"><button class="btn full" onclick="saveResume()">Сақтау</button></div></div><div id="list-jobs" class="stack"></div></section>
-<section class="panel" id="tab-agri"><div class="title"><h2>Агро және ауыл шаруашылығы</h2><button class="btn sm" onclick="quickListing('agri')">Хабарландыру</button></div><div id="list-agri" class="stack"></div></section>
-<section class="panel" id="tab-property"><div class="title"><h2>Жылжымайтын мүлік</h2><button class="btn sm" onclick="quickListing('property')">Хабарландыру</button></div><div id="list-property" class="stack"></div></section>
-<section class="panel" id="tab-services"><div class="title"><h2>Қызметтер</h2><button class="btn sm" onclick="quickListing('services')">Қызмет қосу</button></div><div id="list-services" class="stack"></div></section>
-<section class="panel" id="tab-food"><div class="title"><h2>Тамақ және азық-түлік</h2><button class="btn sm" onclick="quickListing('food')">Мәзір қосу</button></div><div id="list-food" class="stack"></div></section>
-<section class="panel" id="tab-health"><div class="title"><h2>Денсаулық</h2></div><div class="grid"><div class="card"><h3>Медициналық қызмет іздеу</h3><p>Клиника, дәріхана және маман туралы ақпарат.</p><button class="btn light" onclick="quickListing('health')">Қызмет жариялау</button></div><div class="card"><h3>Маңызды ескерту</h3><p>IZDE медициналық диагноз қоймайды. Шұғыл жағдайда 103 немесе 112 нөміріне хабарласыңыз.</p></div></div><div id="list-health" class="stack"></div></section>
-<section class="panel" id="tab-education"><div class="title"><h2>Білім</h2><button class="btn sm" onclick="quickListing('education')">Курс қосу</button></div><div id="list-education" class="stack"></div></section>
-<section class="panel" id="tab-travel"><div class="title"><h2>Саяхат</h2><button class="btn sm" onclick="quickListing('travel')">Ұсыныс қосу</button></div><div id="list-travel" class="stack"></div></section>
-<section class="panel" id="tab-translate"><div class="title"><h2>15 тілдік аударма</h2></div><div class="card"><div class="formgrid"><select id="fromLang" class="field"></select><select id="toLang" class="field"></select><textarea id="translateText" class="field full" rows="4" placeholder="Аударатын мәтінді жазыңыз"></textarea><button class="btn full" onclick="translateText()">Аудару</button><textarea id="translatedText" class="field full" rows="4" placeholder="Аударма нәтижесі" readonly></textarea></div><p class="muted">Нақты автоматты аударма үшін сервердегі аударма API кілті қажет. Қазір интерфейс пен сұрау дайындығы берілген.</p></div></section>
-<section class="panel" id="tab-delivery"><div class="title"><h2>IZDE TAXI / Жеткізу</h2><span class="pill">Модуль</span></div><div class="card"><h3>Сапар / жеткізу сұранысы</h3><div class="formgrid"><input id="rideFrom" class="field" placeholder="Қай жерден"><input id="rideTo" class="field" placeholder="Қай жерге"><select id="rideType" class="field"><option>Такси</option><option>Жеткізу</option><option>Жүк тасымалы</option></select><input id="ridePhone" class="field" placeholder="Телефон"><button class="btn full" onclick="createRide()">Сұраныс жіберу</button></div><p class="muted">Бұл демо сұранысты осы құрылғыда сақтайды. Нақты жүргізушіге жіберу үшін сервер және жүргізуші модулі қосылуы керек.</p></div><div id="rideList" class="stack"></div></section>
+    <input
+      class="global-search"
+      id="globalSearch"
+      type="search"
+      placeholder="🔍 Тауар, қызмет, жұмыс немесе мекенжай іздеу..."
+      autocomplete="off"
+    >
 
-<section class="panel" id="tab-account"><div class="title"><h2>Тұтынушы кабинеті</h2></div><div class="card"><div class="formgrid"><input id="userName" class="field" placeholder="Аты-жөніңіз"><input id="userPhone" class="field" placeholder="Телефон"><button class="btn full" onclick="saveProfile()">Профильді сақтау</button></div></div><div class="grid" style="margin-top:10px"><div class="card"><h3>📦 Тапсырыстар</h3><p id="orderCount">0 тапсырыс</p></div><div class="card"><h3>❤️ Таңдаулылар</h3><p id="favCount">0 тауар</p></div></div><div class="title"><h2>Соңғы тапсырыстар</h2></div><div id="orderList" class="stack"></div></section>
-<section class="panel" id="tab-notifications"><div class="title"><h2>Хабарландырулар</h2><button class="btn sm light" onclick="clearNotices()">Тазалау</button></div><div id="noticeList" class="stack"></div></section>
-<section class="panel" id="tab-admin"><div class="title"><h2>Әкімші кабинеті</h2><span class="pill">Демо</span></div><div class="card"><p>Жарнаманың екі орнын және жарияланымдарды басқару. Бұл бет нақты серверлік әкімші авторизациясын алмастырмайды.</p><input id="adminPass" class="field" type="password" placeholder="Әкімші коды"><button class="btn" style="margin-top:8px" onclick="adminL             
-                                                                                                                                                                                                                                                                                                                                             ogin()">Кіру</button><div id="adminArea" hidden><input id="adText1" class="field" placeholder="1-жарнама мәтіні"><input id="adText2" class="field" placeholder="2-жарнама мәтіні" style="margin-top:7px"><button class="btn" onclick="saveAds()" style="margin-top:7px">Жарнаманы сақтау</button></div></div></section>
-<section class="panel" id="tab-security"><div class="title"><h2>Қолданба қауіпсіздігі</h2></div><div class="grid"><div class="card"><h3>Құпиялылық</h3><p>Жеке деректерді жария құрылғыда сақтамаңыз.</p></div><div class="card"><h3>Қорғаныс</h3><p>Нақты биометрия мен серверлік рұқсат операциялық жүйе және сервер арқылы іске қосылады.</p></div></div></section>
-<footer class="bottom">IZDE • Қазақстандық жоба • Демо нұсқа<br>Нақты төлем, серверлік база және push-хабарландырулар бөлек іске қосылады.</footer>
-</main>
+    <nav class="section-navigation" id="sectionNavigation" aria-label="IZDE бөлімдері">
+      <button class="nav-button active" data-section="home" type="button">
+        <span class="nav-icon">🏠</span><span>Басты бет</span>
+      </button>
+      <button class="nav-button" data-section="market" type="button">
+        <span class="nav-icon">🛍️</span><span>Маркет</span>
+      </button>
+      <button class="nav-button" data-section="seller" type="button">
+        <span class="nav-icon">🏪</span><span>Сатушы</span>
+      </button>
+      <button class="nav-button" data-section="animals" type="button">
+        <span class="nav-icon">🐄</span><span>Мал</span>
+      </button>
+      <button class="nav-button" data-section="safety" type="button">
+        <span class="nav-icon">🛡️</span><span>Өрт және қауіпсіздік</span>
+      </button>
+      <button class="nav-button" data-section="vehicles" type="button">
+        <span class="nav-icon">🚗</span><span>Көлік</span>
+      </button>
+      <button class="nav-button" data-section="jobs" type="button">
+        <span class="nav-icon">💼</span><span>Жұмыс</span>
+      </button>
+      <button class="nav-button" data-section="agriculture" type="button">
+        <span class="nav-icon">🌾</span><span>Агро</span>
+      </button>
+      <button class="nav-button" data-section="property" type="button">
+        <span class="nav-icon">🏠</span><span>Жылжымайтын мүлік</span>
+      </button>
+      <button class="nav-button" data-section="services" type="button">
+        <span class="nav-icon">🔧</span><span>Қызметтер</span>
+      </button>
+      <button class="nav-button" data-section="food" type="button">
+        <span class="nav-icon">🍽️</span><span>Тағам</span>
+      </button>
+      <button class="nav-button" data-section="health" type="button">
+        <span class="nav-icon">❤️</span><span>Денсаулық</span>
+      </button>
+      <button class="nav-button" data-section="education" type="button">
+        <span class="nav-icon">🎓</span><span>Білім</span>
+      </button>
+      <button class="nav-button" data-section="travel" type="button">
+        <span class="nav-icon">✈️</span><span>Саяхат</span>
+      </button>
+      <button class="nav-button" data-section="translate" type="button">
+        <span class="nav-icon">🌐</span><span>Аударма</span>
+      </button>
+    </nav>
+
+    <section class="app-panel active" id="panel-home">
+      <h2 class="panel-heading">IZDE басты беті</h2>
+      <p class="panel-description">Қазақстандық пайдаланушыларға арналған ортақ цифрлық кеңістік.</p>
+      <div class="content-grid">
+        <article class="content-card">
+          <div class="card-icon">🛍️</div>
+          <h4>Сауда</h4>
+          <p>Тауарларды іздеу және сатып алу.</p>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">🏪</div>
+          <h4>Кәсіпкер</h4>
+          <p>Дүкен, қойма және тапсырыстарды басқару.</p>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">💼</div>
+          <h4>Жұмыс</h4>
+          <p>Бос жұмыс орындары мен мамандар.</p>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">🚚</div>
+          <h4>Жеткізу</h4>
+          <p>Тапсырыстарды жеткізу қызметтері.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="app-panel" id="panel-market">
+      <h2 class="panel-heading">IZDE MARKET</h2>
+      <p class="panel-description">Қазақстандық дүкендер мен сатушылардың тауарлары.</p>
+
+      <div class="content-grid" id="marketProducts">
+        <div class="empty-state">Тауарлар жүктелуде...</div>
+      </div>
+
+      <div id="marketPagination"></div>
+    </section>
+
+    <section class="app-panel" id="panel-seller">
+      <h2 class="panel-heading">Сатушы кабинеті</h2>
+      <p class="panel-description">Тауар жариялау, қойма және дүкенді басқару.</p>
+
+      <div class="notice">
+        Сатушы деректері әзірге осы құрылғыдағы демо сақтау жүйесіне жазылады.
+      </div>
+
+      <label class="field-label" for="sellerShopName">Дүкен атауы</label>
+      <input class="field" id="sellerShopName" placeholder="Дүкен атауын енгізіңіз">
+
+      <label class="field-label" for="sellerProductName">Тауар атауы</label>
+      <input class="field" id="sellerProductName" placeholder="Тауар атауы">
+
+      <label class="field-label" for="sellerProductCategory">Санат</label>
+      <select class="field" id="sellerProductCategory">
+        <option value="electronics">Электроника</option>
+        <option value="clothing">Киім</option>
+        <option value="food">Азық-түлік</option>
+        <option value="home">Үйге арналған заттар</option>
+        <option value="other">Басқа</option>
+      </select>
+
+      <label class="field-label" for="sellerProductPrice">Бағасы (теңге)</label>
+      <input class="field" id="sellerProductPrice" type="number" min="1" placeholder="5000">
+
+      <label class="field-label" for="sellerProductQuantity">Қоймадағы саны</label>
+      <input class="field" id="sellerProductQuantity" type="number" min="0" placeholder="10">
+
+      <label class="field-label" for="sellerProductDescription">Сипаттамасы</label>
+      <textarea class="field" id="sellerProductDescription" rows="3" placeholder="Тауар туралы мәлімет"></textarea>
+
+      <button class="primary-button full-button" id="publishProductButton" type="button">
+        + Тауар жариялау
+      </button>
+
+      <h3>Менің тауарларым</h3>
+      <div id="sellerProducts"></div>
+    </section>
+
+    <section class="app-panel" id="panel-animals">
+      <h2 class="panel-heading">Мал базары</h2>
+      <p class="panel-description">Мал сату, сатып алу және шаруашылық ұсыныстары.</p>
+
+      <div class="content-grid">
+        <article class="content-card">
+          <div class="card-icon">🐄</div>
+          <h4>Ірі қара</h4>
+          <p>Сиыр, бұқа және бұзау.</p>
+          <button class="secondary-button full-button" type="button" data-category="cattle">Қарау</button>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">🐑</div>
+          <h4>Қой-ешкі</h4>
+          <p>Қой, қошқар және ешкі.</p>
+          <button class="secondary-button full-button" type="button" data-category="sheep">Қарау</button>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">🐎</div>
+          <h4>Жылқы</h4>
+          <p>Жылқы және құлын.</p>
+          <button class="secondary-button full-button" type="button" data-category="horses">Қарау</button>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">🐔</div>
+          <h4>Құс</h4>
+          <p>Тауық, үйрек және басқа құстар.</p>
+          <button class="secondary-button full-button" type="button" data-category="birds">Қарау</button>
+        </article>
+      </div>
+
+      <h3>Мал туралы хабарландыру</h3>
+      <input class="field" id="animalName" placeholder="Малдың түрі">
+      <input class="field" id="animalPrice" type="number" placeholder="Бағасы (теңге)">
+      <input class="field" id="animalLocation" placeholder="Орналасқан жері">
+      <textarea class="field" id="animalDescription" placeholder="Мал туралы сипаттама"></textarea>
+      <button class="primary-button full-button" id="publishAnimalButton" type="button">
+        Хабарландыру жариялау
+      </button>
+      <div id="animalListings"></div>
+    </section>
+
+    <section class="app-panel" id="panel-safety">
+      <h2 class="panel-heading">IZDE FIRE GUARD</h2>
+      <p class="panel-description">Үй, ғимарат және адамдар қауіпсіздігіне арналған жүйе.</p>
+
+      <div class="notice">
+        Бұл панель әзірге демонстрациялық. Нақты газ, түтін және көміртек тотығы датчиктері қосылғанға дейін қауіпсіздік көрсеткіштері нақты өлшем болып саналмайды.
+      </div>
+
+      <div class="content-grid">
+        <article class="content-card">
+          <div class="card-icon">🔥</div>
+          <h4>Өрт бақылауы</h4>
+          <p>Түтін мен температура датчиктерінің күйі.</p>
+          <strong id="fireStatus">Демо режимі</strong>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">🟡</div>
+          <h4>Газ бақылауы</h4>
+          <p>Газ датчигінің көрсеткіштері.</p>
+          <strong id="gasStatus">Датчик қосылмаған</strong>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">🌡️</div>
+          <h4>Температура</h4>
+          <p>Ішкі температураны бақылау.</p>
+          <strong id="temperatureStatus">Нақты өлшем жоқ</strong>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">📡</div>
+          <h4>Байланыс</h4>
+          <p>Wi-Fi / LTE құрылғы байланысы.</p>
+          <strong id="sensorConnectionStatus">Қосылмаған</strong>
+        </article>
+      </div>
+
+      <button class="primary-button full-button" id="openSecurityCabinetButton" type="button">
+        Жеке қауіпсіздік кабинетіне өту
+      </button>
+
+      <div id="fireGuardMessage" class="muted-text"></div>
+      <div id="fireDispatchArea"></div>
+    </section>
+
+    <section class="app-panel" id="panel-vehicles">
+      <h2 class="panel-heading">Көлік базары</h2>
+      <p class="panel-description">Жеңіл көлік, жүк көлігі және арнайы техника.</p>
+
+      <div class="content-grid">
+        <article class="content-card">
+          <div class="card-icon">🚗</div>
+          <h4>Жеңіл көлік</h4>
+          <p>Жеке автокөліктер.</p>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">🚚</div>
+          <h4>Жүк көлігі</h4>
+          <p>Жүк тасымалдау көліктері.</p>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">🚜</div>
+          <h4>Арнайы техника</h4>
+          <p>Құрылыс және ауыл шаруашылығы техникасы.</p>
+        </article>
+      </div>
+
+      <h3>Көлік хабарландыруы</h3>
+      <input class="field" id="vehicleName" placeholder="Көлік маркасы және моделі">
+      <input class="field" id="vehicleYear" type="number" placeholder="Шыққан жылы">
+      <input class="field" id="vehiclePrice" type="number" placeholder="Бағасы (теңге)">
+      <input class="field" id="vehicleLocation" placeholder="Қала">
+      <textarea class="field" id="vehicleDescription" placeholder="Көлік сипаттамасы"></textarea>
+      <button class="primary-button full-button" id="publishVehicleButton" type="button">
+        Көлік жариялау
+      </button>
+      <div id="vehicleListings"></div>
+    </section>
+
+    <section class="app-panel" id="panel-jobs">
+      <h2 class="panel-heading">IZDE JOBS</h2>
+      <p class="panel-description">Жұмыс іздеушілер мен жұмыс берушілерге арналған бөлім.</p>
+
+      <div class="content-grid">
+        <article class="content-card">
+          <div class="card-icon">👷</div>
+          <h4>Жұмыс іздеу</h4>
+          <p>Бос жұмыс орындарын қарау.</p>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">🏢</div>
+          <h4>Жұмыс беруші</h4>
+          <p>Жаңа жұмыс орнын жариялау.</p>
+        </article>
+      </div>
+
+      <input class="field" id="jobSearch" placeholder="Мамандық немесе жұмыс атауы">
+      <input class="field" id="jobCity" placeholder="Қала">
+      <div id="jobListings"></div>
+
+      <h3>Жұмыс жариялау</h3>
+      <input class="field" id="jobTitle" placeholder="Қызмет атауы">
+      <input class="field" id="jobCompany" placeholder="Компания атауы">
+      <input class="field" id="jobSalary" type="number" placeholder="Жалақы (теңге)">
+      <input class="field" id="jobLocation" placeholder="Жұмыс орны">
+      <textarea class="field" id="jobDescription" placeholder="Жұмыс сипаттамасы"></textarea>
+      <button class="primary-button full-button" id="publishJobButton" type="button">
+        Жұмыс орнын жариялау
+      </button>
+    </section>
+
+    <section class="app-panel" id="panel-agriculture">
+      <h2 class="panel-heading">IZDE AGRO</h2>
+      <p class="panel-description">Фермерлер, шаруашылықтар және ауыл шаруашылығы нарығы.</p>
+
+      <div class="content-grid">
+        <article class="content-card">
+          <div class="card-icon">🌱</div>
+          <h4>Тұқым және көшет</h4>
+          <p>Егіншілікке қажетті өнімдер.</p>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">🚜</div>
+          <h4>Ауыл техникасы</h4>
+          <p>Техника сату және жалға беру.</p>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">🌾</div>
+          <h4>Ауыл өнімі</h4>
+          <p>Дәнді дақыл және өнімдер.</p>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">🧪</div>
+          <h4>Тыңайтқыш</h4>
+          <p>Шаруашылыққа қажетті материалдар.</p>
+        </article>
+      </div>
+
+      <h3>Агро хабарландыру</h3>
+      <input class="field" id="agroName" placeholder="Өнім немесе қызмет атауы">
+      <input class="field" id="agroPrice" type="number" placeholder="Бағасы (теңге)">
+      <input class="field" id="agroLocation" placeholder="Орналасқан жері">
+      <textarea class="field" id="agroDescription" placeholder="Сипаттамасы"></textarea>
+      <button class="primary-button full-button" id="publishAgroButton" type="button">
+        Жариялау
+      </button>
+      <div id="agroListings"></div>
+    </section>
+
+    <section class="app-panel" id="panel-property">
+      <h2 class="panel-heading">Жылжымайтын мүлік</h2>
+      <p class="panel-description">Үй, пәтер, жер және коммерциялық нысандар.</p>
+
+      <div class="content-grid">
+        <article class="content-card">
+          <div class="card-icon">🏠</div>
+          <h4>Үй</h4>
+          <p>Жеке үйлерді сату және жалға беру.</p>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">🏢</div>
+          <h4>Пәтер</h4>
+          <p>Пәтерлерді сату және жалға беру.</p>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">🌳</div>
+          <h4>Жер</h4>
+          <p>Жер телімдері туралы ұсыныстар.</p>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">🏬</div>
+          <h4>Коммерциялық нысан</h4>
+          <p>Дүкен, кеңсе және ғимараттар.</p>
+        </article>
+      </div>
+
+      <h3>Мүлік жариялау</h3>
+      <input class="field" id="propertyName" placeholder="Нысан атауы">
+      <select class="field" id="propertyType">
+        <option value="house">Үй</option>
+        <option value="apartment">Пәтер</option>
+        <option value="land">Жер</option>
+        <option value="commercial">Коммерциялық нысан</option>
+      </select>
+      <input class="field" id="propertyPrice" type="number" placeholder="Бағасы (теңге)">
+      <input class="field" id="propertyLocation" placeholder="Мекенжай немесе қала">
+      <textarea class="field" id="propertyDescription" placeholder="Мүлік сипаттамасы"></textarea>
+      <button class="primary-button full-button" id="publishPropertyButton" type="button">
+        Мүлікті жариялау
+      </button>
+      <div id="propertyListings"></div>
+    </section>
+
+    <section class="app-panel" id="panel-services">
+      <h2 class="panel-heading">IZDE SERVICES</h2>
+      <p class="panel-description">Күнделікті қызметтер мен мамандар.</p>
+
+      <div class="content-grid">
+        <article class="content-card">
+          <div class="card-icon">🔧</div>
+          <h4>Жөндеу</h4>
+          <p>Тұрмыстық және техникалық жөндеу.</p>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">🧹</div>
+          <h4>Тазалық</h4>
+          <p>Үй және кеңсе тазалау.</p>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">⚡</div>
+          <h4>Электрик</h4>
+          <p>Электр жүйелеріне қызмет көрсету.</p>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">🚿</div>
+          <h4>Сантехник</h4>
+          <p>Су құбырлары және сантехника.</p>
+        </article>
+      </div>
+
+      <h3>Қызмет сұранысы</h3>
+      <input class="field" id="serviceName" placeholder="Қандай қызмет керек?">
+      <input class="field" id="serviceLocation" placeholder="Мекенжай">
+      <textarea class="field" id="serviceDescription" placeholder="Тапсырма сипаттамасы"></textarea>
+      <button class="primary-button full-button" id="createServiceRequestButton" type="button">
+        Қызмет сұрау
+      </button>
+      <div id="serviceRequests"></div>
+    </section>
+
+    <section class="app-panel" id="panel-food">
+      <h2 class="panel-heading">IZDE FOOD</h2>
+      <p class="panel-description">Мейрамхана, кафе және тағам жеткізу.</p>
+
+      <div class="content-grid">
+        <article class="content-card">
+          <div class="card-icon">🍲</div>
+          <h4>Ұлттық тағам</h4>
+          <p>Қазақтың дәстүрлі тағамдары.</p>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">🍕</div>
+          <h4>Фастфуд</h4>
+          <p>Жылдам дайындалатын тағамдар.</p>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">🥗</div>
+          <h4>Дайын ас</h4>
+          <p>Күнделікті тағамдар.</p>
+        </article>
+      </div>
+
+      <h3>Тағам іздеу</h3>
+      <input class="field" id="foodSearch" placeholder="Тағам немесе мейрамхана атауы">
+      <div id="foodListings"></div>
+
+      <h3>Мейрамхана ұсынысы</h3>
+      <input class="field" id="restaurantName" placeholder="Мейрамхана атауы">
+      <input class="field" id="restaurantLocation" placeholder="Мекенжай">
+      <button class="primary-button full-button" id="publishRestaurantButton" type="button">
+        Мейрамхананы қосу
+      </button>
+    </section>
+
+    <section class="app-panel" id="panel-health">
+      <h2 class="panel-heading">IZDE HEALTH</h2>
+      <p class="panel-description">Медициналық қызметтер мен денсаулық туралы ақпарат.</p>
+
+      <div class="notice">
+        Бұл бөлім медициналық диагноз қоймайды және жедел жәрдемді алмастырмайды.
+      </div>
+
+      <div class="content-grid">
+        <article class="content-card">
+          <div class="card-icon">🏥</div>
+          <h4>Медициналық мекемелер</h4>
+          <p>Клиника және аурухана туралы ақпарат.</p>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">👨‍⚕️</div>
+          <h4>Маман іздеу</h4>
+          <p>Дәрігерлер мен медициналық мамандар.</p>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">💊</div>
+          <h4>Дәріхана</h4>
+          <p>Дәріхана және дәрі туралы анықтама.</p>
+        </article>
+      </div>
+
+      <input class="field" id="healthSearch" placeholder="Мекеме немесе маман іздеу">
+      <div id="healthListings"></div>
+    </section>
+
+    <section class="app-panel" id="panel-education">
+      <h2 class="panel-heading">IZDE EDUCATION</h2>
+      <p class="panel-description">Оқу, курстар және білім беру қызметтері.</p>
+
+      <div class="content-grid">
+        <article class="content-card">
+          <div class="card-icon">📚</div>
+          <h4>Онлайн оқу</h4>
+          <p>Қашықтан білім алу.</p>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">🏫</div>
+          <h4>Оқу орталығы</h4>
+          <p>Оқу орталықтары мен курстар.</p>
+        </article>
+бөлікте
+<!-- =========================================
+     IZDE — 3-БӨЛІК
+     TAXI / DELIVERY / WAREHOUSE / ORDERS
+     ACCOUNT / ADMIN
+========================================= -->
+
+<!-- VEHICLES ІШІНДЕГІ TAXI МОДУЛІ -->
+<div class="sub-module" id="izdeTaxiModule">
+  <h2>🚕 IZDE TAXI</h2>
+  <p>Қазақстандық такси қызметі</p>
+
+  <div class="form-grid">
+    <label>Қай жерден
+      <input id="taxiFrom" type="text" placeholder="Мекенжайды енгізіңіз">
+    </label>
+
+    <label>Қай жерге
+      <input id="taxiTo" type="text" placeholder="Баратын жер">
+    </label>
+
+    <label>Көлік түрі
+      <select id="taxiVehicle">
+        <option value="standard">Стандарт</option>
+        <option value="comfort">Комфорт</option>
+        <option value="business">Бизнес</option>
+        <option value="minivan">Минивэн</option>
+      </select>
+    </label>
+
+    <label>Жолаушы саны
+      <select id="taxiPassengers">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+      </select>
+    </label>
+  </div>
+
+  <button type="button" class="primary-btn" id="taxiOrderBtn">
+    Такси шақыру
+  </button>
+
+  <div id="taxiOrderResult" class="result-box">
+    Такси тапсырыстары осында көрсетіледі.
+  </div>
+
+  <div class="info-card">
+    <strong>IZDE TAXI</strong>
+    <p>Ақ, қою жасыл және алтын түсті фирмалық дизайн.</p>
+    <p>Жүргізушілерді тіркеу және тапсырыстарды басқару.</p>
+  </div>
+</div>
+
+<!-- SERVICES ІШІНДЕГІ DELIVERY МОДУЛІ -->
+<div class="sub-module" id="izdeDeliveryModule">
+  <h2>📦 IZDE DELIVERY</h2>
+  <p>Тауар, азық-түлік және құжат жеткізу</p>
+
+  <div class="form-grid">
+    <label>Жіберуші мекенжайы
+      <input id="deliveryFrom" type="text" placeholder="Алу мекенжайы">
+    </label>
+
+    <label>Алушы мекенжайы
+      <input id="deliveryTo" type="text" placeholder="Жеткізу мекенжайы">
+    </label>
+
+    <label>Жеткізу түрі
+      <select id="deliveryType">
+        <option value="document">Құжат</option>
+        <option value="small">Шағын сәлемдеме</option>
+        <option value="product">Тауар</option>
+        <option value="food">Азық-түлік</option>
+        <option value="large">Ірі жүк</option>
+      </select>
+    </label>
+
+    <label>Тапсырыс беруші телефон
+      <input id="deliveryPhone" type="tel" placeholder="+7">
+    </label>
+  </div>
+
+  <button type="button" class="primary-btn" id="deliveryOrderBtn">
+    Жеткізуге тапсырыс беру
+  </button>
+
+  <div id="deliveryOrderResult" class="result-box">
+    Жеткізу тапсырыстары осында көрсетіледі.
+  </div>
+
+  <div class="info-card">
+    <strong>Жеткізу жүйесі</strong>
+    <p>Курьер, дүкен және тапсырыс беруші арасындағы байланыс.</p>
+    <p>Постаматтар мен нақты уақыттағы бақылау кейін серверге қосылады.</p>
+  </div>
+</div>
+
+<!-- SELLER ІШІНДЕГІ ҚОЙМА ЖҮЙЕСІ -->
+<div class="sub-module" id="izdeWarehouseModule">
+  <h2>🏬 Сатушы қоймасы</h2>
+  <p>Қоймадағы және дүкен сөресіндегі тауар есебі</p>
+
+  <div class="form-grid">
+    <label>Тауар атауы
+      <input id="warehouseProductName" type="text" placeholder="Тауар атауы">
+    </label>
+
+    <label>Қоймадағы саны
+      <input id="warehouseStock" type="number" min="0" placeholder="0">
+    </label>
+
+    <label>Сөредегі саны
+      <input id="warehouseShelf" type="number" min="0" placeholder="0">
+    </label>
+
+    <label>Ескерту шегі
+      <input id="warehouseMinimum" type="number" min="0" value="5">
+    </label>
+  </div>
+
+  <button type="button" class="primary-btn" id="warehouseSaveBtn">
+    Қоймаға енгізу
+  </button>
+
+  <div id="warehouseList" class="result-box">
+    Қойма тізімі бос.
+  </div>
+
+  <div class="info-card">
+    <strong>Қалдықты бақылау</strong>
+    <p>Тауар азайғанда немесе таусылғанда ескерту көрсетіледі.</p>
+    <p>Қойма мен дүкен сөресінің қалдығы бөлек есептеледі.</p>
+  </div>
+</div>
+
+<!-- ТАПСЫРЫСТАРДЫ БАСҚАРУ -->
+<div class="sub-module" id="izdeOrdersModule">
+  <h2>🧾 Менің тапсырыстарым</h2>
+
+  <div class="order-tabs">
+    <button type="button" class="secondary-btn" data-order-filter="all">
+      Барлығы
+    </button>
+    <button type="button" class="secondary-btn" data-order-filter="active">
+      Белсенді
+    </button>
+    <button type="button" class="secondary-btn" data-order-filter="completed">
+      Аяқталған
+    </button>
+    <button type="button" class="secondary-btn" data-order-filter="cancelled">
+      Бас тартылған
+    </button>
+  </div>
+
+  <div id="izdeOrdersList" class="result-box">
+    Әзірге тапсырыс жоқ.
+  </div>
+</div>
+
+<!-- ЖЕКЕ КАБИНЕТ -->
+<div class="sub-module" id="izdeAccountModule">
+  <h2>👤 Жеке кабинет</h2>
+
+  <div class="info-card">
+    <strong>Пайдаланушы ақпараты</strong>
+    <p id="accountStatus">Демо пайдаланушы</p>
+  </div>
+
+  <div class="form-grid">
+    <label>Аты-жөні
+      <input id="accountName" type="text" placeholder="Аты-жөніңіз">
+    </label>
+
+    <label>Телефон
+      <input id="accountPhone" type="tel" placeholder="+7">
+    </label>
+
+    <label>Қала
+      <input id="accountCity" type="text" value="Шымкент">
+    </label>
+
+    <label>Тіл
+      <select id="accountLanguage">
+        <option value="kk">Қазақша</option>
+        <option value="ru">Русский</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+  </div>
+
+  <button type="button" class="primary-btn" id="accountSaveBtn">
+    Ақпаратты сақтау
+  </button>
+
+  <div class="account-menu">
+    <button type="button" class="secondary-btn" id="openMyOrders">
+      Менің тапсырыстарым
+    </button>
+    <button type="button" class="secondary-btn" id="openMyProducts">
+      Менің тауарларым
+    </button>
+    <button type="button" class="secondary-btn" id="openMyWarehouse">
+      Менің қоймам
+    </button>
+  </div>
+</div>
+
+<!-- ӘКІМШІ КАБИНЕТІ -->
+<div class="sub-module" id="izdeAdminModule">
+  <h2>🔐 IZDE әкімші кабинеті</h2>
+
+  <div class="warning-card">
+    <strong>ДЕМО РЕЖИМІ</strong>
+    <p>Бұл кабинет әзірге осы құрылғыдағы жергілікті деректерді көрсетеді.</p>
+    <p>Нақты әкімші құқықтары серверлік авторизациямен қорғалуы керек.</p>
+  </div>
+
+  <div class="admin-stats">
+    <div class="stat-card">
+      <span>Тауарлар</span>
+      <strong id="adminProductCount">0</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Тапсырыстар</span>
+      <strong id="adminOrderCount">0</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Қойма жазбалары</span>
+      <strong id="adminWarehouseCount">0</strong>
+    </div>
+  </div>
+
+  <h3>Жарнама басқару</h3>
+  <p>Басты бетте ең көбі екі жарнама орнын қарастыру.</p>
+
+  <div class="form-grid">
+    <label>Жарнама атауы
+      <input id="adminAdTitle" type="text" placeholder="Жарнама атауы">
+    </label>
+
+    <label>Жарнама мәтіні
+      <input id="adminAdText" type="text" placeholder="Қысқаша сипаттама">
+    </label>
+  </div>
+
+  <button type="button" class="primary-btn" id="adminAddAdBtn">
+    Жарнама қосу
+  </button>
+
+  <div id="adminAdsList" class="result-box">
+    Жарнамалар жоқ.
+  </div>
+
+  <h3>Жүйе ақпараты</h3>
+  <div id="adminSystemInfo" class="result-box">
+    IZDE жергілікті демо жүйесі.
+  </div>
+</div>
+
+<!-- 3-БӨЛІКТІҢ СТИЛЬДЕРІ -->
+<style>
+.sub-module {
+  margin: 22px 0;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #dce9e3;
+  border-radius: 18px;
+}
+
+.sub-module h2 {
+  color: #087f62;
+  margin-top: 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-grid input,
+.form-grid select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #cbded4;
+  border-radius: 10px;
+  background: #f8fbf9;
+  font: inherit;
+}
+
+.primary-btn,
+.secondary-btn {
+  border: 0;
+  border-radius: 11px;
+  padding: 12px 16px;
+  margin: 5px 4px 5px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-btn {
+  background: #087f62;
+  color: white;
+}
+
+.secondary-btn {
+  background: #e8f3ed;
+  color: #075b46;
+}
+
+.result-box,
+.info-card,
+.warning-card,
+.stat-card {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f2f8f4;
+  border: 1px solid #dce9e3;
+  overflow-wrap: anywhere;
+}
+
+.warning-card {
+  background: #fff8e8;
+  border-color: #f0dfb4;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-card strong {
+  font-size: 22px;
+  color: #087f62;
+}
+
+.account-menu,
+.order-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+@media (max-width: 520px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+ <article class="content-card">
+          <div class="card-icon">🧑‍🏫</div>
+          <h4>Репетитор</h4>
+          <p>Жеке сабақ беретін мамандар.</p>
+        </article>
+      </div>
+
+      <h3>Оқу ұсынысы</h3>
+      <input class="field" id="courseName" placeholder="Курс немесе сабақ атауы">
+      <input class="field" id="coursePrice" type="number" placeholder="Бағасы (теңге)">
+      <input class="field" id="courseTeacher" placeholder="Оқытушы немесе орталық">
+      <textarea class="field" id="courseDescription" placeholder="Курс сипаттамасы"></textarea>
+      <button class="primary-button full-button" id="publishCourseButton" type="button">
+        Курсты жариялау
+      </button>
+      <div id="courseListings"></div>
+    </section>
+
+    <section class="app-panel" id="panel-travel">
+      <h2 class="panel-heading">IZDE TRAVEL</h2>
+      <p class="panel-description">Саяхат, қонақүй және туристік қызметтер.</p>
+
+      <div class="content-grid">
+        <article class="content-card">
+          <div class="card-icon">✈️</div>
+          <h4>Әуе билеттері</h4>
+          <p>Бағыттар мен билет іздеу.</p>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">🏨</div>
+          <h4>Қонақүй</h4>
+          <p>Қонақүй және демалыс орындары.</p>
+        </article>
+        <article class="content-card">
+          <div class="card-icon">🗺️</div>
+          <h4>Бағыттар</h4>
+          <p>Қазақстан қалалары мен көрікті жерлері.</p>
+        </article>
+      </div>
+
+      <h3>Саяхат іздеу</h3>
+      <input class="field" id="travelFrom" placeholder="Қай қаладан?">
+      <input class="field" id="travelTo" placeholder="Қай қалаға?">
+      <input class="field" id="travelDate" type="date">
+      <button class="primary-button full-button" id="searchTravelButton" type="button">
+        Саяхат іздеу
+      </button>
+      <div id="travelResults"></div>
+    </section>
+
+    <section class="app-panel" id="panel-translate">
+      <h2 class="panel-heading">IZDE TRANSLATE</h2>
+      <p class="panel-description">15 тілге арналған ортақ аударма жүйесі.</p>
+
+      <label class="field-label" for="translateFrom">Қай тілден</label>
+      <select class="field" id="translateFrom">
+        <option value="kk">Қазақша</option>
+        <option value="en">English</option>
+        <option value="zh">中文</option>
+        <option value="es">Español</option>
+        <option value="ru">Русский</option>
+        <option value="ar">العربية</option>
+        <option value="fr">Français</option>
+        <option value="hi">हिन्दी</option>
+        <option value="pt">Português</option>
+        <option value="de">Deutsch</option>
+        <option value="ja">日本語</option>
+        <option value="tr">Türkçe</option>
+        <option value="ko">한국어</option>
+        <option value="id">Bahasa Indonesia</option>
+        <option value="uz">O‘zbekcha</option>
+      </select>
+
+      <label class="field-label" for="translateTo">Қай тілге</label>
+      <select class="field" id="translateTo">
+        <option value="ru">Русский</option>
+        <option value="kk">Қазақша</option>
+        <option value="en">English</option>
+        <option value="zh">中文</option>
+        <option value="es">Español</option>
+        <option value="ar">العربية</option>
+        <option value="fr">Français</option>
+        <option value="hi">हिन्दी</option>
+        <option value="pt">Português</option>
+        <option value="de">Deutsch</option>
+        <option value="ja">日本語</option>
+        <option value="tr">Türkçe</option>
+        <option value="ko">한국어</option>
+        <option value="id">Bahasa Indonesia</option>
+        <option value="uz">O‘zbekcha</option>
+      </select>
+
+      <label class="field-label" for="translateInput">Аударылатын мәтін</label>
+      <textarea class="field" id="translateInput" rows="5" placeholder="Мәтінді енгізіңіз..."></textarea>
+
+      <button class="primary-button full-button" id="translateButton" type="button">
+        Аудару
+      </button>
+
+      <label class="field-label" for="translateOutput">Аударма нәтижесі</label>
+      <textarea class="field" id="translateOutput" rows="5" readonly placeholder="Нәтиже осы жерде көрсетіледі"></textarea>
+
+      <div class="notice">
+        Нақты автоматты аударма қызметі келесі модульде қосылады. Тілдерді таңдау интерфейсі дайын.
+      </div>
+    </section>
+
+    <!-
 <script>
-const DB={products:'izde_products_v3',listings:'izde_listings_v3',orders:'izde_orders_v3',notices:'izde_notices_v3',profile:'izde_profile_v3',rides:'izde_rides_v3',favs:'izde_favs_v3',ads:'izde_ads_v3'};
-const $=id=>document.getElementById(id), get=(k,d=[])=>{try{return JSON.parse(localStorage.getItem(DB[k])||JSON.stringify(d))}catch(e){return d}}, put=(k,v)=>localStorage.setItem(DB[k],JSON.stringify(v));
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), money=n=>Number(n||0).toLocaleString('kk-KZ')+' ₸';
-function notice(message){let a=get('notices');a.unshift({message,time:new Date().toLocaleString('kk-KZ')});put('notices',a);$('noticeCount').textContent=a.length}
-function showTab(t){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id==='tab-'+t));document.querySelectorAll('#mainNav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));if(t==='account')renderAccount();if(t==='notifications')renderNotices();scrollTo({top:0,behavior:'smooth'})}
-function addProduct(){let name=$('pName').value.trim(),price=+$('pPrice').value,stock=Math.max(0,+$('pStock').value||0);if(!name||price<=0)return alert('Тауар атауы мен бағасын енгізіңіз.');let a=get('products');a.unshift({id:Date.now(),name,price,stock,shelf:stock,category:$('pCategory').value,shop:$('pShop').value||'Жеке сатушы',desc:$('pDesc').value});put('products',a);notice('Жаңа тауар: '+name);['pName','pPrice','pStock','pShop','pDesc'].forEach(x=>$(x).value='');renderAll();alert('Тауар демо каталогқа қосылды.')}
-function renderProducts(){let q=$('globalSearch').value.toLowerCase(),cat=$('categoryFilter').value,sort=$('sortFilter').value,a=get('products').filter(p=>(!cat||p.category===cat)&&(!q||(p.name+' '+p.shop+' '+p.desc).toLowerCase().includes(q)));if(sort==='cheap')a.sort((x,y)=>x.price-y.price);if(sort==='expensive')a.sort((x,y)=>y.price-x.price);$('productList').innerHTML=a.length?a.map(p=>`<div class="item"><div><strong>${esc(p.name)}</strong><small>${esc(p.category)} • ${esc(p.shop)} • Сөре: ${p.shelf??p.stock}</small><b>${money(p.price)}</b></div><div class="stack"><button class="btn sm" onclick="orderProduct(${p.id})">Тапсырыс</button><button class="btn sm light" onclick="toggleFav(${p.id})">♡</button></div></div>`).join(''):'<div class="empty">Әзірге тауар жоқ.</div>'}
-function renderStock(){$('sellerStock').innerHTML=get('products').map(p=>`<div class="item"><div><strong>${esc(p.name)}</strong><small>Қойма: ${p.stock} • Сөре: ${p.shelf??p.stock}</small></div><div><button class="btn sm light" onclick="changeStock(${p.id},'shelf',-1)">Сөре −</button> <button class="btn sm light" onclick="changeStock(${p.id},'shelf',1)">Сөре +</button><button class="btn sm light" onclick="changeStock(${p.id},'stock',-1)">Қойма −</button></div></div>`).join('')||'<div class="empty">Қойма бос.</div>'}
-function changeStock(id,f,d){let a=get('products'),p=a.find(x=>x.id===id);if(!p)return;p[f]=Math.max(0,(+p[f]||0)+d);put('products',a);if(p[f]===0)notice(p.name+' — '+(f==='shelf'?'сөреде':'қоймада')+' таусылды.');renderAll()}
-function orderProduct(id){let p=get('products').find(x=>x.id===id);if(!p)return;if((p.shelf??p.stock)<=0)return alert('Тауар сөреде таусылған.');let a=get('orders');a.unshift({name:p.name,price:p.price,time:new Date().toLocaleString('kk-KZ'),status:'Қабылданды'});put('orders',a);changeStock(id,'shelf',-1);notice('Тапсырыс: '+p.name);renderAccount();alert('Демо тапсырыс сақталды. Нақты сатушыға жіберу үшін сервер керек.')}
-function toggleFav(id){let a=get('favs');put('favs',a.includes(id)?a.filter(x=>x!==id):[...a,id]);renderAccount()}
-const TYPES={animals:'Мал',vehicles:'Көлік',jobs:'Жұмыс',agri:'Агро',property:'Жылжымайтын мүлік',services:'Қызмет',food:'Тамақ',h
-             ealth:'Денсаулық',education:'Білім',travel:'Саяхат'};
-function quickListing(t){let title=prompt(TYPES[t]+' бөліміндегі жарияланым атауы:');if(!title)return;let detail=prompt('Бағасы немесе мәлімет:')||'',a=get('listings');a.unshift({type:t,title,detail,time:new Date().toLocaleString('kk-KZ')});put('listings',a);notice('Жарияланым қосылды: '+title);renderListings();showTab(t)}
-function renderListings(){Object.keys(TYPES).forEach(t=>{let el=$('list-'+t);if(!el)return;let q=$('globalSearch').value.toLowerCase(),a=get('listings').filter(x=>x.type===t&&(!q||(x.title+' '+x.detail).toLowerCase().includes(q)));el.innerHTML=a.map(x=>`<div class="item"><div><strong>${esc(x.title)}</strong><small>${esc(x.detail)} • ${esc(x.time)}</small></div><span class="pill">Жарияланды</span></div>`).join('')||'<div class="empty">Әзірге жарияланым жоқ.</div>'})}
-function saveResume(){if(!$('cvName').value.trim()||!$('cvJob').value.trim())return alert('Аты-жөні мен мамандығын енгізіңіз.');let a=get('resumes');a.unshift({name:$('cvName').value,job:$('cvJob').value,phone:$('cvPhone').value});put('resumes',a);notice('Түйіндеме сақталды.');alert('Түйіндеме осы құрылғыда сақталды.')}
-function saveProfile(){put('profile',{name:$('userName').value,phone:$('userPhone').value});alert('Профиль сақталды.')}
-function renderAccount(){let p=get('profile',{}),o=get('orders');$('userName').value=p.name||'';$('userPhone').value=p.phone||'';$('orderCount').textContent=o.length+' тапсырыс';$('favCount').textContent=get('favs').length+' тауар';$('orderList').innerHTML=o.map(x=>`<div class="item"><div><strong>${esc(x.name)}</strong><small>${esc(x.time)} • ${esc(x.status)}</small></div><b>${money(x.price)}</b></div>`).join('')||'<div class="empty">Тапсырыс жоқ.</div>'}
-function renderNotices(){$('noticeList').innerHTML=get('notices').map(x=>`<div class="item"><div>${esc(x.message)}<small>${esc(x.time)}</small></div></div>`).join('')||'<div class="empty">Хабарландыру жоқ.</div>'}
-function clearNotices(){put('notices',[]);renderNotices();$('noticeCount').textContent='0'}
-function createRide(){let from=$('rideFrom').value.trim(),to=$('rideTo').value.trim();if(!from||!to)return alert('Қай жерден және қай жерге екенін енгізіңіз.');let a=get('rides');a.unshift({from,to,type:$('rideType').value,phone:$('ridePhone').value,time:new Date().toLocaleString('kk-KZ')});put('rides',a);notice('Такси / жеткізу сұранысы сақталды.');renderRides();alert('Демо сұраныс сақталды. Нақты жүргізушіге жіберу үшін сервер қажет.')}
-function renderRides(){$('rideList').innerHTML=get('rides').map(x=>`<div class="item"><div><strong>${esc(x.type)}: ${esc(x.from)} → ${esc(x.to)}</strong><small>${esc(x.time)}</small></div></div>`).join('')||'<div class="empty">Сұраныс жоқ.</div>'}
-function voiceSearch(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return alert('Бұл браузерде дауыспен іздеу жоқ.');let r=new SR();r.lang='kk-KZ';r.onresult=e=>{$('globalSearch').value=e.results[0][0].transcript;renderAll()};r.start()}
-function translateText(){let text=$('translateText').value.trim();if(!text)return alert('Мәтін енгізіңіз.');fetch((window.IZDE_API_BASE||'')+'/api/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,from:$('fromLang').value,to:$('toLang').value})}).then(r=>r.json()).then(d=>$('translatedText').value=d.translation||d.text||'').catch(()=>$('translatedText').value='Аударма API серверге қосылмаған.')}
-function adminLogin(){if($('adminPass').value==='IZDE2026'){$('adminArea').hidden=false;alert('Демо режим. Өндірісте серверлік авторизация қажет.')}else alert('Код қате.')}
-function saveAds(){put('ads',{one:$('adText1').value,two:$('adText2').value});alert('Жарнама мәтіндері сақталды.')}
-function renderAll(){renderProducts();renderStock();renderListings();renderRides()}
-function init(){const L=[['kk','Қазақша'],['en','English'],['zh','中文'],['es','Español'],['ru','Русский'],['ar','العربية'],['fr','Français'],['hi','हिन्दी'],['pt','Português'],['de','Deutsch'],['ja','日本語'],['tr','Türkçe'],['ko','한국어'],['id','Indonesia'],['uz','O‘zbekcha']];L.forEach(x=>{$('fromLang').add(new Option(x[1],x[0]));$('toLang').add(new Option(x[1],x[0]))});$('fromLang').value='kk';$('toLang').value='ru';$('noticeCount').textContent=get('notices').length;let ad=get('ads',{});if(ad.one)$('adText1').value=ad.one;if(ad.two)$('adText2').value=ad.two;renderAll();renderAccount();renderNotices();if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
-document.addEventListener('DOMContentLoaded',init);
+/* =========================================
+   IZDE CORE — 4-БӨЛІК
+   LOCAL DATA + MODULE CONNECTIONS
+========================================= */
+
+(function () {
+  "use strict";
+
+  const IZDE = {
+    keys: {
+      taxi: "izde_taxi_orders_v2",
+      delivery: "izde_delivery_orders_v1",
+      warehouse: "izde_warehouse_v1",
+      orders: "izde_orders_v1",
+      account: "izde_account_v1",
+      ads: "izde_ads_v1",
+      products: "izde_products_v1"
+    },
+
+    read(key, fallback = []) {
+      try {
+        const value = localStorage.getItem(key);
+        return value === null ? fallback : JSON.parse(value);
+      } catch (error) {
+        console.error("IZDE storage read:", error);
+        return fallback;
+      }
+    },
+
+    write(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch (error) {
+        console.error("IZDE storage write:", error);
+        alert("Жадқа сақтау мүмкін болмады. Телефон жадын тексеріңіз.");
+        return false;
+      }
+    },
+
+    id(prefix) {
+      return prefix + "_" + Date.now() + "_" +
+        Math.random().toString(36).slice(2, 8);
+    },
+
+    escape(value) {
+      return String(value ?? "").replace(/[&<>"']/g, function (char) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        }[char];
+      });
+    },
+
+    text(id) {
+      const element = document.getElementById(id);
+      return element ? element.value.trim() : "";
+    },
+
+    setText(id, value) {
+      const element = document.getElementById(id);
+      if (element) element.textContent = value;
+    }
+  };
+
+  /* -------------------------------------
+     БІРІККЕН ТАПСЫРЫС ЖҮЙЕСІ
+  ------------------------------------- */
+
+  function getOrders() {
+    return IZDE.read(IZDE.keys.orders, []);
+  }
+
+  function addOrder(order) {
+    const orders = getOrders();
+    orders.unshift({
+      id: IZDE.id("ORDER"),
+      createdAt: new Date().toISOString(),
+      status: "active",
+      ...order
+    });
+
+    if (!IZDE.write(IZDE.keys.orders, orders)) return false;
+
+    renderOrders();
+    renderAdmin();
+    return true;
+  }
+
+  function renderOrders(filter = "all") {
+    const container = document.getElementById("izdeOrdersList");
+    if (!container) return;
+
+    const orders = getOrders().filter(function (order) {
+      return filter === "all" || order.status === filter;
+    });
+
+    if (!orders.length) {
+      container.textContent = "Бұл санатта тапсырыс жоқ.";
+      return;
+    }
+
+    container.innerHTML = orders.map(function (order) {
+      return `
+        <div class="info-card">
+          <strong>${IZDE.escape(order.type)}</strong>
+          <p>${IZDE.escape(order.description)}</p>
+          <small>${IZDE.escape(order.id)}</small>
+          <p>Күйі: ${IZDE.escape(order.status)}</p>
+          <button type="button"
+            class="secondary-btn"
+            data-complete-order="${IZDE.escape(order.id)}">
+            Аяқталды деп белгілеу
+          </button>
+          <button type="button"
+            class="secondary-btn"
+            data-cancel-order="${IZDE.escape(order.id)}">
+            Бас тарту
+          </button>
+        </div>
+      `;
+    }).join("");
+  }
+
+  document.addEventListener("click", function (event) {
+    const completeButton = event.target.closest("[data-complete-order]");
+    const cancelButton = event.target.closest("[data-cancel-order]");
+    const filterButton = event.target.closest("[data-order-filter]");
+
+    if (filterButton) {
+      renderOrders(filterButton.dataset.orderFilter);
+    }
+
+    if (completeButton || cancelButton) {
+      const id = completeButton
+        ? completeButton.dataset.completeOrder
+        : cancelButton.dataset.cancelOrder;
+
+      const orders = getOrders();
+      const order = orders.find(item => item.id === id);
+
+      if (!order) return;
+
+      order.status = completeButton ? "completed" : "cancelled";
+
+      if (IZDE.write(IZDE.keys.orders, orders)) {
+        renderOrders();
+        renderAdmin();
+      }
+    }
+  });
+
+  /* -------------------------------------
+     TAXI
+  ------------------------------------- */
+
+  function renderTaxi() {
+    const container = document.getElementById("taxiOrderResult");
+    if (!container) return;
+
+    const orders = IZDE.read(IZDE.keys.taxi, []);
+
+    container.innerHTML = orders.length
+      ? orders.map(order => `
+        <div class="info-card">
+          <strong>🚕 ${IZDE.escape(order.vehicle)}</strong>
+          <p>${IZDE.escape(order.from)} → ${IZDE.escape(order.to)}</p>
+          <p>Жолаушы: ${IZDE.escape(order.passengers)}</p>
+          <small>${IZDE.escape(order.status)}</small>
+        </div>
+      `).join("")
+      : "Әзірге такси тапсырысы жоқ.";
+  }
+
+  document.getElementById("taxiOrderBtn")?.addEventListener("click", function () {
+    const from = IZDE.text("taxiFrom");
+    const to = IZDE.text("taxiTo");
+
+    if (!from || !to) {
+      alert("Бастапқы және баратын мекенжайды енгізіңіз.");
+      return;
+    }
+
+    const order = {
+      id: IZDE.id("TAXI"),
+      from,
+      to,
+      vehicle: IZDE.text("taxiVehicle"),
+      passengers: IZDE.text("taxiPassengers"),
+      status: "Жүргізуші күтілуде",
+      createdAt: new Date().toISOString()
+    };
+
+    const list = IZDE.read(IZDE.keys.taxi, []);
+    list.unshift(order);
+
+    if (!IZDE.write(IZDE.keys.taxi, list)) return;
+
+    addOrder({
+      type: "Такси",
+      description: from + " → " + to
+    });
+
+    renderTaxi();
+    alert("Такси тапсырысы демо тізіміне қосылды.");
+  });
+
+  /* -------------------------------------
+     DELIVERY
+  ------------------------------------- */
+
+  function renderDelivery() {
+    const container = document.getElementById("deliveryOrderResult");
+    if (!container) return;
+
+    const orders = IZDE.read(IZDE.keys.delivery, []);
+
+    container.innerHTML = orders.length
+      ? orders.map(order => `
+        <div class="info-card">
+          <strong>📦 ${IZDE.escape(order.type)}</strong>
+          <p>${IZDE.escape(order.from)} → ${IZDE.escape(order.to)}</p>
+          <p>${IZDE.escape(order.phone)}</p>
+          <small>${IZDE.escape(order.status)}</small>
+        </div>
+      `).join("")
+      : "Әзірге жеткізу тапсырысы жоқ.";
+  }
+
+  document.getElementById("deliveryOrderBtn")?.addEventListener("click", function () {
+    const from = IZDE.text("deliveryFrom");
+    const to = IZDE.text("deliveryTo");
+    const phone = IZDE.text("deliveryPhone");
+
+    if (!from || !to || !phone) {
+      alert("Мекенжайлар мен телефон нөмірін толтырыңыз.");
+      return;
+    }
+
+    const order = {
+      id: IZDE.id("DELIVERY"),
+      from,
+      to,
+      phone,
+      type: IZDE.text("deliveryType"),
+      status: "Курьер күтілуде",
+      createdAt: new Date().toISOString()
+    };
+
+    const list = IZDE.read(IZDE.keys.delivery, []);
+    list.unshift(order);
+
+    if (!IZDE.write(IZDE.keys.delivery, list)) return;
+
+    addOrder({
+      type: "Жеткізу",
+      description: from + " → " + to
+    });
+
+    renderDelivery();
+    alert("Жеткізу тапсырысы демо тізіміне қосылды.");
+  });
+
+  /* -------------------------------------
+     WAREHOUSE
+  ------------------------------------- */
+
+  function renderWarehouse() {
+    const container = document.getElementById("warehouseList");
+    if (!container) return;
+
+    const products = IZDE.read(IZDE.keys.warehouse, []);
+
+    if (!products.length) {
+      container.textContent = "Қойма тізімі бос.";
+      return;
+    }
+
+    container.innerHTML = products.map(product => {
+      const total = Number(product.stock) + Number(product.shelf);
+      const low = total <= Number(product.minimum);
+
+      return `
+        <div class="info-card">
+          <strong>${IZDE.escape(product.name)}</strong>
+          <p>Қоймада: ${IZDE.escape(product.stock)}</p>
+          <p>Сөреде: ${IZDE.escape(product.shelf)}</p>
+          <p>Жалпы: ${total}</p>
+          <p>${low ? "⚠️ Қалдық аз немесе таусылған" : "Қалыпты қалдық"}</p>
+          <button type="button"
+            class="secondary-btn"
+            data-delete-warehouse="${IZDE.escape(product.id)}">
+            Жазбаны өшіру
+          </button>
+        </div>
+      `;
+    }).join("");
+  }
+
+  document.getElementById("warehouseSaveBtn")?.addEventListener("click", function () {
+    const name = IZDE.text("warehouseProductName");
+    const stock = Number(IZDE.text("warehouseStock"));
+    const shelf = Number(IZDE.text("warehouseShelf"));
+    const minimum = Number(IZDE.text("warehouseMinimum"));
+
+    if (!name || !Number.isFinite(stock) || !Number.isFinite(shelf) ||
+        !Number.isFinite(minimum) || stock < 0 || shelf < 0 || minimum < 0) {
+      alert("Тауар атауы мен дұрыс сан мәндерін енгізіңіз.");
+      return;
+    }
+
+    const products = IZDE.read(IZDE.keys.warehouse, []);
+    const existing = products.find(
+      product => product.name.toLowerCase() === name.toLowerCase()
+    );
+
+    if (existing) {
+      existing.stock = stock;
+      existing.shelf = shelf;
+      existing.minimum = minimum;
+    } else {
+      products.unshift({
+        id: IZDE.id("STOCK"),
+        name,
+        stock,
+        shelf,
+        minimum
+      });
+    }
+
+    if (!IZDE.write(IZDE.keys.warehouse, products)) return;
+
+    renderWarehouse();
+    renderAdmin();
+    alert("Қойма мәліметі сақталды.");
+  });
+
+  document.addEventListener("click", function (event) {
+    const button = event.target.closest("[data-delete-warehouse]");
+    if (!button) return;
+
+    const id = button.dataset.deleteWarehouse;
+    const products = IZDE.read(IZDE.keys.warehouse, [])
+      .filter(product => product.id !== id);
+
+    if (IZDE.write(IZDE.keys.warehouse, products)) {
+      renderWarehouse();
+      renderAdmin();
+    }
+  });
+
+  /* -------------------------------------
+     ACCOUNT
+  ------------------------------------- */
+
+  function renderAccount() {
+    const account = IZDE.read(IZDE.keys.account, {});
+
+    ["accountName", "accountPhone", "accountCity", "accountLanguage"]
+      .forEach(function (id) {
+        const element = document.getElementById(id);
+        if (element && account[id] !== undefined) {
+          element.value = account[id];
+        }
+      });
+
+    IZDE.setText(
+      "accountStatus",
+      account.accountName
+        ? "Профиль: " + account.accountName
+        : "Демо пайдаланушы"
+    );
+  }
+
+  document.getElementById("accountSaveBtn")?.addEventListener("click", function () {
+    const account = {
+      accountName: IZDE.text("accountName"),
+      accountPhone: IZDE.text("accountPhone"),
+      accountCity: IZDE.text("accountCity"),
+      accountLanguage: IZDE.text("accountLanguage")
+    };
+
+    if (!account.accountName) {
+      alert("Аты-жөніңізді енгізіңіз.");
+      return;
+    }
+
+    if (IZDE.write(IZDE.keys.account, account)) {
+      renderAccount();
+      alert("Профиль осы құрылғыда сақталды.");
+    }
+  });
+
+  document.getElementById("openMyOrders")?.addEventListener("click", function () {
+    renderOrders("all");
+    document.getElementById("izdeOrdersModule")
+      ?.scrollIntoView({ behavior: "smooth" });
+  });
+
+  document.getElementById("openMyProducts")?.addEventListener("click", function () {
+    document.getElementById("sellerProducts")
+      ?.scrollIntoView({ behavior: "smooth" });
+  });
+
+  document.getElementById("openMyWarehouse")?.addEventListener("click", function () {
+    document.getElementById("izdeWarehouseModule")
+      ?.scrollIntoView({ behavior: "smooth" });
+  });
+
+  /* -------------------------------------
+     ADMIN DEMO
+  ------------------------------------- */
+
+  function renderAdmin() {
+    const products = IZDE.read(IZDE.keys.products, []);
+    const orders = getOrders();
+    const warehouse = IZDE.read(IZDE.keys.warehouse, []);
+    const ads = IZDE.read(IZDE.keys.ads, []);
+
+    IZDE.setText("adminProductCount", products.length);
+    IZDE.setText("adminOrderCount", orders.length);
+    IZDE.setText("adminWarehouseCount", warehouse.length);
+
+    IZDE.setText(
+      "adminSystemInfo",
+      "Жергілікті демо жүйесі. Серверге қосылмаған."
+    );
+
+    const container = document.getElementById("adminAdsList");
+    if (!container) return;
+
+    container.innerHTML = ads.length
+      ? ads.map(ad => `
+        <div class="info-card">
+          <strong>${IZDE.escape(ad.title)}</strong>
+          <p>${IZDE.escape(ad.text)}</p>
+        </div>
+      `).join("")
+      : "Жарнамалар жоқ.";
+  }
+
+  document.getElementById("adminAddAdBtn")?.addEventListener("click", function () {
+    const title = IZDE.text("adminAdTitle");
+    const text = IZDE.text("adminAdText");
+
+    if (!title || !text) {
+      alert("Жарнама атауы мен мәтінін енгізіңіз.");
+      return;
+    }
+
+    const ads = IZDE.read(IZDE.keys.ads, []);
+
+    if (ads.length >= 2) {
+      alert("Демо нұсқада ең көбі екі жарнама орналастырылады.");
+      return;
+    }
+
+    ads.push({
+      id: IZDE.id("AD"),
+      title,
+      text,
+      createdAt: new Date().toISOString()
+    });
+
+    if (IZDE.write(IZDE.keys.ads, ads)) {
+      renderAdmin();
+      alert("Жарнама сақталды.");
+    }
+  });
+
+  /* -------------------------------------
+     БАСТАПҚЫ ЖҮКТЕУ
+  ------------------------------------- */
+
+  function init() {
+    renderTaxi();
+    renderDelivery();
+    renderWarehouse();
+    renderOrders();
+    renderAccount();
+    renderAdmin();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+
+})();
 </script>
-</body></html>
+- Келесі
+<!-- =========================================
+     IZDE MARKET — 5-БӨЛІК
+     PRODUCT MARKETPLACE
+========================================= -->
+
+<section class="sub-module" id="izdeMarketCore">
+  <h2>🛍️ IZDE MARKET</h2>
+  <p>Қазақстандық тауарлар мен қызметтер нарығы</p>
+
+  <div class="form-grid">
+    <label>Тауар атауын іздеу
+      <input id="izdeMarketSearch" type="search"
+        placeholder="Мысалы: телефон, киім, азық-түлік">
+    </label>
+
+    <label>Санат
+      <select id="izdeMarketCategory">
+        <option value="all">Барлық санат</option>
+        <option value="electronics">Электроника</option>
+        <option value="clothes">Киім</option>
+        <option value="food">Азық-түлік</option>
+        <option value="home">Үй және тұрмыс</option>
+        <option value="auto">Автотауарлар</option>
+        <option value="other">Басқа</option>
+      </select>
+    </label>
+  </div>
+
+  <div id="izdeMarketResults" class="result-box">
+    Тауарлар жүктелуде...
+  </div>
+</section>
+
+<section class="sub-module" id="izdeProductManager">
+  <h2>📦 Сатушы — тауар жариялау</h2>
+
+  <div class="form-grid">
+    <label>Тауар атауы
+      <input id="izdeNewProductName" type="text"
+        placeholder="Тауар атауы">
+    </label>
+
+    <label>Санат
+      <select id="izdeNewProductCategory">
+        <option value="electronics">Электроника</option>
+        <option value="clothes">Киім</option>
+        <option value="food">Азық-түлік</option>
+        <option value="home">Үй және тұрмыс</option>
+        <option value="auto">Автотауарлар</option>
+        <option value="other">Басқа</option>
+      </select>
+    </label>
+
+    <label>Бағасы (₸)
+      <input id="izdeNewProductPrice" type="number"
+        min="0" placeholder="10000">
+    </label>
+
+    <label>Саны
+      <input id="izdeNewProductQuantity" type="number"
+        min="0" placeholder="10">
+    </label>
+
+    <label>Дүкен атауы
+      <input id="izdeNewProductShop" type="text"
+        placeholder="Дүкен атауы">
+    </label>
+  </div>
+
+  <label>Сипаттамасы
+    <textarea id="izdeNewProductDescription"
+      placeholder="Тауар туралы ақпарат"></textarea>
+  </label>
+
+  <button type="button" class="primary-btn"
+    id="izdePublishProductBtn">
+    Тауарды жариялау
+  </button>
+
+  <div id="izdeSellerProductResults" class="result-box">
+    Сіздің тауарларыңыз осында көрсетіледі.
+  </div>
+</section>
+
+<section class="sub-module" id="izdeStockAlerts">
+  <h2>🔔 Қойма және сөре ескертулері</h2>
+  <div id="izdeStockAlertList" class="result-box">
+    Қазір ескерту жоқ.
+  </div>
+</section>
+
+<style>
+#izdeMarketCore,
+#izdeProductManager,
+#izdeStockAlerts {
+  scroll-margin-top: 90px;
+}
+
+#izdeProductManager textarea {
+  width: 100%;
+  min-height: 90px;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #cbded4;
+  border-radius: 10px;
+  background: #f8fbf9;
+  font: inherit;
+}
+
+.izde-product-card {
+  border: 1px solid #dce9e3;
+  background: #fff;
+  border-radius: 13px;
+  padding: 14px;
+  margin: 10px 0;
+}
+
+.izde-product-card h3 {
+  color: #087f62;
+  margin: 0 0 8px;
+}
+
+.izde-product-price {
+  font-size: 19px;
+  font-weight: 800;
+  color: #087f62;
+}
+
+.izde-stock-warning {
+  color: #a34d00;
+  font-weight: 700;
+}
+
+.izde-stock-empty {
+  color: #bd2424;
+  font-weight: 700;
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  const PRODUCT_KEY = "izde_products_v1";
+  const WAREHOUSE_KEY = "izde_warehouse_v1";
+
+  function readProducts() {
+    try {
+      const value = JSON.parse(
+        localStorage.getItem(PRODUCT_KEY) || "[]"
+      );
+      return Array.isArray(value) ? value : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function saveProducts(products) {
+    try {
+      localStorage.setItem(PRODUCT_KEY, JSON.stringify(products));
+      return true;
+    } catch (error) {
+      alert("Тауарды сақтау мүмкін болмады.");
+      return false;
+    }
+  }
+
+  function safe(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+  }
+
+  function formatPrice(value) {
+    return Number(value || 0).toLocaleString("kk-KZ") + " ₸";
+  }
+
+  function renderMarket() {
+    const container = document.getElementById("izdeMarketResults");
+    if (!container) return;
+
+    const search = (
+      document.getElementById("izdeMarketSearch")?.value || ""
+    ).trim().toLowerCase();
+
+    const category =
+      document.getElementById("izdeMarketCategory")?.value || "all";
+
+    const products = readProducts().filter(product => {
+      const matchesSearch =
+        (product.name || "").toLowerCase().includes(search) ||
+        (product.shop || "").toLowerCase().includes(search) ||
+        (product.description || "").toLowerCase().includes(search);
+
+      const matchesCategory =
+        category === "all" || product.category === category;
+
+      return matchesSearch && matchesCategory;
+    });
+
+    if (!products.length) {
+      container.textContent = "Сәйкес тауар табылмады.";
+      return;
+    }
+
+    container.innerHTML = products.map(product => {
+      const quantity = Number(product.quantity || 0);
+
+      return `
+        <article class="izde-product-card">
+          <h3>${safe(product.name)}</h3>
+          <div class="izde-product-price">
+            ${formatPrice(product.price)}
+          </div>
+          <p>Дүкен: ${safe(product.shop || "Жеке сатушы")}</p>
+          <p>${safe(product.description || "Сипаттама жоқ")}</p>
+          <p>Қолжетімді саны: ${quantity}</p>
+          ${
+            quantity > 0
+              ? `<button type="button"
+                  class="primary-btn"
+                  data-buy-product="${safe(product.id)}">
+                  Тапсырыс беру
+                </button>`
+              : `<p class="izde-stock-empty">Тауар таусылған</p>`
+          }
+        </article>
+      `;
+    }).join("");
+  }
+
+  function renderSellerProducts() {
+    const container =
+      document.getElementById("izdeSellerProductResults");
+
+    if (!container) return;
+
+    const products = readProducts();
+
+    if (!products.length) {
+      container.textContent = "Әзірге жарияланған тауар жоқ.";
+      return;
+    }
+
+    container.innerHTML = products.map(product => `
+      <article class="izde-product-card">
+        <h3>${safe(product.name)}</h3>
+        <p class="izde-product-price">${formatPrice(product.price)}</p>
+        <p>Қалдығы: ${Number(product.quantity || 0)}</p>
+        <p>Дүкен: ${safe(product.shop || "Жеке сатушы")}</p>
+        <button type="button"
+          class="secondary-btn"
+          data-delete-product="${safe(product.id)}">
+          Тауарды өшіру
+        </button>
+      </article>
+    `).join("");
+  }
+
+  function renderStockAlerts() {
+    const container = document.getElementById("izdeStockAlertList");
+    if (!container) return;
+
+    let warehouse = [];
+
+    try {
+      warehouse = JSON.parse(
+        localStorage.getItem(WAREHOUSE_KEY) || "[]"
+      );
+    } catch (error) {
+      warehouse = [];
+    }
+
+    const productAlerts = readProducts()
+      .filter(product => Number(product.quantity || 0) <= 0)
+      .map(product => ({
+        name: product.name,
+        message: "Тауар сатылымда таусылған."
+      }));
+
+    const warehouseAlerts = warehouse
+      .filter(product => {
+        const total =
+          Number(product.stock || 0) +
+          Number(product.shelf || 0);
+
+        return total <= Number(product.minimum || 0);
+      })
+      .map(product => ({
+        name: product.name,
+        message: "Қоймадағы және сөредегі қалдық аз."
+      }));
+
+    const alerts = [...productAlerts, ...warehouseAlerts];
+
+    if (!alerts.length) {
+      container.textContent = "Қазір ескерту жоқ.";
+      return;
+    }
+
+    container.innerHTML = alerts.map(alert => `
+      <div class="info-card">
+        <strong class="izde-stock-warning">
+          ⚠️ ${safe(alert.name)}
+        </strong>
+        <p>${safe(alert.message)}</p>
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("izdePublishProductBtn")
+    ?.addEventListener("click", function () {
+      const name = document.getElementById(
+        "izdeNewProductName").value.trim();
+
+      const category = document.getElementById(
+        "izdeNewProductCategory").value;
+
+      const price = Number(document.getElementById(
+        "izdeNewProductPrice").value);
+
+      const quantity = Number(document.getElementById(
+        "izdeNewProductQuantity").value);
+
+      const shop = document.getElementById(
+        "izdeNewProductShop").value.trim();
+
+      const description = document.getElementById(
+        "izdeNewProductDescription").value.trim();
+
+      if (!name || !shop ||
+          !Number.isFinite(price) || price <= 0 ||
+бөлікте
+<!-- =========================================
+ IZDE — 6-БӨЛІК
+ OTHER MARKETPLACE MODULES
+========================================= -->
+
+<section class="sub-module" id="izdeOtherListings">
+  <h2>📋 IZDE — Барлық жарияланымдар</h2>
+  <p>Басқа бөлімдерде жарияланған ұсыныстарды іздеу</p>
+
+  <div class="form-grid">
+    <label>Іздеу
+      <input id="izdeOtherSearch" type="search"
+        placeholder="Атауын немесе мекенжайын енгізіңіз">
+    </label>
+
+    <label>Бөлім
+      <select id="izdeOtherFilter">
+        <option value="all">Барлығы</option>
+        <option value="animals">Жануарлар</option>
+        <option value="agriculture">Ауыл шаруашылығы</option>
+        <option value="property">Жылжымайтын мүлік</option>
+        <option value="jobs">Жұмыс</option>
+        <option value="services">Қызметтер</option>
+        <option value="food">Тағам</option>
+        <option value="health">Денсаулық</option>
+        <option value="education">Білім</option>
+        <option value="travel">Саяхат</option>
+      </select>
+    </label>
+  </div>
+
+  <div id="izdeOtherResults" class="result-box">
+    Жарияланымдар осында көрсетіледі.
+  </div>
+</section>
+
+<style>
+.izde-listing-card {
+  background: #fff;
+  border: 1px solid #dce9e3;
+  border-radius: 14px;
+  padding: 14px;
+  margin: 12px 0;
+}
+
+.izde-listing-card h3 {
+  margin: 0 0 8px;
+  color: #087f62;
+}
+
+.izde-listing-card .listing-price {
+  font-weight: 800;
+  color: #087f62;
+}
+
+.izde-listing-card button {
+  margin-top: 8px;
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  const KEY = "izde_other_listings_v1";
+
+  const MODULES = {
+    animals: {
+      title: "Жануарлар",
+      name: "animalName",
+      description: "animalDescription",
+      price: "animalPrice",
+      location: "animalLocation"
+    },
+    agriculture: {
+      title: "Ауыл шаруашылығы",
+      name: "agroName",
+      description: "agroDescription",
+      price: "agroPrice",
+      location: "agroLocation"
+    },
+    property: {
+      title: "Жылжымайтын мүлік",
+      name: "propertyTitle",
+      description: "propertyDescription",
+      price: "propertyPrice",
+      location: "propertyLocation"
+    },
+    jobs: {
+      title: "Жұмыс",
+      name: "jobTitle",
+      description: "jobDescription",
+      price: "jobSalary",
+      location: "jobLocation"
+    },
+    services: {
+      title: "Қызметтер",
+      name: "serviceTitle",
+      description: "serviceDescription",
+      price: "servicePrice",
+      location: "serviceLocation"
+    },
+    food: {
+      title: "Тағам",
+      name: "foodName",
+      description: "foodDescription",
+      price: "foodPrice",
+      location: "foodLocation"
+    },
+    health: {
+      title: "Денсаулық",
+      name: "healthName",
+      description: "healthDescription",
+      price: "healthPrice",
+      location: "healthLocation"
+    },
+    education: {
+      title: "Білім",
+      name: "courseTitle",
+      description: "courseDescription",
+      price: "coursePrice",
+      location: "courseLocation"
+    },
+    travel: {
+      title: "Саяхат",
+      name: "travelTitle",
+      description: "travelDescription",
+      price: "travelPrice",
+      location: "travelLocation"
+    }
+  };
+
+  function get(id) {
+    const el = document.getElementById(id);
+    return el ? el.value.trim() : "";
+  }
+
+  function safe(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+  }
+
+  function read() {
+    try {
+      const data = JSON.parse(localStorage.getItem(KEY) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function save(data) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(data));
+      return true;
+    } catch (error) {
+      alert("Жарияланымды сақтау мүмкін болмады.");
+      return false;
+    }
+  }
+
+  function publish(module) {
+    const config = MODULES[module];
+    if (!config) return;
+
+    const name = get(config.name);
+    const description = get(config.description);
+    const priceValue = get(config.price);
+    const location = get(config.location);
+
+    if (!name || !description || !location) {
+      alert("Атауын, сипаттамасын және мекенжайын толтырыңыз.");
+      return;
+    }
+
+    let price = null;
+
+    if (priceValue !== "") {
+      price = Number(priceValue);
+
+      if (!Number.isFinite(price) || price < 0) {
+        alert("Баға мәнін дұрыс енгізіңіз.");
+        return;
+      }
+    }
+
+    const listings = read();
+
+    listings.unshift({
+      id: "LISTING_" + Date.now() + "_" +
+        Math.random().toString(36).slice(2, 6),
+      module,
+      moduleTitle: config.title,
+      name,
+      description,
+      location,
+      price,
+      createdAt: new Date().toISOString(),
+      status: "active"
+    });
+
+    if (!save(listings)) return;
+
+    render();
+
+    alert(config.title + " жарияланымы сақталды.");
+  }
+
+  function render() {
+    const container = document.getElementById("izdeOtherResults");
+    if (!container) return;
+
+    const search = get("izdeOtherSearch").toLowerCase();
+    const filter = get("izdeOtherFilter") || "all";
+
+    const listings = read().filter(item => {
+      const matchesFilter =
+        filter === "all" || item.module === filter;
+
+      const searchable = [
+        item.name,
+        item.description,
+        item.location,
+        item.moduleTitle
+      ].join(" ").toLowerCase();
+
+      return matchesFilter && searchable.includes(search);
+    });
+
+    if (!listings.length) {
+      container.textContent = "Сәйкес жарияланым табылмады.";
+      return;
+    }
+
+    container.innerHTML = listings.map(item => `
+      <article class="izde-listing-card">
+        <h3>${safe(item.name)}</h3>
+        <p>${safe(item.moduleTitle)}</p>
+        <p>${safe(item.description)}</p>
+        <p>📍 ${safe(item.location)}</p>
+        ${
+          item.price !== null
+            ? `<p class="listing-price">
+                ${Number(item.price).toLocaleString("kk-KZ")} ₸
+              </p>`
+            : ""
+        }
+        <button type="button"
+          class="primary-btn"
+          data-listing-contact="${safe(item.id)}">
+          Байланысу
+        </button>
+        <button type="button"
+          class="secondary-btn"
+          data-listing-delete="${safe(item.id)}">
+          Өшіру
+        </button>
+      </article>
+    `).join("");
+  }
+
+  Object.entries(MODULES).forEach(([module, config]) => {
+    const possibleButtons = {
+      animals: "publishAnimalBtn",
+      agriculture: "publishAgroBtn",
+      property: "publishPropertyBtn",
+      jobs: "publishJobBtn",
+      services: "publishServiceBtn",
+      food: "publishFoodBtn",
+      health: "publishHealthBtn",
+      education: "publishCourseBtn",
+      travel: "publishTravelBtn"
+    };
+
+    const button = document.getElementById(possibleButtons[module]);
+
+    if (button) {
+      button.addEventListener("click", () => publish(module));
+    }
+  });
+
+  document.getElementById("izdeOtherSearch")
+    ?.addEventListener("input", render);
+
+  document.getElementById("izdeOtherFilter")
+    ?.addEventListener("change", render);
+
+  document.addEventListener("click", function (event) {
+    const deleteButton = event.target.closest(
+      "[data-listing-delete]"
+    );
+
+    if (deleteButton) {
+      const id = deleteButton.dataset.listingDelete;
+
+      if (!confirm("Жарияланымды өшіресіз бе?")) return;
+
+      const listings = read().filter(item => item.id !== id);
+
+      if (save(listings)) render();
+    }
+
+    const contactButton = event.target.closest(
+      "[data-listing-contact]"
+    );
+
+    if (contactButton) {
+      const item = read().find(
+        listing => listing.id === contactButton.dataset.listingContact
+      );
+
+      if (!item) return;
+
+      alert(
+        "Жарияланым: " + item.name +
+        "\nБайланысу үшін сатушының нақты байланыс ақпараты қажет."
+      );
+    }
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", render);
+  } else {
+    render();
+  }
+
+  window.IZDEOtherListingsRefresh = render;
+
+})();
+</script>
+   !Number.isInteger(quantity) || quantity < 0) {
+бөлікте
+<!-- =========================================
+ IZDE — 7-БӨЛІК
+ 15 LANGUAGE SYSTEM
+========================================= -->
+
+<section class="sub-module" id="izdeLanguageSettings">
+  <h2>🌐 IZDE — Тіл баптаулары</h2>
+  <p>Қолданбаның негізгі тілін таңдаңыз.</p>
+
+  <label for="izdeGlobalLanguage">Интерфейс тілі</label>
+  <select id="izdeGlobalLanguage">
+    <option value="kk">Қазақша</option>
+    <option value="en">English</option>
+    <option value="zh">中文</option>
+    <option value="es">Español</option>
+    <option value="ru">Русский</option>
+    <option value="ar">العربية</option>
+    <option value="fr">Français</option>
+    <option value="hi">हिन्दी</option>
+    <option value="pt">Português</option>
+    <option value="de">Deutsch</option>
+    <option value="ja">日本語</option>
+    <option value="tr">Türkçe</option>
+    <option value="ko">한국어</option>
+    <option value="id">Bahasa Indonesia</option>
+    <option value="uz">O‘zbekcha</option>
+  </select>
+
+  <button type="button" class="primary-btn"
+    id="izdeApplyLanguage">
+    Тілді қолдану
+  </button>
+
+  <div id="izdeLanguageStatus" class="result-box">
+    Қазіргі тіл: Қазақша
+  </div>
+</section>
+
+<style>
+#izdeLanguageSettings select {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #cbded4;
+  border-radius: 10px;
+  background: #f8fbf9;
+  font: inherit;
+}
+
+[dir="rtl"] {
+  text-align: right;
+}
+
+[dir="rtl"] input,
+[dir="rtl"] textarea,
+[dir="rtl"] select {
+  text-align: right;
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  const LANGUAGE_KEY = "izde_global_language_v1";
+
+  const languageNames = {
+    kk: "Қазақша",
+    en: "English",
+    zh: "中文",
+    es: "Español",
+    ru: "Русский",
+    ar: "العربية",
+    fr: "Français",
+    hi: "हिन्दी",
+    pt: "Português",
+    de: "Deutsch",
+    ja: "日本語",
+    tr: "Türkçe",
+    ko: "한국어",
+    id: "Bahasa Indonesia",
+    uz: "O‘zbekcha"
+  };
+
+  /*
+   * Негізгі интерфейс сөздігі.
+   * Жаңа мәтіндерді осы объектіге қосуға болады.
+   */
+
+  const dictionary = {
+    kk: {
+      home: "Басты бет",
+      market: "Нарық",
+      seller: "Сатушы",
+      animals: "Жануарлар",
+      safety: "Қауіпсіздік",
+      vehicles: "Көлік",
+      jobs: "Жұмыс",
+      agriculture: "Ауыл шаруашылығы",
+      property: "Жылжымайтын мүлік",
+      services: "Қызметтер",
+      food: "Тағам",
+      health: "Денсаулық",
+      education: "Білім",
+      travel: "Саяхат",
+      translate: "Аударма",
+      search: "Іздеу",
+      publish: "Жариялау",
+      save: "Сақтау",
+      cancel: "Бас тарту",
+      orders: "Тапсырыстар",
+      account: "Жеке кабинет",
+      price: "Бағасы",
+      location: "Мекенжай",
+      description: "Сипаттамасы",
+      language: "Тіл",
+      noResults: "Нәтиже табылмады"
+    },
+
+    en: {
+      home: "Home",
+      market: "Marketplace",
+      seller: "Seller",
+      animals: "Animals",
+      safety: "Safety",
+      vehicles: "Vehicles",
+      jobs: "Jobs",
+      agriculture: "Agriculture",
+      property: "Real Estate",
+      services: "Services",
+      food: "Food",
+      health: "Health",
+      education: "Education",
+      travel: "Travel",
+      translate: "Translation",
+      search: "Search",
+      publish: "Publish",
+      save: "Save",
+      cancel: "Cancel",
+      orders: "Orders",
+      account: "My Account",
+      price: "Price",
+      location: "Location",
+      description: "Description",
+      language: "Language",
+      noResults: "No results found"
+    },
+
+    zh: {
+      home: "首页",
+      market: "市场",
+      seller: "卖家",
+      animals: "动物",
+      safety: "安全",
+      vehicles: "车辆",
+      jobs: "工作",
+      agriculture: "农业",
+      property: "房地产",
+      services: "服务",
+      food: "食品",
+      health: "健康",
+      education: "教育",
+      travel: "旅行",
+      translate: "翻译",
+      search: "搜索",
+      publish: "发布",
+      save: "保存",
+      cancel: "取消",
+      orders: "订单",
+      account: "个人中心",
+      price: "价格",
+      location: "地址",
+      description: "描述",
+      language: "语言",
+      noResults: "未找到结果"
+    },
+
+    es: {
+      home: "Inicio",
+      market: "Mercado",
+      seller: "Vendedor",
+      animals: "Animales",
+      safety: "Seguridad",
+      vehicles: "Vehículos",
+      jobs: "Empleos",
+      agriculture: "Agricultura",
+      property: "Inmuebles",
+      services: "Servicios",
+      food: "Comida",
+      health: "Salud",
+      education: "Educación",
+      travel: "Viajes",
+      translate: "Traducción",
+      search: "Buscar",
+      publish: "Publicar",
+      save: "Guardar",
+      cancel: "Cancelar",
+      orders: "Pedidos",
+      account: "Mi cuenta",
+      price: "Precio",
+      location: "Ubicación",
+      description: "Descripción",
+      language: "Idioma",
+      noResults: "No se encontraron resultados"
+    },
+
+    ru: {
+      home: "Главная",
+      market: "Маркет",
+      seller: "Продавец",
+      animals: "Животные",
+      safety: "Безопасность",
+      vehicles: "Транспорт",
+      jobs: "Работа",
+      agriculture: "Сельское хозяйство",
+      property: "Недвижимость",
+      services: "Услуги",
+      food: "Еда",
+      health: "Здоровье",
+      education: "Образование",
+      travel: "Путешествия",
+      translate: "Перевод",
+      search: "Поиск",
+      publish: "Опубликовать",
+      save: "Сохранить",
+      cancel: "Отмена",
+      orders: "Заказы",
+      account: "Личный кабинет",
+      price: "Цена",
+      location: "Адрес",
+      description: "Описание",
+      language: "Язык",
+      noResults: "Ничего не найдено"
+    },
+
+    ar: {
+      home: "الرئيسية",
+      market: "السوق",
+      seller: "البائع",
+      animals: "الحيوانات",
+      safety: "السلامة",
+      vehicles: "المركبات",
+      jobs: "الوظائف",
+      agriculture: "الزراعة",
+      property: "العقارات",
+      services: "الخدمات",
+      food: "الطعام",
+      health: "الصحة",
+      education: "التعليم",
+      travel: "السفر",
+      translate: "الترجمة",
+      search: "بحث",
+      publish: "نشر",
+      save: "حفظ",
+      cancel: "إلغاء",
+      orders: "الطلبات",
+      account: "حسابي",
+      price: "السعر",
+      location: "الموقع",
+      description: "الوصف",
+      language: "اللغة",
+      noResults: "لم يتم العثور على نتائج"
+    },
+
+    fr: {
+      home: "Accueil",
+      market: "Marché",
+      seller: "Vendeur",
+      animals: "Animaux",
+      safety: "Sécurité",
+      vehicles: "Véhicules",
+      jobs: "Emplois",
+      agriculture: "Agriculture",
+      property: "Immobilier",
+      services: "Services",
+      food: "Alimentation",
+      health: "Santé",
+      education: "Éducation",
+      travel: "Voyage",
+      translate: "Traduction",
+      search: "Rechercher",
+      publish: "Publier",
+      save: "Enregistrer",
+      cancel: "Annuler",
+      orders: "Commandes",
+      account: "Mon compte",
+      price: "Prix",
+      location: "Adresse",
+      description: "Description",
+      language: "Langue",
+      noResults: "Aucun résultat"
+    },
+
+    hi: {
+      home: "होम",
+      market: "बाज़ार",
+      seller: "विक्रेता",
+      animals: "जानवर",
+      safety: "सुरक्षा",
+      vehicles: "वाहन",
+      jobs: "नौकरियाँ",
+      agriculture: "कृषि",
+      property: "अचल संपत्ति",
+      services: "सेवाएँ",
+      food: "भोजन",
+      health: "स्वास्थ्य",
+      education: "शिक्षा",
+      travel: "यात्रा",
+      translate: "अनुवाद",
+      search: "खोजें",
+      publish: "प्रकाशित करें",
+      save: "सहेजें",
+      cancel: "रद्द करें",
+      orders: "ऑर्डर",
+      account: "मेरा खाता",
+      price: "कीमत",
+      location: "स्थान",
+      description: "विवरण",
+      language: "भाषा",
+      noResults: "कोई परिणाम नहीं मिला"
+    },
+
+    pt: {
+      home: "Início",
+      market: "Mercado",
+      seller: "Vendedor",
+      animals: "Animais",
+      safety: "Segurança",
+      vehicles: "Veículos",
+      jobs: "Empregos",
+      agriculture: "Agricultura",
+      property: "Imóveis",
+      services: "Serviços",
+      food: "Comida",
+      health: "Saúde",
+      education: "Educação",
+      travel: "Viagem",
+      translate: "Tradução",
+      search: "Pesquisar",
+      publish: "Publicar",
+      save: "Salvar",
+      cancel: "Cancelar",
+      orders: "Pedidos",
+      account: "Minha conta",
+      price: "Preço",
+      location: "Localização",
+      description: "Descrição",
+      language: "Idioma",
+      noResults: "Nenhum resultado encontrado"
+    },
+
+    de: {
+      home: "Startseite",
+      market: "Marktplatz",
+      seller: "Verkäufer",
+      animals: "Tiere",
+      safety: "Sicherheit",
+      vehicles: "Fahrzeuge",
+      jobs: "Jobs",
+      agriculture: "Landwirtschaft",
+      property: "Immobilien",
+      services: "Dienstleistungen",
+      food: "Lebensmittel",
+      health: "Gesundheit",
+      education: "Bildung",
+      travel: "Reisen",
+      translate: "Übersetzung",
+      search: "Suchen",
+      publish: "Veröffentlichen",
+      save: "Speichern",
+      cancel: "Abbrechen",
+      orders: "Bestellungen",
+      account: "Mein Konto",
+      price: "Preis",
+      location: "Standort",
+      description: "Beschreibung",
+      language: "Sprache",
+      noResults: "Keine Ergebnisse gefunden"
+    },
+
+    ja: {
+      home: "ホーム",
+      market: "マーケット",
+      seller: "販売者",
+      animals: "動物",
+      safety: "安全",
+      vehicles: "車両",
+      jobs: "仕事",
+      agriculture: "農業",
+      property: "不動産",
+      services: "サービス",
+      food: "食品",
+      health: "健康",
+      education: "教育",
+      travel: "旅行",
+      translate: "翻訳",
+      search: "検索",
+      publish: "公開",
+      save: "保存",
+      cancel: "キャンセル",
+      orders: "注文",
+      account: "アカウント",
+      price: "価格",
+      location: "住所",
+      description: "説明",
+      language: "言語",
+      noResults: "結果が見つかりません"
+    },
+
+    tr: {
+      home: "Ana sayfa",
+      market: "Pazar",
+      seller: "Satıcı",
+      animals: "Hayvanlar",
+      safety: "Güvenlik",
+      vehicles: "Araçlar",
+      jobs: "İş",
+      agriculture: "Tarım",
+      property: "Gayrimenkul",
+      services: "Hizmetler",
+      food: "Yiyecek",
+      health: "Sağlık",
+      education: "Eğitim",
+      travel: "Seyahat",
+      translate: "Çeviri",
+      search: "Ara",
+      publish: "Yayınla",
+      save: "Kaydet",
+      cancel: "İptal",
+      orders: "Siparişler",
+      account: "Hesabım",
+      price: "Fiyat",
+      location: "Konum",
+      description: "Açıklama",
+      language: "Dil",
+      noResults: "Sonuç bulunamadı"
+    },
+
+    ko: {
+      home: "홈",
+      market: "마켓",
+      seller: "판매자",
+      animals: "동물",
+      safety: "안전",
+      vehicles: "차량",
+      jobs: "일자리",
+      agriculture: "농업",
+      property: "부동산",
+      services: "서비스",
+      food: "음식",
+      health: "건강",
+      education: "교육",
+      travel: "여행",
+      translate: "번역",
+      search: "검색",
+      publish: "게시",
+      save: "저장",
+      cancel: "취소",
+      orders: "주문",
+      account: "내 계정",
+      price: "가격",
+      location: "위치",
+      description: "설명",
+      language: "언어",
+      noResults: "결과가 없습니다"
+    },
+
+    id: {
+      home: "Beranda",
+      market: "Pasar",
+      seller: "Penjual",
+      animals: "Hewan",
+      safety: "Keamanan",
+      vehicles: "Kendaraan",
+      jobs: "Pekerjaan",
+      agriculture: "Pertanian",
+      property: "Properti",
+      services: "Layanan",
+      food: "Makanan",
+      health: "Kesehatan",
+      education: "Pendidikan",
+      travel: "Perjalanan",
+      translate: "Terjemahan",
+      search: "Cari",
+      publish: "Terbitkan",
+      save: "Simpan",
+      cancel: "Batal",
+      orders: "Pesanan",
+      account: "Akun saya",
+      price: "Harga",
+      location: "Lokasi",
+      description: "Deskripsi",
+      language: "Bahasa",
+      noResults: "Hasil tidak ditemukan"
+    },
+
+    uz: {
+      home: "Bosh sahifa",
+      market: "Bozor",
+      seller: "Sotuvchi",
+      animals: "Hayvonlar",
+      safety: "Xavfsizlik",
+      vehicles: "Transport",
+      jobs: "Ish",
+      agriculture: "Qishloq xo‘jaligi",
+      property: "Ko‘chmas mulk",
+      services: "Xizmatlar",
+      food: "Oziq-ovqat",
+      health: "Sog‘liq",
+      education: "Ta’lim",
+      travel: "Sayohat",
+      translate: "Tarjima",
+      search: "Qidirish",
+      publish: "E’lon qilish",
+      save: "Saqlash",
+      cancel: "Bekor qilish",
+      orders: "Buyurtmalar",
+      account: "Shaxsiy kabinet",
+      price: "Narx",
+      location: "Manzil",
+      description: "Tavsif",
+      language: "Til",
+      noResults: "Natija topilmadi"
+    }
+  };
+
+  function getLanguage() {
+    try {
+      return localStorage.getItem(LANGUAGE_KEY) || "kk";
+    } catch (error) {
+      return "kk";
+    }
+  }
+
+  function applyLanguage(language) {
+    if (!dictionary[language]) language = "kk";
+
+    try {
+      localStorage.setItem(LANGUAGE_KEY, language);
+    } catch (error) {
+      console.warn("Тілді сақтау мүмкін болмады.");
+    }
+
+    document.documentElement.lang = language;
+    document.documentElement.dir =
+      language === "ar" ? "rtl" : "ltr";
+
+    /*
+     * data-i18n атрибуты бар элементтер аударылады.
+     * HTML құрылымы мен батырма оқиғалары сақталады.
+     */
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+      const key = element.dataset.i18n;
+      const translated = dictionary[language][key];
+
+      if (translated) {
+        element.textContent = translated;
+      }
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]")
+      .forEach(element => {
+        const key = element.dataset.i18nPlaceholder;
+        const translated = dictionary[language][key];
+
+        if (translated) {
+          element.placeholder = translated;
+        }
+      });
+
+    const selector = document.getElementById("izdeGlobalLanguage");
+    if (selector) selector.value = language;
+
+    const status = document.getElementById("izdeLanguageStatus");
+    if (status) {
+      status.textContent =
+        "Қазіргі тіл: " + languageNames[language];
+    }
+
+    /*
+     * Басқа модульдерге тіл өзгергенін хабарлау.
+     */
+
+    document.dispatchEvent(
+      new CustomEvent("izde:languageChanged", {
+        detail: { language }
+      })
+    );
+  }
+
+  document.getElementById("izdeApplyLanguage")
+    ?.addEventListener("click", function () {
+      const language =
+        document.getElementById("izdeGlobalLanguage").value;
+
+      applyLanguage(language);
+    });
+
+  /*
+   * Жаңа динамикалық интерфейстер үшін:
+   * window.IZDETranslate("search")
+   */
+
+  window.IZDETranslate = function (key) {
+    const language = getLanguage();
+    return dictionary[language]?.[key] ||
+      dictionary.kk[key] || key;
+  };
+
+  window.IZDESetLanguage = applyLanguage;
+
+  window.IZDEGetLanguage = getLanguage;
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      applyLanguage(getLanguage());
+    });
+  } else {
+    applyLanguage(getLanguage());
+  }
+
+})();
+</script>
+ alert("Тауар атауын, дүкенді, дұрыс баға мен санды енгізіңіз.");
+        return;
+      }
+
+      const products = readProducts();
+
+      products.unshift({
+        id: "PRODUCT_" + Date.now(),
+        name,
+        category,
+        price,
+        quantity,
+        shop,
+        description,
+        createdAt: new Date().toISOString()
+      });
+
+      if (!saveProducts(products)) return;
+
+      document.getElementById("izdeNewProductName").value = "";
+      document.getElementById("izdeNewProductPrice").value = "";
+      document.getElementById("izdeNewProductQuantity").value = "";
+      document.getElementById("izdeNewProductShop").value = "";
+      document.getElementById("izdeNewProductDescription").value = "";
+
+      renderAll();
+      alert("Тауар осы құрылғыда жарияланды.");
+    });
+
+  document.getElementById("izdeMarketSearch")
+    ?.addEventListener("input", renderMarket);
+
+  document.getElementById("izdeMarketCategory")
+    ?.addEventListener("change", renderMarket);
+
+  document.addEventListener("click", function (event) {
+    const deleteButton = event.target.closest(
+      "[data-delete-product]"
+    );
+
+    if (deleteButton) {
+      const id = deleteButton.dataset.deleteProduct;
+
+      if (!confirm("Осы тауарды өшіресіз бе?")) return;
+
+      const products = readProducts().filter(
+        product => product.id !== id
+      );
+
+      if (saveProducts(products)) renderAll();
+    }
+
+    const buyButton = event.target.closest("[data-buy-product]");
+
+    if (buyButton) {
+      const id = buyButton.dataset.buyProduct;
+      const products = readProducts();
+      const product = products.find(item => item.id === id);
+
+      if (!product || Number(product.quantity) <= 0) {
+        alert("Бұл тауар қолжетімсіз.");
+        return;
+      }
+
+      const orders = JSON.parse(
+        localStorage.getItem("izde_orders_v1") || "[]"
+      );
+
+      orders.unshift({
+        id: "ORDER_" + Date.now(),
+        type: "Тауар",
+        description: product.name + " — " + formatPrice(product.price),
+        status: "active",
+        createdAt: new Date().toISOString()
+      });
+
+      try {
+        localStorage.setItem(
+          "izde_orders_v1",
+          JSON.stringify(orders)
+        );
+
+        alert("Тапсырыс демо тізіміне қосылды. Сатушыға нақты хабарлама жіберілген жоқ.");
+      } catch (error) {
+        alert("Тапсырысты сақтау мүмкін болмады.");
+      }
+    }
+  });
+
+  function renderAll() {
+    renderMarket();
+    renderSellerProducts();
+    renderStockAlerts();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderAll);
+  } else {
+    renderAll();
+  }
+
+  window.IZDEMarketRefresh = renderAll;
+
+})();
+</script>
+ бөл
+<!-- =========================================
+ IZDE — 8-БӨЛІК
+ SECURITY / ROLES / BACKUP
+========================================= -->
+
+<section class="sub-module" id="izdeSecurityModule">
+  <h2>🛡️ IZDE SECURITY</h2>
+  <p>Қолданба қауіпсіздігі және пайдаланушы құқықтары</p>
+
+  <div class="info-card">
+    <strong>Қазіргі жұмыс режимі</strong>
+    <p id="izdeSecurityMode">Жергілікті демо режимі</p>
+  </div>
+
+  <h3>Пайдаланушы режимі</h3>
+
+  <label for="izdeUserRole">Рөлді таңдау</label>
+  <select id="izdeUserRole">
+    <option value="customer">Тұтынушы</option>
+    <option value="seller">Сатушы</option>
+    <option value="admin">Әкімші — демо</option>
+    <option value="fire_dispatch">Өрт диспетчері — демо</option>
+  </select>
+
+  <button type="button" class="primary-btn"
+    id="izdeApplyRole">
+    Режимді қолдану
+  </button>
+
+  <div id="izdeRoleStatus" class="result-box">
+    Тұтынушы режимі
+  </div>
+
+  <h3>Қолжетімді бөлімдер</h3>
+  <div id="izdePermissions" class="result-box"></div>
+
+  <h3>Деректерді қорғау</h3>
+  <div class="security-actions">
+    <button type="button" class="secondary-btn"
+      id="izdeExportData">
+      Резервтік көшірме жасау
+    </button>
+
+    <button type="button" class="secondary-btn"
+      id="izdeImportData">
+      Көшірмені қалпына келтіру
+    </button>
+
+    <input type="file" id="izdeBackupFile"
+      accept=".json,application/json" hidden>
+  </div>
+
+  <div class="warning-card">
+    <strong>Маңызды қауіпсіздік ескертуі</strong>
+    <p>
+      Бұл нұсқада рөлдер тек интерфейсті көрсету үшін қолданылады.
+      Нақты әкімшілік немесе өрт диспетчерлік құқық бермейді.
+    </p>
+    <p>
+      Нақты жүйеде рөлдер серверде тексеріліп,
+      пайдаланушы жеке басын сервер арқылы растауы керек.
+    </p>
+  </div>
+
+  <h3>Жергілікті деректерді тазалау</h3>
+  <button type="button" class="secondary-btn"
+    id="izdeClearDemoData">
+    Демо деректерді тазалау
+  </button>
+
+  <p id="izdeSecurityMessage" class="result-box">
+    Деректер құрылғыда сақталады.
+  </p>
+</section>
+
+<!-- ӨРТ ДИСПЕТЧЕРЛІК БӨЛІМІНЕ АРНАЛҒАН ҚОРҒАЛҒАН КӨРІНІС -->
+<section class="sub-module" id="izdeFireDispatchAccess" hidden>
+  <h2>🚒 IZDE FIRE GUARD — диспетчерлік кабинет</h2>
+
+  <div class="warning-card">
+    <strong>ДЕМО ҒАНА</strong>
+    <p>
+      Бұл экран нақты өрт сөндіру қызметіне сигнал жібермейді.
+      Нақты диспетчерлік жүйе ресми ұйымның серверіне
+      және расталған қызметкер аккаунтына қосылуы керек.
+    </p>
+  </div>
+
+  <div id="izdeFireDispatchDemo">
+    Диспетчерлік деректер әзірге қосылмаған.
+  </div>
+</section>
+
+<style>
+#izdeSecurityModule {
+  border-top: 3px solid #087f62;
+}
+
+#izdeSecurityModule select {
+  width: 100%;
+  max-width: 420px;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #cbded4;
+  border-radius: 10px;
+  background: #f8fbf9;
+  font: inherit;
+}
+
+.security-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#izdeFireDispatchAccess {
+  border: 2px solid #d6a23a;
+  background: #fffdf7;
+}
+
+#izdeFireDispatchAccess[hidden] {
+  display: none !important;
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  const ROLE_KEY = "izde_demo_role_v1";
+
+  const BACKUP_KEYS = [
+    "izde_taxi_orders_v2",
+    "izde_delivery_orders_v1",
+    "izde_warehouse_v1",
+    "izde_orders_v1",
+    "izde_account_v1",
+    "izde_ads_v1",
+    "izde_products_v1",
+    "izde_other_listings_v1",
+    "izde_global_language_v1"
+  ];
+
+  const roleNames = {
+    customer: "Тұтынушы",
+    seller: "Сатушы",
+    admin: "Әкімші — демо",
+    fire_dispatch: "Өрт диспетчері — демо"
+  };
+
+  function getRole() {
+    try {
+      const role = localStorage.getItem(ROLE_KEY);
+      return roleNames[role] ? role : "customer";
+    } catch (error) {
+      return "customer";
+    }
+  }
+
+  function setMessage(message) {
+    const element = document.getElementById(
+      "izdeSecurityMessage"
+    );
+
+    if (element) element.textContent = message;
+  }
+
+  function updateRoleInterface(role) {
+    const status = document.getElementById("izdeRoleStatus");
+    const permissions = document.getElementById("izdePermissions");
+    const dispatch = document.getElementById(
+      "izdeFireDispatchAccess"
+    );
+
+    if (status) {
+      status.textContent = "Белсенді режим: " + roleNames[role];
+    }
+
+    /*
+     * Бұл тек демонстрациялық интерфейс сүзгісі.
+     * Құқықты нақты қорғау серверде орындалуы қажет.
+     */
+
+    const access = {
+      customer: [
+        "Тауарларды қарау",
+        "Тапсырыс беру",
+        "Жеке профильді басқару"
+      ],
+      seller: [
+        "Тауарларды қарау",
+        "Тауар жариялау",
+        "Қойма есебі",
+        "Сатушы тапсырыстары"
+      ],
+      admin: [
+        "Демо әкімші панелі",
+        "Жергілікті жарияланымдарды қарау",
+        "Демо жарнамаларды басқару"
+      ],
+      fire_dispatch: [
+        "Демо диспетчерлік экран"
+      ]
+    };
+
+    if (permissions) {
+      permissions.innerHTML = access[role]
+        .map(item => "<p>✓ " + item + "</p>")
+        .join("");
+    }
+
+    if (dispatch) {
+      dispatch.hidden = role !== "fire_dispatch";
+    }
+
+    const adminPanel = document.getElementById(
+      "izdeAdminModule"
+    );
+
+    if (adminPanel) {
+      adminPanel.hidden = role !== "admin";
+    }
+
+    const sellerPanel = document.getElementById(
+      "izdeProductManager"
+    );
+
+    if (sellerPanel) {
+      sellerPanel.hidden = role === "customer";
+    }
+  }
+
+  function applyRole() {
+    const selector = document.getElementById("izdeUserRole");
+    if (!selector) return;
+
+    const role = selector.value;
+
+    try {
+      localStorage.setItem(ROLE_KEY, role);
+    } catch (error) {
+      setMessage("Рөлді сақтау мүмкін болмады.");
+      return;
+    }
+
+    updateRoleInterface(role);
+
+    setMessage(
+      roleNames[role] + " режимі интерфейсте қосылды. " +
+      "Бұл нақты авторизация емес."
+    );
+  }
+
+  document.getElementById("izdeApplyRole")
+    ?.addEventListener("click", applyRole);
+
+  /*
+   * Резервтік көшірме.
+   * Тек осы модульдерде көрсетілген кілттер экспортталады.
+   */
+
+  function exportData() {
+    const backup = {
+      application: "IZDE",
+      formatVersion: 1,
+      createdAt: new Date().toISOString(),
+      data: {}
+    };
+
+    BACKUP_KEYS.forEach(key => {
+      const value = localStorage.getItem(key);
+      if (value !== null) {
+        backup.data[key] = value;
+      }
+    });
+
+    const blob = new Blob(
+      [JSON.stringify(backup, null, 2)],
+      { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "izde-backup-" +
+      new Date().toISOString().slice(0, 10) + ".json";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    setMessage("Резервтік көшірме дайындалды.");
+  }
+
+  document.getElementById("izdeExportData")
+    ?.addEventListener("click", exportData);
+
+  /*
+   * Көшірмені қалпына келтіру.
+   * Тек IZDE-ге тиесілі рұқсат етілген кілттер қабылданады.
+   */
+
+  document.getElementById("izdeImportData")
+    ?.addEventListener("click", function () {
+      document.getElementById("izdeBackupFile")?.click();
+    });
+
+  document.getElementById("izdeBackupFile")
+    ?.addEventListener("change", async function (event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      try {
+        if (file.size > 5 * 1024 * 1024) {
+          throw new Error("Файл көлемі 5 МБ-тан үлкен.");
+        }
+
+        const backup = JSON.parse(await file.text());
+
+        if (
+          backup.application !== "IZDE" ||
+ қалған
+<!-- IZDE PWA STATUS -->
+<section id="izdePwaStatus" class="izde-pwa-status">
+  <div class="izde-pwa-heading">
+    <strong>IZDE • Қолданба күйі</strong>
+    <span id="izdeConnectionStatus">Байланыс тексерілуде...</span>
+  </div>
+
+  <div class="izde-pwa-grid">
+    <div class="izde-pwa-card">
+      <span>Интернет</span>
+      <strong id="izdeInternetValue">Тексерілуде</strong>
+    </div>
+
+    <div class="izde-pwa-card">
+      <span>Офлайн қолдау</span>
+      <strong id="izdeOfflineValue">Іске қосылуда</strong>
+    </div>
+
+    <div class="izde-pwa-card">
+      <span>Қолданба нұсқасы</span>
+      <strong id="izdeAppVersion">1.0.0</strong>
+    </div>
+  </div>
+
+  <div class="izde-pwa-actions">
+    <button type="button" id="izdeInstallButton" hidden>
+      Телефонға орнату
+    </button>
+
+    <button type="button" id="izdeCheckUpdateButton">
+      Жаңартуды тексеру
+    </button>
+
+    <button type="button" id="izdeUpdateButton" hidden>
+      Қолданбаны жаңарту
+    </button>
+  </div>
+
+  <p id="izdePwaMessage">
+    IZDE қолданбасы дайындалуда.
+  </p>
+</section>
+
+<style>
+.izde-pwa-status {
+  margin: 18px 0;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #dce9e2;
+  border-radius: 16px;
+  color: #173c2e;
+}
+
+.izde-pwa-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+#izdeConnectionStatus {
+  color: #087f62;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.izde-pwa-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.izde-pwa-card {
+  padding: 11px 8px;
+  background: #f1f7f3;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.izde-pwa-card span {
+  color: #65776d;
+  font-size: 11px;
+}
+
+.izde-pwa-card strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.izde-pwa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.izde-pwa-actions button {
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 14px;
+  background: #087f62;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.izde-pwa-actions button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+#izdePwaMessage {
+  font-size: 12px;
+  color: #65776d;
+  margin: 12px 0 0;
+}
+
+@media (max-width: 420px) {
+  .izde-pwa-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  const installButton =
+    document.getElementById("izdeInstallButton");
+
+  const checkButton =
+    document.getElementById("izdeCheckUpdateButton");
+
+  const updateButton =
+    document.getElementById("izdeUpdateButton");
+
+  const connectionStatus =
+    document.getElementById("izdeConnectionStatus");
+
+  const internetValue =
+    document.getElementById("izdeInternetValue");
+
+  const offlineValue =
+    document.getElementById("izdeOfflineValue");
+
+  const message =
+    document.getElementById("izdePwaMessage");
+
+  let deferredInstallPrompt = null;
+  let serviceWorkerRegistration = null;
+  let refreshing = false;
+
+  function setMessage(text) {
+    if (message) message.textContent = text;
+  }
+
+  function updateConnection() {
+    const online = navigator.onLine;
+
+    if (internetValue) {
+      internetValue.textContent =
+        online ? "Қосылған" : "Интернет жоқ";
+    }
+
+    if (connectionStatus) {
+      connectionStatus.textContent =
+        online ? "● Онлайн" : "● Офлайн";
+      connectionStatus.style.color =
+        online ? "#087f62" : "#c0392b";
+    }
+
+    setMessage(
+      online
+        ? "Интернет байланысы бар."
+        : "Интернет жоқ. Сақталған жергілікті деректер қолжетімді."
+    );
+  }
+
+  window.addEventListener("online", updateConnection);
+  window.addEventListener("offline", updateConnection);
+
+  updateConnection();
+
+  window.addEventListener(
+    "beforeinstallprompt",
+    function (event) {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+
+      if (installButton) {
+        installButton.hidden = false;
+      }
+    }
+  );
+
+  if (installButton) {
+    installButton.addEventListener("click", async function () {
+      if (!deferredInstallPrompt) {
+        setMessage(
+          "Орнату мүмкіндігі браузерде қолжетімді емес. Браузер мәзірінен «Қолданбаны орнату» таңдаңыз."
+        );
+        return;
+      }
+
+      deferredInstallPrompt.prompt();
+
+      const result =
+        await deferredInstallPrompt.userChoice;
+
+      if (result && result.outcome === "accepted") {
+        setMessage("Орнату сұранысы қабылданды.");
+      } else {
+        setMessage("Орнату кейінге қалдырылды.");
+      }
+
+      deferredInstallPrompt = null;
+      installButton.hidden = true;
+    });
+  }
+
+  window.addEventListener("appinstalled", function () {
+    if (installButton) installButton.hidden = true;
+    setMessage("IZDE телефоныңызға орнатылды.");
+  });
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js")
+      .then(function (registration) {
+        serviceWorkerRegistration = registration;
+
+        if (offlineValue) {
+          offlineValue.textContent = "Қолдау қосылды";
+        }
+
+        setMessage(
+          "Офлайн қолдау іске қосылды. Қолданба файлдары Service Worker арқылы сақталады."
+        );
+
+        if (registration.waiting) {
+          updateButton.hidden = false;
+        }
+
+        registration.addEventListener(
+          "updatefound",
+          function () {
+            const worker = registration.installing;
+
+            if (!worker) return;
+
+            worker.addEventListener(
+              "statechange",
+              function () {
+                if (
+                  worker.state === "installed" &&
+                  navigator.serviceWorker.controller
+                ) {
+                  updateButton.hidden = false;
+                  setMessage(
+                    "IZDE қолданбасының жаңа нұсқасы дайын."
+                  );
+                }
+              }
+            );
+          }
+        );
+      })
+      .catch(function (error) {
+        if (offlineValue) {
+          offlineValue.textContent = "Қате";
+        }
+
+        setMessage(
+          "Офлайн қолдау іске қосылмады: " + error.message
+        );
+      });
+
+    navigator.serviceWorker.addEventListener(
+      "controllerchange",
+      function () {
+        if (refreshing) return;
+
+        refreshing = true;
+        window.location.reload();
+      }
+    );
+  } else {
+    if (offlineValue) {
+      offlineValue.textContent = "Қолдау жоқ";
+    }
+
+    setMessage(
+      "Бұл браузер Service Worker қолдамайды."
+    );
+  }
+
+  if (checkButton) {
+    checkButton.addEventListener("click", async function () {
+      if (!serviceWorkerRegistration) {
+        setMessage("Service Worker әлі дайын емес.");
+        return;
+      }
+
+      checkButton.disabled = true;
+
+      try {
+        await serviceWorkerRegistration.update();
+        setMessage("Жаңарту тексерілді.");
+
+        if (serviceWorkerRegistration.waiting) {
+          updateButton.hidden = false;
+          setMessage("Жаңа нұсқа орнатуға дайын.");
+        }
+      } catch (error) {
+        setMessage("Жаңартуды тексеру мүмкін болмады.");
+      } finally {
+        checkButton.disabled = false;
+      }
+    });
+  }
+
+  if (updateButton) {
+    updateButton.addEventListener("click", function () {
+      if (
+        !serviceWorkerRegistration ||
+        !serviceWorkerRegistration.waiting
+      ) {
+        setMessage("Жаңартуға дайын нұсқа табылмады.");
+        return;
+      }
+
+      serviceWorkerRegistration.waiting.postMessage({
+        type: "SKIP_WAITING"
+      });
+    });
+  }
+
+})();
+</script>
+   backup.formatVersion !== 1 ||
+          !backup.data ||
+          typeof backup.data !== "object" ||
+          Array.isArray(backup.data)
+        ) {
+          throw new Error("Резервтік файл форматы дұрыс емес.");
+        }
+
+        const prepared = {};
+
+        for (const key of BACKUP_KEYS) {
+          if (
+            Object.prototype.hasOwnProperty.call(
+              backup.data,
+              key
+            )
+          ) {
+            const raw = backup.data[key];
+
+            if (typeof raw !== "string") {
+              throw new Error("Деректер форматы жарамсыз.");
+            }
+
+            if (key !== "izde_global_language_v1") {
+              const parsed = JSON.parse(raw);
+
+              if (
+                key !== "izde_account_v1" &&
+                !Array.isArray(parsed)
+              ) {
+                throw new Error("Тізім дерегі жарамсыз.");
+              }
+            }
+
+            prepared[key] = raw;
+          }
+        }
+
+        if (!Object.keys(prepared).length) {
+          throw new Error("Көшірмеде қалпына келтіретін дерек жоқ.");
+        }
+
+        if (!confirm(
+          "Көшірмедегі деректер осы құрылғыдағы сәйкес деректерді ауыстырады. Жалғастырасыз ба?"
+        )) return;
+
+        Object.entries(prepared).forEach(([key, value]) => {
+          localStorage.setItem(key, value);
+        });
+
+        setMessage("Резервтік көшірме қалпына келтірілді.");
+
+        window.location.reload();
+
+      } catch (error) {
+        setMessage(
+          "Қалпына келтіру қатесі: " + error.message
+        );
+      } finally {
+        event.target.value = "";
+      }
+    });
+
+  /*
+   * Демо деректерді тазалау.
+   * Барлық сайт деректері емес, тек осы тізімдегі кілттер.
+   */
+
+  document.getElementById("izdeClearDemoData")
+    ?.addEventListener("click", function () {
+      if (!confirm(
+        "IZDE демо деректерін осы құрылғыдан өшіресіз бе? Алдымен резервтік көшірме жасаған дұрыс."
+      )) return;
+
+      BACKUP_KEYS.forEach(key => localStorage.removeItem(key));
+      localStorage.removeItem(ROLE_KEY);
+
+      setMessage("IZDE демо деректері тазаланды.");
+
+      window.location.reload();
+    });
+
+  function initSecurity() {
+    const selector = document.getElementById("izdeUserRole");
+    const role = getRole();
+
+    if (selector) selector.value = role;
+
+    const mode = document.getElementById("izdeSecurityMode");
+
+    if (mode) {
+      mode.textContent =
+        "Жергілікті сақтау режимі. Серверлік авторизация жоқ.";
+    }
+
+    updateRoleInterface(role);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSecurity);
+  } else {
+    initSecurity();
+  }
+
+})();
+</script>
+ікте қалған бөлімдердің панельдері жалғасады. -->
