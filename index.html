@@ -5277,7 +5277,8 @@ document.addEventListener("DOMContentLoaded", function() {
     }
   }
 
-  function getSeller() {
+  .";
+      list.appendChild(empty);function getSeller() {
     try {
       return JSON.parse(
         localStorage.getItem("izde_seller_profile_v1") || "null"
@@ -5341,8 +5342,7 @@ document.addEventListener("DOMContentLoaded", function() {
       empty.className = "izde-warehouse-empty";
       empty.textContent = products.length
         ? "Іздеу бойынша тауар табылмады."
-        : "Қоймада әзірге тауар жоқ.";
-      list.appendChild(empty);
+        : "Қоймада әзірге тауар жоқ
       return;
     }
 
@@ -5407,7 +5407,45 @@ document.addEventListener("DOMContentLoaded", function() {
           showMessage("Бұл тауарды өзгертуге рұқсат жоқ.", true);
           return;
         }
+        const previousStock = Number(allProducts[index].stock) || 0;
 
+allProducts[index].stock = value;
+allProducts[index].updatedAt = new Date().toISOString();
+
+try {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(allProducts));
+
+  if (
+    typeof window.IZDE_recordStockMovement === "function"
+  ) {
+    const recorded = window.IZDE_recordStockMovement(product.id, value);
+
+    if (!recorded) {
+      console.warn("Қойма қозғалысы тарихқа жазылмады.");
+    }
+  }
+
+  window.IZDE_MARKET_PRODUCTS = allProducts;
+
+  if (typeof window.IZDE_renderMarketProducts === "function") {
+    window.IZDE_renderMarketProducts(allProducts);
+  }
+
+  if (typeof window.IZDE_renderSellerDashboard === "function") {
+    window.IZDE_renderSellerDashboard();
+  }
+
+  document.dispatchEvent(
+    new CustomEvent("izde:products-updated")
+  );
+
+  showMessage("Қоймадағы тауар саны сақталды.", false);
+  renderWarehouse();
+
+} catch (error) {
+  allProducts[index].stock = previousStock;
+  showMessage("Сақтау мүмкін болмады.", true);
+}
         allProducts[index].stock = value;
         allProducts[index].updatedAt = new Date().toISOString();
 
