@@ -3221,173 +3221,242 @@ document.addEventListener("DOMContentLoaded", function() {
   IZDE_renderFavorites();
 });
 </script>
-<!-- ==================================================
-     19-БӨЛІМ: IZDE ТАПСЫРЫСТЫ РӘСІМДЕУ
+
+ <!-- ==================================================
+     IZDE — 19-БӨЛІМ
+     ТАПСЫРЫСТЫ РӘСІМДЕУ
 ================================================== -->
 
 <style>
-.izde-checkout-panel {
-  margin: 16px 0;
-  padding: 17px;
-  border: 1px solid #dcebe3;
-  border-radius: 16px;
-  background: #ffffff;
-}
+  .izde-checkout-panel {
+    width: 100%;
+    margin: 20px 0;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #dcebe5;
+    border-radius: 18px;
+    box-sizing: border-box;
+  }
 
-.izde-checkout-title {
-  margin: 0 0 15px;
-  color: #183b2d;
-  font-size: 19px;
-  font-weight: 800;
-}
+  .izde-checkout-panel[hidden] {
+    display: none !important;
+  }
 
-.izde-checkout-field {
-  display: grid;
-  gap: 6px;
-  margin-bottom: 13px;
-}
+  .izde-checkout-title {
+    margin: 0 0 8px;
+    color: #087f62;
+    font-size: 22px;
+    font-weight: 800;
+  }
 
-.izde-checkout-field label {
-  color: #315b48;
-  font-size: 13px;
-  font-weight: 700;
-}
+  .izde-checkout-description {
+    margin: 0 0 18px;
+    color: #64756e;
+    font-size: 14px;
+  }
 
-.izde-checkout-field input,
-.izde-checkout-field textarea,
-.izde-checkout-field select {
-  width: 100%;
-  min-width: 0;
-  padding: 12px;
-  border: 1px solid #dcebe3;
-  border-radius: 10px;
-  background: #f8fbf9;
-  color: #183b2d;
-  font-size: 14px;
-  box-sizing: border-box;
-}
+  .izde-checkout-form {
+    display: grid;
+    gap: 14px;
+  }
 
-.izde-checkout-field textarea {
-  min-height: 75px;
-  resize: vertical;
-}
+  .izde-checkout-field {
+    display: grid;
+    gap: 7px;
+  }
 
-.izde-checkout-summary {
-  margin: 15px 0;
-  padding: 13px;
-  border-radius: 11px;
-  background: #f0f7f3;
-  color: #183b2d;
-  font-size: 14px;
-  font-weight: 800;
-}
+  .izde-checkout-field label {
+    color: #183b30;
+    font-size: 14px;
+    font-weight: 700;
+  }
 
-.izde-checkout-submit {
-  width: 100%;
-  padding: 14px;
-  border: none;
-  border-radius: 11px;
-  background: #087f62;
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-}
+  .izde-checkout-field input,
+  .izde-checkout-field textarea,
+  .izde-checkout-field select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #d5e5dd;
+    border-radius: 12px;
+    background: #f7fbf8;
+    color: #183b30;
+    font-size: 15px;
+    box-sizing: border-box;
+    outline: none;
+  }
 
-.izde-checkout-note {
-  margin-top: 12px;
-  color: #718078;
-  font-size: 11px;
-  line-height: 1.5;
-}
+  .izde-checkout-field textarea {
+    min-height: 85px;
+    resize: vertical;
+  }
+
+  .izde-checkout-field input:focus,
+  .izde-checkout-field textarea:focus,
+  .izde-checkout-field select:focus {
+    border-color: #087f62;
+    box-shadow: 0 0 0 3px rgba(8, 127, 98, 0.10);
+  }
+
+  .izde-checkout-summary {
+    padding: 16px;
+    border-radius: 14px;
+    background: #edf7f1;
+    color: #087f62;
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .izde-checkout-submit {
+    width: 100%;
+    min-height: 52px;
+    border: 0;
+    border-radius: 13px;
+    background: #087f62;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .izde-checkout-submit:active {
+    transform: scale(0.99);
+  }
+
+  .izde-checkout-note {
+    margin: 0;
+    color: #75847d;
+    font-size: 12px;
+    line-height: 1.5;
+  }
 </style>
 
-<!-- 19.1 — Тапсырыс формасы -->
-<section class="izde-checkout-panel" id="izdeCheckoutPanel" hidden>
-  <h2 class="izde-checkout-title">📦 Тапсырысты рәсімдеу</h2>
+<section id="izdeCheckoutPanel"
+         class="izde-checkout-panel"
+         hidden>
 
-  <form id="izdeCheckoutForm">
+  <h2 class="izde-checkout-title">
+    Тапсырысты рәсімдеу
+  </h2>
+
+  <p class="izde-checkout-description">
+    Тапсырысты аяқтау үшін мәліметтеріңізді енгізіңіз.
+  </p>
+
+  <form id="izdeCheckoutForm"
+        class="izde-checkout-form">
 
     <div class="izde-checkout-field">
-      <label for="izdeCheckoutName">Аты-жөніңіз</label>
+      <label for="izdeCheckoutName">
+        Аты-жөніңіз
+      </label>
+
       <input
         id="izdeCheckoutName"
         name="customerName"
         type="text"
-        maxlength="100"
+        placeholder="Аты-жөніңізді енгізіңіз"
         autocomplete="name"
         required
-        placeholder="Аты-жөніңізді енгізіңіз"
       >
     </div>
 
     <div class="izde-checkout-field">
-      <label for="izdeCheckoutPhone">Телефон нөмірі</label>
+      <label for="izdeCheckoutPhone">
+        Телефон нөміріңіз
+      </label>
+
       <input
         id="izdeCheckoutPhone"
         name="phone"
         type="tel"
-        maxlength="20"
+        placeholder="+7 700 000 00 00"
         autocomplete="tel"
         required
-        placeholder="+7 7XX XXX XX XX"
       >
     </div>
 
     <div class="izde-checkout-field">
-      <label for="izdeCheckoutAddress">Жеткізу мекенжайы</label>
+      <label for="izdeCheckoutAddress">
+        Жеткізу мекенжайы
+      </label>
+
       <textarea
         id="izdeCheckoutAddress"
         name="address"
-        maxlength="500"
+        placeholder="Қала, көше, үй нөмірі"
         autocomplete="street-address"
         required
-        placeholder="Қала, көше, үй, пәтер"
       ></textarea>
     </div>
 
     <div class="izde-checkout-field">
-      <label for="izdeCheckoutPayment">Төлем тәсілі</label>
-      <select id="izdeCheckoutPayment" name="payment" required>
-        <option value="cash">Қолма-қол төлем</option>
-        <option value="card_on_delivery">Жеткізгенде картамен төлеу</option>
-        <option value="online">Онлайн төлем — кейін қосылады</option>
+      <label for="izdeCheckoutPayment">
+        Төлем тәсілі
+      </label>
+
+      <select
+        id="izdeCheckoutPayment"
+        name="payment"
+        required
+      >
+        <option value="cash">
+          Қолма-қол төлеу
+        </option>
+
+        <option value="card_on_delivery">
+          Жеткізген кезде картамен төлеу
+        </option>
+
+        <option value="online">
+          Онлайн төлем
+        </option>
       </select>
     </div>
 
-    <div class="izde-checkout-summary" id="izdeCheckoutSummary">
+    <div
+      id="izdeCheckoutSummary"
+      class="izde-checkout-summary"
+    >
       Тапсырыс сомасы: 0 ₸
     </div>
 
-    <button class="izde-checkout-submit" type="submit">
+    <p class="izde-checkout-note">
+      Ескерту: онлайн төлем әзірге демо режимінде.
+      Нақты төлем жүйесі кейін қосылады.
+    </p>
+
+    <button
+      type="submit"
+      class="izde-checkout-submit"
+    >
       Тапсырысты растау
     </button>
-
-    <p class="izde-checkout-note">
-      Демо нұсқа: тапсырыс осы құрылғыда сақталады.
-      Онлайн төлем мен сатушыға жіберу сервер қосылғаннан кейін іске қосылады.
-    </p>
 
   </form>
 </section>
 
 <script>
-/* 19.2 — Тапсырыстарды сақтау */
-const IZDE_ORDERS_STORAGE_KEY = "izde_market_orders_v1";
+/* =========================================
+   IZDE — ТАПСЫРЫСТАРДЫ САҚТАУ
+========================================= */
+
+var IZDE_ORDERS_STORAGE_KEY = "izde_market_orders_v1";
 
 function IZDE_getOrders() {
   try {
-    const saved = JSON.parse(
+    var saved = JSON.parse(
       localStorage.getItem(IZDE_ORDERS_STORAGE_KEY) || "[]"
     );
 
     return Array.isArray(saved) ? saved : [];
   } catch (error) {
+    console.error("IZDE: Тапсырыстарды оқу қатесі:", error);
     return [];
   }
 }
 
-let IZDE_ORDERS = IZDE_getOrders();
+var IZDE_ORDERS = IZDE_getOrders();
 
 function IZDE_saveOrders() {
   try {
@@ -3395,102 +3464,259 @@ function IZDE_saveOrders() {
       IZDE_ORDERS_STORAGE_KEY,
       JSON.stringify(IZDE_ORDERS)
     );
+
+    return true;
   } catch (error) {
-    alert("Тапсырысты құрылғыда сақтау мүмкін болмады.");
+    console.error("IZDE: Тапсырыстарды сақтау қатесі:", error);
+
+    alert(
+      "Тапсырысты сақтау мүмкін болмады. " +
+      "Құрылғы жадын тексеріңіз."
+    );
+
+    return false;
   }
 }
 
-/* 19.3 — Себет сомасын есептеу */
+/* =========================================
+   СЕБЕТТІҢ ЖАЛПЫ СОМЫ
+========================================= */
+
 function IZDE_getCartTotal() {
+  if (!Array.isArray(IZDE_CART)) {
+    return 0;
+  }
+
   return IZDE_CART.reduce(function(total, item) {
-    return total + Number(item.price) * Number(item.quantity);
+    var price = Number(item.price) || 0;
+    var quantity = Number(item.quantity) || 0;
+
+    return total + price * quantity;
   }, 0);
 }
 
-/* 19.4 — Рәсімдеу формасын ашу */
+/* =========================================
+   САТУШЫНЫ ТАУАРДАН АНЫҚТАУ
+========================================= */
+
+function IZDE_getProductSeller(cartItem) {
+  if (cartItem && cartItem.seller) {
+    return String(cartItem.seller);
+  }
+
+  try {
+    var products = JSON.parse(
+      localStorage.getItem("izde_market_products_v1") || "[]"
+    );
+
+    if (!Array.isArray(products)) {
+      return "";
+    }
+
+    var found = products.find(function(product) {
+      return String(product.id) === String(cartItem.id);
+    });
+
+    return found && found.seller
+      ? String(found.seller)
+      : "";
+
+  } catch (error) {
+    console.error("IZDE: Сатушыны анықтау қатесі:", error);
+    return "";
+  }
+}
+
+/* =========================================
+   АҚША ФОРМАТЫ
+========================================= */
+
+function IZDE_checkoutFormatKZT(amount) {
+  var value = Number(amount) || 0;
+
+  if (typeof IZDE_formatKZT === "function") {
+    return IZDE_formatKZT(value);
+  }
+
+  return value.toLocaleString("kk-KZ") + " ₸";
+}
+
+/* =========================================
+   ТАПСЫРЫС БЕТІН АШУ
+========================================= */
+
 function IZDE_openCheckout() {
-  if (!IZDE_CART.length) {
+  if (
+    typeof IZDE_CART === "undefined" ||
+    !Array.isArray(IZDE_CART) ||
+    IZDE_CART.length === 0
+  ) {
     alert("Алдымен себетке тауар қосыңыз.");
     return;
   }
 
-  const panel = document.getElementById("izdeCheckoutPanel");
-  const summary = document.getElementById("izdeCheckoutSummary");
+  var panel = document.getElementById("izdeCheckoutPanel");
+  var summary = document.getElementById("izdeCheckoutSummary");
+
+  if (!panel || !summary) {
+    alert("Тапсырыс бөлімі табылмады.");
+    return;
+  }
 
   summary.textContent =
-    "Тапсырыс сомасы: " + IZDE_formatKZT(IZDE_getCartTotal());
+    "Тапсырыс сомасы: " +
+    IZDE_checkoutFormatKZT(IZDE_getCartTotal());
 
   panel.hidden = false;
+
   panel.scrollIntoView({
     behavior: "smooth",
     block: "start"
   });
 }
 
-/* 19.5 — Тапсырысты қабылдау */
-document.getElementById("izdeCheckoutForm").addEventListener(
-  "submit",
-  function(event) {
+/* =========================================
+   ТАПСЫРЫСТЫ РАСТАУ
+========================================= */
+
+var IZDE_checkoutForm = document.getElementById(
+  "izdeCheckoutForm"
+);
+
+if (IZDE_checkoutForm) {
+  IZDE_checkoutForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    if (!IZDE_CART.length) {
-      alert("Себет бос. Тапсырыс жасау мүмкін емес.");
+    if (
+      typeof IZDE_CART === "undefined" ||
+      !Array.isArray(IZDE_CART) ||
+      IZDE_CART.length === 0
+    ) {
+      alert("Себет бос. Тауар таңдаңыз.");
       return;
     }
 
-    const name = document.getElementById(
-      "izdeCheckoutName"
-    ).value.trim();
+    var name = document
+      .getElementById("izdeCheckoutName")
+      .value.trim();
 
-    const phone = document.getElementById(
-      "izdeCheckoutPhone"
-    ).value.trim();
+    var phone = document
+      .getElementById("izdeCheckoutPhone")
+      .value.trim();
 
-    const address = document.getElementById(
-      "izdeCheckoutAddress"
-    ).value.trim();
+    var address = document
+      .getElementById("izdeCheckoutAddress")
+      .value.trim();
 
-    const payment = document.getElementById(
-      "izdeCheckoutPayment"
-    ).value;
+    var payment = document
+      .getElementById("izdeCheckoutPayment")
+      .value;
 
     if (!name || !phone || !address) {
-      alert("Барлық міндетті өрістерді толтырыңыз.");
+      alert("Барлық міндетті мәліметтерді толтырыңыз.");
       return;
     }
 
     if (payment === "online") {
-      alert("Онлайн төлем жүйесі әзірге қосылмаған. Басқа төлем тәсілін таңдаңыз.");
+      alert(
+        "Онлайн төлем жүйесі әлі қосылған жоқ. " +
+        "Қолма-қол немесе жеткізген кезде картамен төлеуді таңдаңыз."
+      );
       return;
     }
 
-    const order = {
-      id: "IZDE-" + Date.now(),
-      createdAt: Date.now(),
+    /* Тауарларды тексеру және тапсырысқа дайындау */
+
+    var orderItems = [];
+
+    for (var i = 0; i < IZDE_CART.length; i++) {
+      var cartItem = IZDE_CART[i];
+
+      var price = Number(cartItem.price);
+      var quantity = Number(cartItem.quantity);
+
+      if (
+        !cartItem ||
+        !cartItem.id ||
+        !Number.isFinite(price) ||
+        price < 0 ||
+        !Number.isFinite(quantity) ||
+        quantity <= 0
+      ) {
+        alert("Себетте қате тауар бар. Себетті тексеріңіз.");
+        return;
+      }
+
+      orderItems.push({
+        id: cartItem.id,
+        name: String(cartItem.name || "Атаусыз тауар"),
+        seller: IZDE_getProductSeller(cartItem),
+        price: price,
+        quantity: quantity,
+        status: "new"
+      });
+    }
+
+    var total = orderItems.reduce(function(sum, item) {
+      return sum + item.price * item.quantity;
+    }, 0);
+
+    if (total <= 0) {
+      alert("Тапсырыс сомасы дұрыс емес.");
+      return;
+    }
+
+    var now = Date.now();
+
+    var order = {
+      id: "IZDE-" + now,
+      createdAt: now,
+
+      customerName: name,
+      phone: phone,
+      address: address,
+
       customer: {
         name: name,
         phone: phone,
         address: address
       },
+
       payment: payment,
-      items: IZDE_CART.map(function(item) {
-        return {
-          id: item.id,
-          name: item.name,
-          price: item.price,
-          quantity: item.quantity
-        };
-      }),
-      total: IZDE_getCartTotal(),
-      status: "new"
+
+      items: orderItems,
+
+      total: total,
+
+      status: "new",
+      orderStatus: "new"
     };
 
-    IZDE_ORDERS.unshift(order);
-    IZDE_saveOrders();
+    /* Тапсырысты сақтау */
 
-    IZDE_CART = [];
-    IZDE_saveCart();
-    IZDE_renderCart();
+    IZDE_ORDERS.unshift(order);
+
+    if (!IZDE_saveOrders()) {
+      IZDE_ORDERS.shift();
+      return;
+    }
+
+    /* Себетті тазалау */
+
+    try {
+      IZDE_CART = [];
+
+      if (typeof IZDE_saveCart === "function") {
+        IZDE_saveCart();
+      }
+
+      if (typeof IZDE_renderCart === "function") {
+        IZDE_renderCart();
+      }
+
+    } catch (error) {
+      console.error("IZDE: Себетті жаңарту қатесі:", error);
+    }
 
     this.reset();
 
@@ -3498,24 +3724,43 @@ document.getElementById("izdeCheckoutForm").addEventListener(
       "izdeCheckoutPanel"
     ).hidden = true;
 
-    alert(
-      "Тапсырыс демо режимінде сақталды.\n" +
-      "Тапсырыс нөмірі: " + order.id
+    /* Басқа бөлімдерге тапсырыс өзгергенін хабарлау */
+
+    window.dispatchEvent(
+      new CustomEvent("izde:orders-updated")
     );
 
     document.dispatchEvent(
       new CustomEvent("izde:order-created", {
-        detail: { orderId: order.id }
+        detail: {
+          orderId: order.id
+        }
       })
     );
-  }
+
+    alert(
+      "Тапсырысыңыз қабылданды!\n" +
+      "Тапсырыс нөмірі: " + order.id
+    );
+  });
+}
+
+/* =========================================
+   СЕБЕТТЕН ТАПСЫРЫСҚА ӨТУ
+========================================= */
+
+var IZDE_cartCheckoutButton = document.getElementById(
+  "izdeCartCheckout"
 );
 
-/* 19.6 — Себет батырмасын рәсімдеу формасына қосу */
-document.getElementById(
-  "izdeCartCheckout"
-).addEventListener("click", IZDE_openCheckout);
+if (IZDE_cartCheckoutButton) {
+  IZDE_cartCheckoutButton.addEventListener(
+    "click",
+    IZDE_openCheckout
+  );
+}
 </script>
+
 <!-- ==================================================
      20-БӨЛІМ: IZDE ТАПСЫРЫСТАР ТАРИХЫ
 ================================================== -->
