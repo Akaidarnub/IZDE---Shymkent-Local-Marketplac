@@ -1037,5 +1037,476 @@ function searchIZDE() {
 
 </script>
 
+<style>
+/* IZDE — ішкі бөлімдердің дизайны */
+#izdeInnerApp {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  overflow-y: auto;
+  background: #f2f7f4;
+  color: #18382e;
+  font-family: Arial, sans-serif;
+}
+#izdeInnerApp * { box-sizing: border-box; }
+.iz-top {
+  background: linear-gradient(135deg,#075b46,#087f62,#10a47d);
+  color: white;
+  padding: 22px 16px 25px;
+  border-radius: 0 0 25px 25px;
+}
+.iz-back {
+  border: 1px solid #ffffff66;
+  background: #ffffff20;
+  color: white;
+  padding: 9px 15px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.iz-top h2 { margin: 18px 0 6px; font-size: 23px; }
+.iz-top p { margin: 0; opacity: .85; font-size: 13px; }
+.iz-content { padding: 16px; max-width: 700px; margin: auto; }
+.iz-section-title { font-size: 17px; font-weight: 800; margin: 20px 0 12px; }
+.iz-card {
+  background: white;
+  border: 1px solid #e1ece5;
+  border-radius: 17px;
+  padding: 15px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 13px #123d2910;
+}
+.iz-card h3 { margin: 0 0 7px; font-size: 16px; }
+.iz-card p { margin: 5px 0; color: #62756b; font-size: 13px; }
+.iz-price { color: #087f62; font-size: 18px; font-weight: 800; margin: 10px 0; }
+.iz-btn {
+  border: 0;
+  border-radius: 11px;
+  padding: 11px 14px;
+  background: #087f62;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  margin: 4px 4px 4px 0;
+}
+.iz-btn.secondary { background: #e8f3ed; color: #087f62; }
+.iz-input {
+  display: block;
+  width: 100%;
+  border: 1px solid #d8e6dd;
+  border-radius: 11px;
+  padding: 12px;
+  margin: 8px 0;
+  background: #fbfdfb;
+  font-size: 14px;
+  color: #18382e;
+}
+.iz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.iz-stat {
+  background: #e5f3eb;
+  border-radius: 14px;
+  padding: 13px;
+}
+.iz-stat strong { display: block; color: #087f62; font-size: 20px; }
+.iz-empty { text-align: center; padding: 25px 10px; color: #718078; }
+.iz-note {
+  background: #fff8e8;
+  border: 1px solid #f2dfb1;
+  color: #795a18;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 12px;
+  margin: 12px 0;
+}
+@media (min-width:600px) {
+  .iz-product-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+}
+</style>
+
+<div id="izdeInnerApp">
+  <div id="izdeInnerContent"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORE_KEY = "izde_inner_demo_v1";
+
+  function loadData() {
+    try {
+      return JSON.parse(localStorage.getItem(STORE_KEY)) || {
+        cart: [],
+        products: [],
+        orders: [],
+        taxiRequests: []
+      };
+    } catch (e) {
+      return { cart: [], products: [], orders: [], taxiRequests: [] };
+    }
+  }
+
+  let data = loadData();
+
+  function saveData() {
+    localStorage.setItem(STORE_KEY, JSON.stringify(data));
+  }
+
+  function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function (c) {
+      return {
+        "&":"&amp;", "<":"&lt;", ">":"&gt;",
+        '"':"&quot;", "'":"&#39;"
+      }[c];
+    });
+  }
+
+  const demoProducts = [
+    { name:"Жаңа піскен алма", category:"Жеміс-жидек", price:650, unit:"кг" },
+    { name:"Табиғи бал", category:"Азық-түлік", price:3500, unit:"дана" },
+    { name:"Сүт өнімдері", category:"Азық-түлік", price:900, unit:"дана" },
+    { name:"Үйге қажетті тауар", category:"Тұрмыстық тауар", price:2500, unit:"дана" }
+  ];
+
+  const sections = {
+    market: {
+      title:"IZDE МАРКЕТ",
+      subtitle:"Қазақстандық тауарлар мен сауда алаңы",
+      body: marketPage
+    },
+    buyer: {
+      title:"САТЫП АЛУШЫ КАБИНЕТІ",
+      subtitle:"Сатып алуларыңызды бір жерден басқарыңыз",
+      body: buyerPage
+    },
+    seller: {
+      title:"САТУШЫ КАБИНЕТІ",
+      subtitle:"Тауарларыңыз бен сатылымдарыңызды басқарыңыз",
+      body: sellerPage
+    },
+    agriculture: {
+      title:"МАЛ ЖӘНЕ АУЫЛ ШАРУАШЫЛЫҒЫ",
+      subtitle:"Мал, жем-шөп және ауыл шаруашылық өнімдері",
+      body: agriculturePage
+    },
+    vehicles: {
+      title:"IZDE КӨЛІК",
+      subtitle:"Көлік саудасы, автосервис және IZDE TAXI",
+      body: vehiclesPage
+    }
+  };
+
+  function shell(key, content) {
+    const s = sections[key];
+    document.getElementById("izdeInnerContent").innerHTML = `
+      <header class="iz-top">
+        <button class="iz-back" data-action="back">← Басты бет</button>
+        <h2>${s.title}</h2>
+        <p>${s.subtitle}</p>
+      </header>
+      <main class="iz-content">${content}</main>
+    `;
+    document.getElementById("izdeInnerApp").style.display = "block";
+    window.scrollTo(0, 0);
+  }
+
+  function marketPage() {
+    const products = [...demoProducts, ...data.products];
+    return `
+      <div class="iz-section-title">Тауар іздеу</div>
+      <input class="iz-input" id="izMarketSearch" placeholder="Тауар атауын жазыңыз..." />
+      <div class="iz-section-title">Танымал тауарлар</div>
+      <div class="iz-product-grid" id="izMarketList">
+        ${products.map((p,i) => `
+          <div class="iz-card" data-product="${i}">
+            <h3>${esc(p.name)}</h3>
+            <p>${esc(p.category || "Тауар")}</p>
+            <div class="iz-price">${Number(p.price).toLocaleString("kk-KZ")} ₸ / ${esc(p.unit || "дана")}</div>
+            <button class="iz-btn" data-action="add-cart" data-index="${i}">Себетке қосу</button>
+          </div>
+        `).join("")}
+      </div>
+      <div class="iz-card">
+        <h3>🛒 Менің себетім</h3>
+        <p>Себеттегі тауар саны: ${data.cart.length}</p>
+        <button class="iz-btn secondary" data-action="buyer">Сатып алушы бөліміне өту</button>
+      </div>
+      <div class="iz-note">Демо режимі: бұл тауарлар сынақ үшін көрсетілген. Нақты сатушылар мен төлем жүйесі серверге қосылғаннан кейін жұмыс істейді.</div>
+    `;
+  }
+
+  function buyerPage() {
+    const total = data.cart.reduce((sum,p) => sum + Number(p.price), 0);
+    return `
+      <div class="iz-grid">
+        <div class="iz-stat"><strong>${data.cart.length}</strong><span>Себеттегі тауар</span></div>
+        <div class="iz-stat"><strong>${data.orders.length}</strong><span>Тапсырыстар</span></div>
+      </div>
+      <div class="iz-section-title">Менің себетім</div>
+      ${data.cart.length ? data.cart.map((p,i) => `
+        <div class="iz-card">
+          <h3>${esc(p.name)}</h3>
+          <div class="iz-price">${Number(p.price).toLocaleString("kk-KZ")} ₸</div>
+          <button class="iz-btn secondary" data-action="remove-cart" data-index="${i}">Өшіру</button>
+        </div>
+      `).join("") : `<div class="iz-card iz-empty">Себетіңіз әзірге бос.</div>`}
+      <div class="iz-card">
+        <h3>Жалпы сома</h3>
+        <div class="iz-price">${total.toLocaleString("kk-KZ")} ₸</div>
+        <button class="iz-btn" data-action="checkout" ${data.cart.length ? "" : "disabled"}>Тапсырыс беру</button>
+      </div>
+      <div class="iz-section-title">Тапсырыс тарихы</div>
+      ${data.orders.length ? data.orders.map((o,i) => `
+        <div class="iz-card">
+          <h3>Тапсырыс №${i+1}</h3>
+          <p>${esc(o.date)}</p>
+          <p>Тауар саны: ${o.count}</p>
+          <div class="iz-price">${Number(o.total).toLocaleString("kk-KZ")} ₸</div>
+          <p>Мәртебесі: ${esc(o.status)}</p>
+        </div>
+      `).join("") : `<div class="iz-card iz-empty">Әзірге тапсырыс жоқ.</div>`}
+      <div class="iz-note">Онлайн төлем, жеткізуді бақылау және нақты тапсырыс мәртебесі сервер қосылғанда іске қосылады.</div>
+    `;
+  }
+
+  function sellerPage() {
+    const total = data.products.length;
+    return `
+      <div class="iz-grid">
+        <div class="iz-stat"><strong>${total}</strong><span>Менің тауарларым</span></div>
+        <div class="iz-stat"><strong>${data.orders.length}</strong><span>Жүйедегі тапсырыс</span></div>
+      </div>
+      <div class="iz-section-title">➕ Жаңа тауар қосу</div>
+      <div class="iz-card">
+        <form id="izSellerForm">
+          <input class="iz-input" name="name" placeholder="Тауар атауы" required maxlength="80">
+          <input class="iz-input" name="category" placeholder="Санаты" required maxlength="50">
+          <input class="iz-input" name="price" type="number" min="1" placeholder="Бағасы (₸)" required>
+          <input class="iz-input" name="unit" placeholder="Өлшемі (дана, кг, литр)" value="дана">
+          <button class="iz-btn" type="submit">Тауарды сақтау</button>
+        </form>
+      </div>
+      <div class="iz-section-title">Менің тауарларым</div>
+      ${data.products.length ? data.products.map((p,i) => `
+        <div class="iz-card">
+          <h3>${esc(p.name)}</h3>
+          <p>${esc(p.category)}</p>
+          <div class="iz-price">${Number(p.price).toLocaleString("kk-KZ")} ₸</div>
+          <button class="iz-btn secondary" data-action="delete-product" data-index="${i}">Тауарды өшіру</button>
+        </div>
+      `).join("") : `<div class="iz-card iz-empty">Әзірге өз тауарыңызды қоспадыңыз.</div>`}
+      <div class="iz-note">Бұл — сатушы кабинетінің жергілікті демо нұсқасы. Нақты дүкен, қойма, төлем және тапсырыстар сервермен байланыстырылуы керек.</div>
+    `;
+  }
+
+  function agriculturePage() {
+    const categories = [
+      ["🐄","Ірі қара мал","Сиыр, бұқа, бұзау"],
+      ["🐑","Қой және ешкі","Қой, қошқар, ешкі"],
+      ["🐎","Жылқы","Жылқы және құлын"],
+      ["🐓","Құс шаруашылығы","Тауық, үйрек, қаз"],
+      ["🌾","Ауыл өнімдері","Астық, жем-шөп, көкөніс"],
+      ["🚜","Ауыл техникасы","Трактор және жабдықтар"]
+    ];
+    return `
+      <div class="iz-section-title">Ауыл шаруашылығы бағыттары</div>
+      <div class="iz-product-grid">
+        ${categories.map(c => `
+          <div class="iz-card">
+            <div style="font-size:28px">${c[0]}</div>
+            <h3>${c[1]}</h3>
+            <p>${c[2]}</p>
+            <button class="iz-btn secondary" data-action="agri-search" data-category="${esc(c[1])}">Хабарландыруларды қарау</button>
+          </div>
+        `).join("")}
+      </div>
+      <div class="iz-section-title">Хабарландыру беру</div>
+      <div class="iz-card">
+        <form id="izAgriForm">
+          <input class="iz-input" name="name" placeholder="Мал немесе өнім атауы" required>
+          <input class="iz-input" name="category" placeholder="Санаты (мысалы: Ірі қара мал)" required>
+          <input class="iz-input" name="price" type="number" min="1" placeholder="Бағасы (₸)" required>
+          <input class="iz-input" name="phone" type="tel" placeholder="Байланыс телефоны">
+          <button class="iz-btn" type="submit">Хабарландыруды сақтау</button>
+        </form>
+      </div>
+      <div class="iz-note">Мал саудасы, жем-шөп, тұқым, тыңайтқыш, техника және фермерлік қызметтерді бір жерге жинау қарастырылған. Хабарландырулар әзірге осы құрылғыда сақталады.</div>
+    `;
+  }
+
+  function vehiclesPage() {
+    return `
+      <div class="iz-section-title">Көлік қызметтері</div>
+      <div class="iz-card">
+        <h3>🚘 Көлік сатып алу және сату</h3>
+        <p>Жеңіл көлік, жүк көлігі, мотоцикл және арнайы техника.</p>
+        <button class="iz-btn secondary" data-action="vehicle-info">Көлік саудасы</button>
+      </div>
+      <div class="iz-card">
+        <h3>🔧 Автосервис</h3>
+        <p>Жөндеу, диагностика, май ауыстыру және қосалқы бөлшектер.</p>
+        <button class="iz-btn secondary" data-action="vehicle-info">Қызметтерді қарау</button>
+      </div>
+      <div class="iz-card">
+        <h3>🚕 IZDE TAXI</h3>
+        <p>Жолаушыға көлік шақыру, жүргізушіге тапсырыс қабылдау.</p>
+        <input class="iz-input" id="izTaxiFrom" placeholder="Қай жерден?">
+        <input class="iz-input" id="izTaxiTo" placeholder="Қай жерге?">
+        <button class="iz-btn" data-action="taxi-request">Такси шақыру</button>
+      </div>
+      <div class="iz-section-title">Менің демо өтінімдерім</div>
+      ${data.taxiRequests.length ? data.taxiRequests.map((r,i) => `
+        <div class="iz-card">
+          <h3>Такси өтінімі №${i+1}</h3>
+          <p>Бастапқы мекенжай: ${esc(r.from)}</p>
+          <p>Баратын жер: ${esc(r.to)}</p>
+          <p>Мәртебесі: ${esc(r.status)}</p>
+        </div>
+      `).join("") : `<div class="iz-card iz-empty">Әзірге такси өтінімі жоқ.</div>`}
+      <div class="iz-note">Таксиді нақты шақыру, жүргізушіні табу, карта, маршрут және төлем үшін сервер мен геолокация қызметі қажет.</div>
+    `;
+  }
+
+  function showSection(key) {
+    if (!sections[key]) return;
+    shell(key, sections[key].body());
+  }
+
+  const previousOpenPage = window.openPage;
+  const previousGoHome = window.goHome;
+
+  window.openPage = function (key) {
+    if (sections[key]) {
+      showSection(key);
+      return;
+    }
+    document.getElementById("izdeInnerApp").style.display = "none";
+    if (typeof previousOpenPage === "function") previousOpenPage(key);
+  };
+
+  window.goHome = function () {
+    document.getElementById("izdeInnerApp").style.display = "none";
+    if (typeof previousGoHome === "function") previousGoHome();
+  };
+
+  document.addEventListener("click", function (event) {
+    const button = event.target.closest("#izdeInnerApp [data-action]");
+    if (!button) return;
+
+    const action = button.dataset.action;
+    const index = Number(button.dataset.index);
+
+    if (action === "back") {
+      window.goHome();
+    }
+
+    if (action === "buyer") {
+      showSection("buyer");
+    }
+
+    if (action === "add-cart") {
+      const products = [...demoProducts, ...data.products];
+      if (products[index]) {
+        data.cart.push(products[index]);
+        saveData();
+        showSection("market");
+        alert("Тауар себетке қосылды.");
+      }
+    }
+
+    if (action === "remove-cart") {
+      data.cart.splice(index, 1);
+      saveData();
+      showSection("buyer");
+    }
+
+    if (action === "checkout") {
+      if (!data.cart.length) return;
+      const total = data.cart.reduce((sum,p) => sum + Number(p.price), 0);
+      data.orders.push({
+        date: new Date().toLocaleString("kk-KZ"),
+        count: data.cart.length,
+        total: total,
+        status: "Демо тапсырыс қабылданды"
+      });
+      data.cart = [];
+      saveData();
+      showSection("buyer");
+      alert("Демо тапсырыс сақталды.");
+    }
+
+    if (action === "delete-product") {
+      if (confirm("Бұл тауарды өшіресіз бе?")) {
+        data.products.splice(index, 1);
+        saveData();
+        showSection("seller");
+      }
+    }
+
+    if (action === "agri-search") {
+      alert(button.dataset.category + " санаты таңдалды. Нақты хабарландырулар сервер қосылғанда көрсетіледі.");
+    }
+
+    if (action === "vehicle-info") {
+      alert("Бұл қызметтің нақты хабарландырулары келесі кезеңде қосылады.");
+    }
+
+    if (action === "taxi-request") {
+      const from = document.getElementById("izTaxiFrom").value.trim();
+      const to = document.getElementById("izTaxiTo").value.trim();
+      if (!from || !to) {
+        alert("Бастапқы және баратын мекенжайды толтырыңыз.");
+        return;
+      }
+      data.taxiRequests.push({
+        from: from,
+        to: to,
+        status: "Демо өтінім сақталды"
+      });
+      saveData();
+      showSection("vehicles");
+      alert("Демо такси өтінімі сақталды.");
+    }
+  });
+
+  document.addEventListener("submit", function (event) {
+    if (event.target.id === "izSellerForm") {
+      event.preventDefault();
+      const form = new FormData(event.target);
+      const price = Number(form.get("price"));
+      if (!Number.isFinite(price) || price <= 0) {
+        alert("Бағаны дұрыс енгізіңіз.");
+        return;
+      }
+      data.products.push({
+        name: String(form.get("name")).trim(),
+        category: String(form.get("category")).trim(),
+        price: price,
+        unit: String(form.get("unit") || "дана").trim()
+      });
+      saveData();
+      showSection("seller");
+      alert("Тауар демо режимінде сақталды.");
+    }
+
+    if (event.target.id === "izAgriForm") {
+      event.preventDefault();
+      const form = new FormData(event.target);
+      alert("Ауыл шаруашылығы хабарландыруы демо режимінде қабылданды. Келесі кезеңде оны ортақ хабарландыру базасына қосамыз.");
+      event.target.reset();
+    }
+  });
+
+  document.addEventListener("input", function (event) {
+    if (event.target.id !== "izMarketSearch") return;
+    const query = event.target.value.toLowerCase().trim();
+    document.querySelectorAll("#izMarketList [data-product]").forEach(card => {
+      card.style.display = card.textContent.toLowerCase().includes(query) ? "" : "none";
+    });
+  });
+
+})();
+</script>
+
 </body>
 </html>
