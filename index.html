@@ -32,7 +32,7 @@ html {
 }
 
 body {
-  font-family:Arial, sans-serif;
+  font-family:Arial,sans-serif;
   background:var(--bg);
   color:var(--text);
   min-height:100vh;
@@ -291,6 +291,7 @@ button {
   font-size:13px;
   line-height:1.7;
   color:var(--muted);
+  margin-bottom:17px;
 }
 
 .back-button {
@@ -300,6 +301,43 @@ button {
   padding:10px 14px;
   border-radius:11px;
   margin-bottom:18px;
+}
+
+.service-card {
+  width:100%;
+  background:white;
+  border:1px solid #e7eee9;
+  border-radius:15px;
+  padding:16px;
+  margin-bottom:10px;
+  color:var(--text);
+  text-align:left;
+  font-size:14px;
+  font-weight:bold;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.service-card::after {
+  content:"›";
+  color:var(--green);
+  font-size:23px;
+}
+
+.service-card:active {
+  background:#eaf5ef;
+}
+
+.page-note {
+  margin-top:17px;
+  padding:14px;
+  background:#e7f3ed;
+  border-radius:13px;
+  color:var(--dark);
+  font-size:12px;
+  line-height:1.6;
 }
 
 /* BOTTOM NAVIGATION */
@@ -354,9 +392,11 @@ button {
   .category-card strong {
     font-size:10px;
   }
+
   .category-grid {
     gap:7px;
   }
+
   .hero h1 {
     font-size:21px;
   }
@@ -378,9 +418,12 @@ input:focus-visible {
 
 <!-- HEADER -->
 <header class="header">
+
   <div class="header-top">
+
     <div class="brand">
       <div class="dove-logo" aria-label="IZDE көгершін логотипі">🕊️</div>
+
       <div>
         <div class="brand-name">IZDE</div>
         <div class="brand-subtitle">QAZAQSTAN DIGITAL</div>
@@ -389,12 +432,17 @@ input:focus-visible {
 
     <div class="header-actions">
       <button class="header-icon" aria-label="Хабарламалар">♧</button>
-      <button class="header-icon" aria-label="Профиль"
+
+      <button class="header-icon"
+        aria-label="Профиль"
         onclick="openPage('profile')">♙</button>
     </div>
+
   </div>
 
-  <div class="location">📍 Қазақстан • Шымкент • Демо нұсқа</div>
+  <div class="location">
+    📍 Қазақстан • Шымкент • Демо нұсқа
+  </div>
 
   <div class="hero">
     <div class="hero-dove">🕊️</div>
@@ -404,11 +452,15 @@ input:focus-visible {
 
   <div class="search-box">
     <span>⌕</span>
+
     <input id="mainSearch"
       type="search"
-      placeholder="Тауар, қызмет, жұмыс, көлік іздеу...">
+      placeholder="Тауар, қызмет, жұмыс, көлік іздеу..."
+      onkeydown="if(event.key==='Enter')searchIZDE()">
+
     <button onclick="searchIZDE()">Іздеу</button>
   </div>
+
 </header>
 
 <!-- HOME -->
@@ -416,7 +468,7 @@ input:focus-visible {
 
   <div class="section-heading">
     <h2>Негізгі бөлімдер</h2>
-    <span>IZDE • 25</span>
+    <span>IZDE • 15</span>
   </div>
 
   <div class="category-grid" id="categoryGrid">
@@ -436,9 +488,9 @@ input:focus-visible {
       <strong>Сатушы</strong>
     </button>
 
-    <button class="category-card" onclick="openPage('animals')">
+    <button class="category-card" onclick="openPage('agriculture')">
       <span class="category-icon">🐄</span>
-      <strong>Мал саудасы</strong>
+      <strong>Мал және ауыл шаруашылығы</strong>
     </button>
 
     <button class="category-card" onclick="openPage('vehicles')">
@@ -449,11 +501,6 @@ input:focus-visible {
     <button class="category-card" onclick="openPage('jobs')">
       <span class="category-icon">💼</span>
       <strong>Жұмыс</strong>
-    </button>
-
-    <button class="category-card" onclick="openPage('agri')">
-      <span class="category-icon">🌱</span>
-      <strong>Ауыл шаруашылығы</strong>
     </button>
 
     <button class="category-card" onclick="openPage('property')">
@@ -468,7 +515,7 @@ input:focus-visible {
 
     <button class="category-card" onclick="openPage('food')">
       <span class="category-icon">🍽️</span>
-      <strong>Тамақ</strong>
+      <strong>Тамақ және жеткізу</strong>
     </button>
 
     <button class="category-card" onclick="openPage('health')">
@@ -491,105 +538,81 @@ input:focus-visible {
       <strong>Аударма</strong>
     </button>
 
-    <button class="category-card" onclick="openPage('delivery')">
-      <span class="category-icon">📦</span>
-      <strong>Жеткізу</strong>
-    </button>
-
-    <button class="category-card" onclick="openPage('taxi')">
-      <span class="category-icon">🚕</span>
-      <strong>IZDE TAXI</strong>
-    </button>
-
-    <button class="category-card" onclick="openPage('fire')">
-      <span class="category-icon">🚒</span>
-      <strong>Өрт сөндіру бөлімі</strong>
-    </button>
-
-    <button class="category-card" onclick="openPage('fireguard')">
-      <span class="category-icon">🛡️</span>
-      <strong>FIRE GUARD</strong>
-    </button>
-
     <button class="category-card" onclick="openPage('security')">
-      <span class="category-icon">🔐</span>
+      <span class="category-icon">🛡️</span>
       <strong>Қауіпсіздік</strong>
     </button>
 
-    <button class="category-card" onclick="openPage('admin')">
-      <span class="category-icon">⚙️</span>
-      <strong>Әкімшілік</strong>
-    </button>
-
-    <button class="category-card" onclick="openPage('finance')">
-      <span class="category-icon">💳</span>
-      <strong>Қаржы</strong>
-    </button>
-
-    <button class="category-card" onclick="openPage('community')">
-      <span class="category-icon">🤝</span>
-      <strong>Қоғамдастық</strong>
-    </button>
-
-    <button class="category-card" onclick="openPage('government')">
+    <button class="category-card" onclick="openPage('public')">
       <span class="category-icon">🏛️</span>
-      <strong>Мемлекеттік қызметтер</strong>
-    </button>
-
-    <button class="category-card" onclick="openPage('support')">
-      <span class="category-icon">💬</span>
-      <strong>Қолдау орталығы</strong>
-    </button>
-
-    <button class="category-card" onclick="openPage('profile')">
-      <span class="category-icon">👤</span>
-      <strong>Жеке кабинет</strong>
+      <strong>Қоғамдық және мемлекеттік қызметтер</strong>
     </button>
 
   </div>
 
   <div class="promo">
     <h3>🛡️ IZDE FIRE GUARD</h3>
-    <p>Үйіңіздегі қауіпсіздікті бақылауға арналған ақылды жүйе.</p>
-    <button onclick="openPage('fireguard')">Толығырақ</button>
+    <p>
+      Үйіңіздегі газ, түтін, көміртек тотығы және температураны
+      бақылауға арналған ақылды қауіпсіздік жүйесі.
+    </p>
+
+    <button onclick="openPage('security')">
+      Толығырақ
+    </button>
   </div>
 
 </main>
 
 <!-- DYNAMIC SECTION CONTAINER -->
 <section id="sectionPage" class="page">
-  <button class="back-button" onclick="goHome()">← Басты бет</button>
+
+  <button class="back-button" onclick="goHome()">
+    ← Басты бет
+  </button>
+
   <h2 class="page-title" id="pageTitle"></h2>
+
   <p class="page-description" id="pageDescription"></p>
+
   <div id="pageContent"></div>
+
 </section>
 
 <!-- BOTTOM NAVIGATION -->
 <nav class="bottom-nav">
-  <button class="nav-item active" id="navHome"
+
+  <button class="nav-item active"
+    id="navHome"
     onclick="goHome()">
-    <span>⌂</span>Басты бет
+    <span>⌂</span>
+    Басты бет
   </button>
 
   <button class="nav-item"
     onclick="openPage('market')">
-    <span>▦</span>Маркет
+    <span>▦</span>
+    Маркет
   </button>
 
   <button class="nav-item"
     onclick="openPage('buyer')">
-    <span>🛒</span>Тапсырыс
+    <span>🛒</span>
+    Тапсырыс
   </button>
 
   <button class="nav-item"
     onclick="openPage('seller')">
-    <span>🏪</span>Сатушы
+    <span>🏪</span>
+    Сатушы
   </button>
 
   <button class="nav-item"
     onclick="openPage('profile')">
-    <span>♙</span>Профиль
+    <span>♙</span>
+    Профиль
   </button>
+
 </nav>
 
 </div>
@@ -597,66 +620,357 @@ input:focus-visible {
 <script>
 "use strict";
 
-/* IZDE CORE NAVIGATION */
+/* ==========================================
+   IZDE CORE
+   15 НЕГІЗГІ БӨЛІМ + ЖҮЙЕЛІК МӘЗІРЛЕР
+========================================== */
 
 const IZDE_SECTIONS = {
-  market: "IZDE MARKET",
-  buyer: "Сатып алушы кабинеті",
-  seller: "Сатушы кабинеті",
-  animals: "Мал саудасы",
-  vehicles: "Көлік",
-  jobs: "Жұмыс",
-  agri: "Ауыл шаруашылығы",
-  property: "Жылжымайтын мүлік",
-  services: "Қызметтер",
-  food: "Тамақ",
-  health: "Денсаулық",
-  education: "Білім",
-  travel: "Саяхат",
-  translate: "Аударма",
-  delivery: "Жеткізу",
-  taxi: "IZDE TAXI",
-  fire: "Өрт сөндіру бөлімі",
-  fireguard: "IZDE FIRE GUARD",
-  security: "Қауіпсіздік",
-  admin: "Әкімшілік",
-  finance: "Қаржы",
-  community: "Қоғамдастық",
-  government: "Мемлекеттік қызметтер",
-  support: "Қолдау орталығы",
-  profile: "Жеке кабинет"
+
+  market: {
+    title: "IZDE MARKET",
+    description: "Қазақстандық тауарлар мен сауда алаңы.",
+    services: [
+      "Барлық тауарлар",
+      "Тауар іздеу",
+      "Санаттар",
+      "Бағалар мен жеңілдіктер",
+      "Себет",
+      "Тапсырыстар"
+    ]
+  },
+
+  buyer: {
+    title: "Сатып алушы кабинеті",
+    description: "Сатып алушыға арналған жеке басқару орталығы.",
+    services: [
+      "Менің тапсырыстарым",
+      "Сатып алу тарихы",
+      "Таңдаулылар",
+      "Төлемдер",
+      "Пікірлер",
+      "Жеткізуді бақылау"
+    ]
+  },
+
+  seller: {
+    title: "Сатушы кабинеті",
+    description: "Сатылым мен дүкенді басқару орталығы.",
+    services: [
+      "Тауар қосу",
+      "Менің тауарларым",
+      "Қойма",
+      "Тапсырыстар",
+      "Сатылым статистикасы",
+      "Кіріс пен табыс"
+    ]
+  },
+
+  agriculture: {
+    title: "Мал және ауыл шаруашылығы",
+    description: "Мал саудасы мен ауыл шаруашылығына арналған ортақ алаң.",
+    services: [
+      "Мал сату",
+      "Мал сатып алу",
+      "Мал түрлері",
+      "Ауыл шаруашылығы өнімдері",
+      "Ауыл шаруашылығы техникасы",
+      "Тұқым және тыңайтқыш",
+      "Шаруашылық қызметтері"
+    ]
+  },
+
+  vehicles: {
+    title: "Көлік",
+    description: "Көлік саудасы, бөлшектер және такси қызметі.",
+    services: [
+      "Көлік сату",
+      "Көлік сатып алу",
+      "Қосалқы бөлшектер",
+      "Автосервис",
+      "IZDE TAXI",
+      "Жүргізуші кабинеті",
+      "Сапар тарихы"
+    ]
+  },
+
+  jobs: {
+    title: "Жұмыс",
+    description: "Жұмыс іздеушілер мен жұмыс берушілерге арналған алаң.",
+    services: [
+      "Жұмыс іздеу",
+      "Бос жұмыс орындары",
+      "Түйіндеме жасау",
+      "Жұмыс берушілер",
+      "Қызметкер іздеу",
+      "Өтініштер"
+    ]
+  },
+
+  property: {
+    title: "Жылжымайтын мүлік",
+    description: "Үй, пәтер, жер сату және жалға беру.",
+    services: [
+      "Үй сату",
+      "Пәтер сату",
+      "Жер телімдері",
+      "Жалға беру",
+      "Жалға алу",
+      "Жылжымайтын мүлік агенттері"
+    ]
+  },
+
+  services: {
+    title: "Қызметтер",
+    description: "Мамандар мен жергілікті қызмет көрсетушілер.",
+    services: [
+      "Құрылыс",
+      "Жөндеу",
+      "Электрик",
+      "Сантехник",
+      "Тазалық қызметі",
+      "Шеберлер",
+      "Басқа қызметтер"
+    ]
+  },
+
+  food: {
+    title: "Тамақ және жеткізу",
+    description: "Тағамға тапсырыс беру және жеткізуді ұйымдастыру.",
+    services: [
+      "Мейрамханалар",
+      "Кафелер",
+      "Тағам мәзірі",
+      "Азық-түлік",
+      "Тапсырыс беру",
+      "Курьер шақыру",
+      "Жеткізу мәртебесі"
+    ]
+  },
+
+  health: {
+    title: "Денсаулық",
+    description: "Медициналық мекемелер мен мамандар.",
+    services: [
+      "Клиникалар",
+      "Дәрігерлер",
+      "Қабылдауға жазылу",
+      "Медициналық қызметтер",
+      "Дәріханалар",
+      "Қабылдау тарихы"
+    ]
+  },
+
+  education: {
+    title: "Білім",
+    description: "Оқу, курстар және білім беру қызметтері.",
+    services: [
+      "Оқу орындары",
+      "Онлайн курстар",
+      "Мұғалімдер",
+      "Репетиторлар",
+      "Оқу материалдары",
+      "Курсқа тіркелу"
+    ]
+  },
+
+  travel: {
+    title: "Саяхат",
+    description: "Қазақстан бойынша және басқа бағыттарға саяхат.",
+    services: [
+      "Саяхат бағыттары",
+      "Қонақүйлер",
+      "Билеттер",
+      "Турлар",
+      "Демалыс орындары",
+      "Сапар жоспарлау"
+    ]
+  },
+
+  translate: {
+    title: "IZDE Аударма",
+    description: "15 қажетті тілге арналған ортақ аударма қызметі.",
+    services: [
+      "Мәтін аудару",
+      "Дауыс аудару",
+      "Сөйлеуді тану",
+      "Тіл таңдау",
+      "Аударма тарихы",
+      "15 тілдік қолдау"
+    ]
+  },
+
+  security: {
+    title: "Қауіпсіздік",
+    description: "Үй қауіпсіздігі, өрт қауіпсіздігі және арнайы диспетчерлік жүйе.",
+    services: [
+      "IZDE FIRE GUARD",
+      "Газ датчигі",
+      "Түтін датчигі",
+      "Көміртек тотығы датчигі",
+      "Температура бақылауы",
+      "SOS және қауіп туралы хабарлама",
+      "Өрт сөндіру бөлімі",
+      "Диспетчерлік басқару"
+    ]
+  },
+
+  public: {
+    title: "Қоғамдық және мемлекеттік қызметтер",
+    description: "Қоғаммен байланыс және мемлекеттік қызметтерге қол жеткізу.",
+    services: [
+      "Қоғамдастық",
+      "Қоғамдық хабарландырулар",
+      "Жаңалықтар",
+      "Өтініштер",
+      "Мемлекеттік қызметтер",
+      "Анықтамалар",
+      "Қоғамдық ұсыныстар"
+    ]
+  },
+
+  /* ҚОСЫМША ЖҮЙЕЛІК БӨЛІМДЕР */
+
+  profile: {
+    title: "Жеке кабинет",
+    description: "IZDE жеке профилі мен жүйелік басқару мәзірі.",
+    services: [
+      "Жеке мәліметтер",
+      "Баптаулар",
+      "Әкімшілік",
+      "Қаржы",
+      "Қолдау орталығы"
+    ]
+  },
+
+  admin: {
+    title: "Әкімшілік",
+    description: "Әкімшілік басқару.",
+    services: [
+      "Пайдаланушыларды басқару",
+      "Жарнамаларды басқару",
+      "Жүйе мониторингі"
+    ]
+  },
+
+  finance: {
+    title: "Қаржы",
+    description: "Қаржылық есеп пен операцияларды басқару.",
+    services: [
+      "Кірістер",
+      "Шығыстар",
+      "Төлемдер",
+      "Қаржылық есеп"
+    ]
+  },
+
+  support: {
+    title: "Қолдау орталығы",
+    description: "Пайдаланушыларға көмек көрсету.",
+    services: [
+      "Сұрақтар мен жауаптар",
+      "Мәселе туралы хабарлау",
+      "Өтініштер тарихы"
+    ]
+  }
+
 };
 
 let currentPage = "home";
 
+/* ==========================================
+   PAGE NAVIGATION
+========================================== */
+
 function openPage(id) {
+
   if (!Object.prototype.hasOwnProperty.call(
-      IZDE_SECTIONS,id)) return;
+    IZDE_SECTIONS,id
+  )) {
+    return;
+  }
 
   currentPage = id;
 
+  const section = IZDE_SECTIONS[id];
+
   document.getElementById("homePage").style.display = "none";
-  document.getElementById("sectionPage").classList.add("active");
+
+  const sectionPage = document.getElementById("sectionPage");
+  sectionPage.classList.add("active");
 
   document.getElementById("pageTitle").textContent =
-    IZDE_SECTIONS[id];
+    section.title;
 
   document.getElementById("pageDescription").textContent =
-    "Бұл бөлімнің жеке интерфейсі келесі код кезеңінде толықтырылады.";
+    section.description;
 
-  document.getElementById("pageContent").innerHTML = "";
+  const pageContent = document.getElementById("pageContent");
 
-  document.getElementById("navHome").classList.remove("active");
+  pageContent.innerHTML = "";
+
+  section.services.forEach(service => {
+
+    const card = document.createElement("button");
+
+    card.type = "button";
+    card.className = "service-card";
+    card.textContent = service;
+
+    card.addEventListener("click", function() {
+      handleServiceClick(id,service);
+    });
+
+    pageContent.appendChild(card);
+
+  });
+
+  const note = document.createElement("div");
+  note.className = "page-note";
+  note.textContent =
+    "Бұл бөлімнің толық қызметтері мен байланыстары келесі даму кезеңдерінде іске қосылады.";
+
+  pageContent.appendChild(note);
 
   document.querySelectorAll(".nav-item").forEach(item => {
     item.classList.remove("active");
   });
+
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
+/* ==========================================
+   SERVICE CLICK
+========================================== */
+
+function handleServiceClick(sectionId,serviceName) {
+
+  if (
+    sectionId === "security" &&
+    serviceName === "Диспетчерлік басқару"
+  ) {
+    alert(
+      "Диспетчерлік басқару тек ресми рұқсаты бар өрт сөндіру қызметкерлеріне арналған."
+    );
+    return;
+  }
+
+  alert(
+    serviceName +
+    "\n\nБұл қызмет келесі даму кезеңінде толық іске қосылады."
+  );
+}
+
+/* ==========================================
+   HOME NAVIGATION
+========================================== */
+
 function goHome() {
+
   currentPage = "home";
 
   document.getElementById("homePage").style.display = "block";
+
   document.getElementById("sectionPage").classList.remove("active");
 
   document.querySelectorAll(".nav-item").forEach(item => {
@@ -664,44 +978,64 @@ function goHome() {
   });
 
   document.getElementById("navHome").classList.add("active");
+
+  document.querySelectorAll(
+    "#categoryGrid .category-card"
+  ).forEach(card => {
+    card.style.display = "flex";
+  });
+
+  document.getElementById("mainSearch").value = "";
+
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
+/* ==========================================
+   MAIN SEARCH
+========================================== */
+
 function searchIZDE() {
+
   const input = document.getElementById("mainSearch");
-  const query = input.value.trim();
+
+  const query = input.value
+    .trim()
+    .toLocaleLowerCase("kk");
 
   if (!query) {
     input.focus();
     return;
   }
 
-  const cards = document.querySelectorAll(".category-card");
-  const normalized = query.toLocaleLowerCase("kk");
+  goHome();
+
+  const cards = document.querySelectorAll(
+    "#categoryGrid .category-card"
+  );
 
   let found = 0;
 
   cards.forEach(card => {
+
     const match = card.textContent
       .toLocaleLowerCase("kk")
-      .includes(normalized);
+      .includes(query);
 
     card.style.display = match ? "flex" : "none";
-    if (match) found++;
-  });
 
-  document.getElementById("homePage").style.display = "block";
-  document.getElementById("sectionPage").classList.remove("active");
+    if (match) {
+      found++;
+    }
+
+  });
 
   if (!found) {
     alert("Сәйкес бөлім табылмады.");
   }
-}
-</script>
 
-<!-- =================================================
-     КЕЛЕСІ КОДТАР ОСЫ ЖЕРДЕН БАСТАП ҚОСЫЛАДЫ.
-     2-КОД: 1–5 БӨЛІМНІҢ ТОЛЫҚ ІШКІ ДИЗАЙНЫ.
-================================================= -->
+}
+
+</script>
 
 </body>
 </html>
