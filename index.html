@@ -958,8 +958,9 @@ function openPage(id) {
    SERVICE CLICK
 ========================================== */
 
-function handleServiceClick(sectionId,serviceName) {
+function handleServiceClick(sectionId, serviceName) {
 
+  // Қауіпсіздік бөлімі
   if (
     sectionId === "security" &&
     serviceName === "Диспетчерлік басқару"
@@ -970,6 +971,13 @@ function handleServiceClick(sectionId,serviceName) {
     return;
   }
 
+  // IZDE MARKET
+  if (sectionId === "market") {
+    openMarketService(serviceName);
+    return;
+  }
+
+  // Басқа бөлімдер
   alert(
     serviceName +
     "\n\nБұл қызмет келесі даму кезеңінде толық іске қосылады."
