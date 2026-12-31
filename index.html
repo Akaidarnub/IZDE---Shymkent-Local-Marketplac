@@ -2000,6 +2000,242 @@ document.addEventListener("input",function(e){
 =====================================
   */
 (function () {
+  /* ==========================================
+   IZDE MAP — 1-БӨЛІМ / 10
+   НЕГІЗГІ БАСҚАРУ ЖҮЙЕСІ
+========================================== */
+
+const IZDE_MAP_CORE = {
+
+  version: "1.0.0",
+
+  country: "Қазақстан",
+
+  defaultCity: "Шымкент",
+
+  language: "kk",
+
+  settings: {
+    showUserLocation: true,
+    allowSearch: true,
+    allowRouting: true,
+    allowCategories: true,
+    saveHistory: true
+  },
+
+  categories: [
+    {
+      id: "all",
+      name: "Барлығы",
+      icon: "📍"
+    },
+    {
+      id: "shops",
+      name: "Дүкендер",
+      icon: "🏪"
+    },
+    {
+      id: "pharmacies",
+      name: "Дәріханалар",
+      icon: "💊"
+    },
+    {
+      id: "hospitals",
+      name: "Ауруханалар",
+      icon: "🏥"
+    },
+    {
+      id: "restaurants",
+      name: "Мейрамханалар",
+      icon: "🍽️"
+    },
+    {
+      id: "fuel",
+      name: "Жанармай бекеттері",
+      icon: "⛽"
+    },
+    {
+      id: "government",
+      name: "Мемлекеттік мекемелер",
+      icon: "🏛️"
+    },
+    {
+      id: "public",
+      name: "Қоғамдық орындар",
+      icon: "🌳"
+    }
+  ],
+
+  userLocation: null,
+
+  selectedCategory: "all",
+
+  searchQuery: "",
+
+  route: {
+    from: "",
+    to: "",
+    active: false
+  },
+
+  history: [],
+
+  initialized: false
+};
+
+
+/* ==========================================
+   КАРТА ЖҮЙЕСІН БАСТАПҚЫ КҮЙГЕ КЕЛТІРУ
+========================================== */
+
+function izdeMapInitialize() {
+
+  if (IZDE_MAP_CORE.initialized) {
+    return true;
+  }
+
+  IZDE_MAP_CORE.initialized = true;
+
+  return true;
+}
+
+
+/* ==========================================
+   КАТЕГОРИЯЛАРДЫ БАСҚАРУ
+========================================== */
+
+function izdeMapGetCategories() {
+
+  return IZDE_MAP_CORE.categories;
+}
+
+
+function izdeMapSelectCategory(categoryId) {
+
+  const category = IZDE_MAP_CORE.categories.find(
+    item => item.id === categoryId
+  );
+
+  if (!category) {
+    return false;
+  }
+
+  IZDE_MAP_CORE.selectedCategory = categoryId;
+
+  return true;
+}
+
+
+/* ==========================================
+   ІЗДЕУ СҰРАНЫСЫН САҚТАУ
+========================================== */
+
+function izdeMapSetSearch(query) {
+
+  IZDE_MAP_CORE.searchQuery = String(query || "").trim();
+
+  return IZDE_MAP_CORE.searchQuery;
+}
+
+
+/* ==========================================
+   ІЗДЕУ ТАРИХЫ
+========================================== */
+
+function izdeMapSaveHistory(query) {
+
+  const value = String(query || "").trim();
+
+  if (!value) {
+    return false;
+  }
+
+  IZDE_MAP_CORE.history.unshift({
+    query: value,
+    date: new Date().toISOString()
+  });
+
+  IZDE_MAP_CORE.history =
+    IZDE_MAP_CORE.history.slice(0, 30);
+
+  return true;
+}
+
+
+/* ==========================================
+   ПАЙДАЛАНУШЫ ОРНЫН САҚТАУ
+========================================== */
+
+function izdeMapSetLocation(latitude, longitude) {
+
+  const lat = Number(latitude);
+  const lng = Number(longitude);
+
+  if (
+    !Number.isFinite(lat) ||
+    !Number.isFinite(lng) ||
+    lat < -90 ||
+    lat > 90 ||
+    lng < -180 ||
+    lng > 180
+  ) {
+    return false;
+  }
+
+  IZDE_MAP_CORE.userLocation = {
+    latitude: lat,
+    longitude: lng
+  };
+
+  return true;
+}
+
+
+/* ==========================================
+   МАРШРУТ ДЕРЕКТЕРІ
+========================================== */
+
+function izdeMapSetRoute(from, to) {
+
+  const start = String(from || "").trim();
+  const destination = String(to || "").trim();
+
+  if (!start || !destination) {
+    return false;
+  }
+
+  IZDE_MAP_CORE.route = {
+    from: start,
+    to: destination,
+    active: true
+  };
+
+  return true;
+}
+
+
+/* ==========================================
+   КАРТА ЖҮЙЕСІНІҢ КҮЙІ
+========================================== */
+
+function izdeMapGetStatus() {
+
+  return {
+    version: IZDE_MAP_CORE.version,
+    city: IZDE_MAP_CORE.defaultCity,
+    category: IZDE_MAP_CORE.selectedCategory,
+    searchEnabled: IZDE_MAP_CORE.settings.allowSearch,
+    routeEnabled: IZDE_MAP_CORE.settings.allowRouting,
+    initialized: IZDE_MAP_CORE.initialized
+  };
+}
+
+
+/* ==========================================
+   1-БӨЛІМ АЯҚТАЛДЫ
+========================================== */
+
+izdeMapInitialize();
   const oldOpenPage = window.openPage;
 
   const categories = [
