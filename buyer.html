@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087f62">
+<title>IZDE — Сатып алушы</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f7f5;color:#173b32;padding-bottom:30px}
+header{background:linear-gradient(135deg,#064b3c,#087f62);color:white;padding:22px 17px;border-radius:0 0 22px 22px}
+header a{color:white;text-decoration:none;display:inline-block;margin-bottom:17px}
+header h1{font-size:25px;margin-bottom:8px}
+main{padding:15px}
+.card{background:white;border-radius:16px;padding:17px;margin-bottom:14px;border:1px solid #e5ebe8}
+.card h2{font-size:18px;margin-bottom:13px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#eaf5ef;border-radius:12px;padding:14px}
+.stat strong{display:block;font-size:23px;color:#087f62;margin-bottom:5px}
+.action{display:block;width:100%;text-align:left;padding:14px;margin-top:9px;background:#f3f7f5;border:0;border-radius:10px;color:#173b32;font-size:15px}
+input{width:100%;padding:12px;border:1px solid #ccd9d2;border-radius:9px;margin:7px 0 12px;font-size:15px}
+button.primary{width:100%;padding:13px;background:#087f62;color:white;border:0;border-radius:10px;font-weight:bold}
+.order{padding:13px;background:#f3f7f5;border-radius:10px;margin-top:9px}
+.status{color:#087f62;font-weight:bold;font-size:13px;margin-top:5px}
+.empty{color:#71857e;font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+<a href="home.html">← Басты бет</a>
+<h1>🛒 Сатып алушы кабинеті</h1>
+<p>IZDE — сатып алу және тапсырыстарды басқару</p>
+</header>
+
+<main>
+<section class="card">
+<h2>Менің көрсеткіштерім</h2>
+<div class="stats">
+<div class="stat"><strong id="cartCount">0</strong>Себеттегі тауар</div>
+<div class="stat"><strong id="orderCount">0</strong>Тапсырыс</div>
+</div>
+</section>
+
+<section class="card">
+<h2>🔎 Тауар іздеу</h2>
+<input id="search" placeholder="Тауар атауын енгізіңіз">
+<button class="primary" onclick="searchMarket()">IZDE MARKET ашу</button>
+</section>
+
+<section class="card">
+<h2>📦 Менің тапсырыстарым</h2>
+<div id="orders"></div>
+</section>
+
+<section class="card">
+<h2>🛍️ Себет</h2>
+<div id="cartItems"></div>
+<p id="total" style="margin:12px 0;font-weight:bold;color:#087f62">Жалпы: 0 ₸</p>
+<button class="primary" onclick="createOrder()">Тапсырыс беру</button>
+</section>
+
+<section class="card">
+<h2>👤 Сатып алушы профилі</h2>
+<label>Аты-жөні</label>
+<input id="buyerName" placeholder="Аты-жөніңіз">
+<label>Телефон нөмірі</label>
+<input id="buyerPhone" type="tel" placeholder="+7 7XX XXX XX XX">
+<label>Жеткізу мекенжайы</label>
+<input id="buyerAddress" placeholder="Қала, көше, үй">
+<button class="primary" onclick="saveProfile()">Профильді сақтау</button>
+</section>
+</main>
+
+<script>
+const CART_KEY="izde_market_cart";
+const ORDER_KEY="izde_buyer_orders_v1";
+const PROFILE_KEY="izde_buyer_profile_v1";
+
+let cart=JSON.parse(localStorage.getItem(CART_KEY)||"[]");
+let orders=JSON.parse(localStorage.getItem(ORDER_KEY)||"[]");
+
+const catalog=[
+{id:1,name:"Смартфон",price:85000},
+{id:2,name:"Құлаққап",price:12000},
+{id:3,name:"Ерлер киімі",price:15000},
+{id:4,name:"Аяқ киім",price:22000},
+{id:5,name:"Үйге арналған шам",price:8500},
+{id:6,name:"Асүй ыдысы",price:6000},
+{id:7,name:"Көкөніс жиынтығы",price:3500},
+{id:8,name:"Сөмке",price:9000}
+];
+
+function getProduct(id){
+return catalog.find(p=>p.id===id);
+}
+
+function renderCart(){
+const box=document.getElementById("cartItems");
+box.innerHTML="";
+let total=0;
+
+if(!cart.length){
+box.innerHTML='<p class="empty">Себет бос.</p>';
+}else{
+cart.forEach((id,index)=>{
+const p=getProduct(id);
+if(!p)return;
+total+=p.price;
+const item=document.createElement("div");
+item.className="order";
+item.innerHTML=`<strong>${p.name}</strong><p>${p.price.toLocaleString("kk-KZ")} ₸</p><button onclick="removeItem(${index})" style="margin-top:8px;padding:7px;border:0;border-radius:7px">Өшіру</button>`;
+box.appendChild(item);
+});
+}
+
+document.getElementById("cartCount").textContent=cart.length;
+document.getElementById("total").textContent="Жалпы: "+total.toLocaleString("kk-KZ")+" ₸";
+document.getElementById("orderCount").textContent=orders.length;
+}
+
+function removeItem(index){
+cart.splice(index,1);
+localStorage.setItem(CART_KEY,JSON.stringify(cart));
+renderCart();
+}
+
+function renderOrders(){
+const box=document.getElementById("orders");
+box.innerHTML="";
+if(!orders.length){
+box.innerHTML='<p class="empty">Әзірге тапсырыс жоқ.</p>';
+return;
+}
+orders.forEach(order=>{
+const item=document.createElement("div");
+item.className="order";
+item.innerHTML=`<strong>Тапсырыс №${order.id}</strong><p>${order.count} тауар · ${order.total.toLocaleString("kk-KZ")} ₸</p><p class="status">${order.status}</p>`;
+box.appendChild(item);
+});
+}
+
+function createOrder(){
+if(!cart.length){
+alert("Себет бос.");
+return;
+}
+const total=cart.reduce((sum,id)=>{
+const p=getProduct(id);
+return sum+(p?p.price:0);
+},0);
+
+const order={
+id:Date.now(),
+count:cart.length,
+total:total,
+status:"Қабылданды",
+date:new Date().toISOString()
+};
+
+orders.unshift(order);
+localStorage.setItem(ORDER_KEY,JSON.stringify(orders));
+cart=[];
+localStorage.setItem(CART_KEY,JSON.stringify(cart));
+renderCart();
+renderOrders();
+alert("Демо тапсырыс құрылды.");
+}
+
+function saveProfile(){
+const profile={
+name:document.getElementById("buyerName").value.trim(),
+phone:document.getElementById("buyerPhone").value.trim(),
+address:document.getElementById("buyerAddress").value.trim()
+};
+localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));
+alert("Профиль сақталды.");
+}
+
+function searchMarket(){
+const query=document.getElementById("search").value.trim();
+location.href="market.html"+(query?"?search="+encodeURIComponent(query):"");
+}
+
+const profile=JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}");
+document.getElementById("buyerName").value=profile.name||"";
+document.getElementById("buyerPhone").value=profile.phone||"";
+document.getElementById("buyerAddress").value=profile.address||"";
+
+renderCart();
+renderOrders();
+</script>
+</body>
+</html>
