@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f62">
+<title>IZDE — Аударма</title>
+<style>
+:root{
+--green:#087f62;
+--light:#0aa77e;
+--bg:#f3f7f5;
+--text:#17352d;
+--muted:#71847c;
+--border:#e1ebe6;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(135deg,#075d49,#0aa77e);color:white;padding:20px 16px 24px;border-radius:0 0 22px 22px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:800}
+.back{color:white;text-decoration:none;background:#ffffff22;padding:9px 13px;border-radius:10px}
+header h1{font-size:25px;margin:22px 0 7px}
+header p{font-size:13px;opacity:.9;margin:0}
+main{padding:15px;max-width:750px;margin:auto}
+.panel{background:white;border:1px solid var(--border);border-radius:15px;padding:15px;margin-bottom:14px}
+.label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
+select,textarea{width:100%;padding:13px;border:1px solid var(--border);border-radius:10px;background:white;font-size:14px}
+textarea{min-height:140px;resize:vertical;margin-top:8px}
+.languages{display:grid;grid-template-columns:1fr 42px 1fr;align-items:end;gap:8px}
+.swap{height:43px;border:0;border-radius:10px;background:#e6f5ef;color:var(--green);font-size:20px;cursor:pointer}
+.btn{border:0;background:var(--green);color:white;padding:12px 16px;border-radius:10px;font-size:13px;font-weight:bold;cursor:pointer}
+.btn.secondary{background:#e8f3ee;color:var(--green)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.output{background:#f5faf7;border:1px solid var(--border);border-radius:11px;padding:14px;min-height:100px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.muted{font-size:12px;color:var(--muted);line-height:1.5}
+.history-item{padding:12px 0;border-bottom:1px solid var(--border);font-size:13px}
+.history-item:last-child{border:0}
+.history-item strong{display:block;margin-bottom:5px}
+.history-item p{margin:5px 0;color:var(--muted);overflow-wrap:anywhere}
+.empty{text-align:center;color:var(--muted);padding:18px;font-size:13px}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="top">
+<div class="logo">IZDE</div>
+<a class="back" href="home.html">← Басты бет</a>
+</div>
+<h1>Аударма 🌍</h1>
+<p>15 негізгі тіл арасында аударма жасау</p>
+</header>
+
+<main>
+<div class="panel">
+<div class="languages">
+<div>
+<label class="label" for="fromLang">Қай тілден</label>
+<select id="fromLang"></select>
+</div>
+<button class="swap" id="swapBtn" title="Тілдерді ауыстыру">⇄</button>
+<div>
+<label class="label" for="toLang">Қай тілге</label>
+<select id="toLang"></select>
+</div>
+</div>
+
+<label class="label" for="sourceText" style="margin-top:17px">Аударатын мәтін</label>
+<textarea id="sourceText" maxlength="10000" placeholder="Мәтінді осы жерге жазыңыз..."></textarea>
+<p class="muted" id="counter">0 / 10000 таңба</p>
+
+<div class="actions">
+<button class="btn" id="translateBtn">Аудару</button>
+<button class="btn secondary" id="clearBtn">Тазалау</button>
+</div>
+</div>
+
+<div class="panel">
+<label class="label">Аударма нәтижесі</label>
+<div class="output" id="result">Аударма нәтижесі осында көрсетіледі.</div>
+<div class="actions">
+<button class="btn secondary" id="copyBtn">Көшіру</button>
+<button class="btn secondary" id="saveBtn">Сақтау</button>
+</div>
+<p class="muted" id="status">Аударма қызметіне қосылуды күтуде.</p>
+</div>
+
+<div class="panel">
+<label class="label">Соңғы аудармалар</label>
+<div id="history" class="empty">Әзірге сақталған аударма жоқ.</div>
+<button class="btn secondary" id="clearHistoryBtn" style="margin-top:12px">Тарихты тазалау</button>
+</div>
+
+<p class="muted">
+Ескерту: бұл файлдың интерфейсі дайын. Нақты автоматты аударма үшін
+серверлік аударма API қызметін қосу қажет. API қосылмаған кезде
+жалған аударма көрсетілмейді.
+</p>
+</main>
+
+<footer>IZDE TRANSLATE · 15 тілдік аударма жүйесі</footer>
+
+<script>
+const LANGUAGES=[
+{code:"kk",name:"Қазақ тілі"},
+{code:"ru",name:"Орыс тілі"},
+{code:"en",name:"Ағылшын тілі"},
+{code:"uz",name:"Өзбек тілі"},
+{code:"tr",name:"Түрік тілі"},
+{code:"zh",name:"Қытай тілі"},
+{code:"ar",name:"Араб тілі"},
+{code:"de",name:"Неміс тілі"},
+{code:"fr",name:"Француз тілі"},
+{code:"es",name:"Испан тілі"},
+{code:"ko",name:"Корей тілі"},
+{code:"ja",name:"Жапон тілі"},
+{code:"hi",name:"Хинди тілі"},
+{code:"ky",name:"Қырғыз тілі"},
+{code:"tg",name:"Тәжік тілі"}
+];
+
+const HISTORY_KEY="izde_translate_history_v1";
+const API_URL="";
+
+const fromLang=document.getElementById("fromLang");
+const toLang=document.getElementById("toLang");
+const sourceText=document.getElementById("sourceText");
+const result=document.getElementById("result");
+const statusBox=document.getElementById("status");
+
+LANGUAGES.forEach(lang=>{
+const a=document.createElement("option");
+a.value=lang.code;
+a.textContent=lang.name;
+fromLang.appendChild(a);
+
+const b=document.createElement("option");
+b.value=lang.code;
+b.textContent=lang.name;
+toLang.appendChild(b);
+});
+
+fromLang.value="kk";
+toLang.value="ru";
+
+function getHistory(){
+try{
+const data=JSON.parse(localStorage.getItem(HISTORY_KEY));
+return Array.isArray(data)?data:[];
+}catch{return []}
+}
+
+function setStatus(message){
+statusBox.textContent=message;
+}
+
+function getLanguageName(code){
+const lang=LANGUAGES.find(x=>x.code===code);
+return lang?lang.name:code;
+}
+
+sourceText.addEventListener("input",()=>{
+document.getElementById("counter").textContent=
+sourceText.value.length+" / 10000 таңба";
+});
+
+document.getElementById("swapBtn").onclick=()=>{
+const old=fromLang.value;
+fromLang.value=toLang.value;
+toLang.value=old;
+
+const oldText=sourceText.value;
+sourceText.value=result.textContent==="Аударма нәтижесі осында көрсетіледі."
+?"":result.textContent;
+
+result.textContent=oldText||"Аударма нәтижесі осында көрсетіледі.";
+document.getElementById("counter").textContent=
+sourceText.value.length+" / 10000 таңба";
+};
+
+document.getElementById("clearBtn").onclick=()=>{
+sourceText.value="";
+result.textContent="Аударма нәтижесі осында көрсетіледі.";
+document.getElementById("counter").textContent="0 / 10000 таңба";
+setStatus("Мәтін тазаланды.");
+};
+
+document.getElementById("translateBtn").onclick=async()=>{
+const text=sourceText.value.trim();
+
+if(!text){
+alert("Алдымен мәтін енгізіңіз.");
+return;
+}
+
+if(fromLang.value===toLang.value){
+alert("Аударма тілдері бірдей болмауы керек.");
+return;
+}
+
+if(!API_URL){
+setStatus("Нақты аударма сервері әлі қосылмаған. API интеграциясы қажет.");
+alert("Аударма қызметі әзірге демо режимінде. Серверлік API қосылғаннан кейін жұмыс істейді.");
+return;
+}
+
+const button=document.getElementById("translateBtn");
+button.disabled=true;
+button.textContent="Аударылуда...";
+
+try{
+const response=await fetch(API_URL,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+text,
+source:fromLang.value,
+target:toLang.value
+})
+});
+
+if(!response.ok)throw new Error("API қатесі");
+
+const data=await response.json();
+
+if(typeof data.translatedText!=="string"){
+throw new Error("Аударма нәтижесі алынбады");
+}
+
+result.textContent=data.translatedText;
+setStatus("Аударма аяқталды.");
+}catch(error){
+setStatus("Аудару мүмкін болмады. Сервер байланысын тексеріңіз.");
+}finally{
+button.disabled=false;
+button.textContent="Аудару";
+}
+};
+
+document.getElementById("copyBtn").onclick=async()=>{
+const text=result.textContent;
+if(!text||text==="Аударма нәтижесі осында көрсетіледі.")return;
+
+try{
+await navigator.clipboard.writeText(text);
+setStatus("Аударма көшірілді.");
+}catch{
+setStatus("Көшіру мүмкін болмады.");
+}
+};
+
+document.getElementById("saveBtn").onclick=()=>{
+const original=sourceText.value.trim();
+const translated=result.textContent;
+
+if(!original||!translated||translated==="Аударма нәтижесі осында көрсетіледі."){
+alert("Сақтау үшін аударма мәтіні қажет.");
+return;
+}
+
+const history=getHistory();
+history.unshift({
+id:"translation_"+Date.now(),
+from:fromLang.value,
+to:toLang.value,
+original,
+translated,
+date:new Date().toLocaleString("kk-KZ")
+});
+
+try{
+localStorage.setItem(HISTORY_KEY,JSON.stringify(history.slice(0,50)));
+renderHistory();
+setStatus("Аударма тарихқа сақталды.");
+}catch{
+alert("Сақтау мүмкін болмады.");
+}
+};
+
+function renderHistory(){
+const box=document.getElementById("history");
+const history=getHistory();
+box.innerHTML="";
+
+if(!history.length){
+box.className="empty";
+box.textContent="Әзірге сақталған аударма жоқ.";
+return;
+}
+
+box.className="";
+history.forEach(item=>{
+const row=document.createElement("div");
+row.className="history-item";
+
+const title=document.createElement("strong");
+title.textContent=getLanguageName(item.from)+" → "+getLanguageName(item.to);
+
+const original=document.createElement("p");
+original.textContent="Бастапқы: "+item.original;
+
+const translated=document.createElement("p");
+translated.textContent="Аударма: "+item.translated;
+
+const date=document.createElement("p");
+date.textContent=item.date;
+
+row.append(title,original,translated,date);
+box.appendChild(row);
+});
+}
+
+document.getElementById("clearHistoryBtn").onclick=()=>{
+if(!confirm("Барлық аударма тарихын өшіресіз бе?"))return;
+localStorage.removeItem(HISTORY_KEY);
+renderHistory();
+};
+
+renderHistory();
+</script>
+</body>
+</html>
