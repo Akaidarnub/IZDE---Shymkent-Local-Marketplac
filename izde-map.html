@@ -39,10 +39,7 @@ header p{margin:0;font-size:13px}
  margin-bottom:13px;
  box-shadow:0 3px 12px #0000000b;
 }
-.search{
- display:flex;
- gap:7px;
-}
+h3{margin:0 0 13px;font-size:17px}
 input,select,button{
  width:100%;
  padding:12px;
@@ -57,7 +54,36 @@ button{
  font-weight:bold;
  cursor:pointer;
 }
+button:disabled{opacity:.5}
+.search{display:flex;gap:7px}
 .search button{width:95px}
+.location-status{
+ color:#647c70;
+ font-size:12px;
+ line-height:1.5;
+}
+.service-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+}
+.service{
+ background:#eaf5ef;
+ color:#087f62;
+ border:1px solid #d8eee3;
+ padding:13px 5px;
+ min-height:75px;
+ font-size:12px;
+}
+.service span{
+ display:block;
+ font-size:22px;
+ margin-bottom:6px;
+}
+.service.active{
+ background:#087f62;
+ color:white;
+}
 .filters{
  display:grid;
  grid-template-columns:repeat(3,1fr);
@@ -69,21 +95,26 @@ button{
  font-size:12px;
  padding:10px 5px;
 }
-.filter.active{
- background:#087f62;
- color:white;
-}
+.filter.active{background:#087f62;color:white}
 #map{
  width:100%;
  height:430px;
  border-radius:13px;
  z-index:1;
 }
-.location-status{
- color:#647c70;
- font-size:12px;
- line-height:1.5;
+.action{
+ margin-top:9px;
 }
+.secondary{
+ background:#eaf5ef;
+ color:#087f62;
+}
+.form-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:9px;
+}
+.form-grid .full{grid-column:1/-1}
 .place{
  padding:12px 0;
  border-bottom:1px solid #edf1ee;
@@ -95,6 +126,33 @@ button{
  text-align:center;
  padding:20px;
  color:#71877d;
+ font-size:13px;
+}
+.hidden{display:none!important}
+.info{
+ background:#edf7f1;
+ border-radius:10px;
+ padding:11px;
+ font-size:13px;
+ line-height:1.6;
+ margin-top:10px;
+}
+.saved-item{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ padding:10px 0;
+ border-bottom:1px solid #edf1ee;
+ font-size:13px;
+}
+.saved-item button{width:auto;padding:8px;font-size:11px}
+@media(max-width:430px){
+ .service-grid{grid-template-columns:repeat(3,1fr)}
+ .filters{grid-template-columns:repeat(3,1fr)}
+ .form-grid{grid-template-columns:1fr}
+ .form-grid .full{grid-column:auto}
+ #map{height:390px}
 }
 </style>
 </head>
@@ -103,26 +161,237 @@ button{
 
 <header>
  <h1>🗺️ IZDE MAP</h1>
- <p>Қазақстандағы қажетті орындарды бір картадан табыңыз</p>
+ <p>Қазақстанның бірыңғай карта және навигация жүйесі</p>
 </header>
 
 <div class="container">
 
 <a class="back" href="home.html">← Басты бетке қайту</a>
 
+<!-- ІЗДЕУ -->
 <section class="card">
- <h3>📍 Орын іздеу</h3>
+ <h3>📍 Қайда барасыз?</h3>
  <div class="search">
-  <input id="searchInput" placeholder="Мекеме, дүкен, мекенжай...">
+  <input id="searchInput"
+   placeholder="Мекеме, көше, мекенжай...">
   <button onclick="searchPlaces()">Іздеу</button>
  </div>
  <p class="location-status" id="status">
- Карта Шымкент қаласының орталығынан ашылады.
+ Шымкент картасы дайын.
  </p>
 </section>
 
+<!-- БЕС ҚЫЗМЕТ -->
+<section class="card">
+ <h3>🚀 IZDE MAP қызметтері</h3>
+ <div class="service-grid">
+
+  <button class="service active" data-service="map">
+   <span>🗺️</span>Карта
+  </button>
+
+  <button class="service" data-service="bus">
+   <span>🚌</span>IZDE BUS
+  </button>
+
+  <button class="service" data-service="taxi">
+   <span>🚕</span>IZDE TAXI
+  </button>
+
+  <button class="service" data-service="delivery">
+   <span>📦</span>IZDE DELIVERY
+  </button>
+
+  <button class="service" data-service="route">
+   <span>🧭</span>IZDE ROUTE
+  </button>
+
+  <button class="service" data-service="address">
+   <span>📍</span>IZDE ADDRESS
+  </button>
+
+ </div>
+</section>
+
+<!-- BUS -->
+<section class="card hidden" id="busPanel">
+ <h3>🚌 IZDE BUS</h3>
+
+ <label>Автобус бағыты</label>
+ <input id="busSearch" placeholder="Мысалы: 12, 27, 45">
+
+ <button class="action" onclick="searchBus()">
+ Автобус іздеу
+ </button>
+
+ <button class="action secondary" onclick="showBusStops()">
+ Жақын аялдамаларды көрсету
+ </button>
+
+ <div class="info" id="busInfo">
+ Автобус бағыттары мен аялдамалар картасы.
+ Нақты келу уақыты тасымалдаушы деректері қосылғанда көрсетіледі.
+ </div>
+</section>
+
+<!-- TAXI -->
+<section class="card hidden" id="taxiPanel">
+ <h3>🚕 IZDE TAXI</h3>
+
+ <div class="form-grid">
+  <div class="full">
+   <label>Қай жерден?</label>
+   <input id="taxiFrom" placeholder="Бастапқы мекенжай">
+  </div>
+
+  <div class="full">
+   <label>Қайда барасыз?</label>
+   <input id="taxiTo" placeholder="Баратын мекенжай">
+  </div>
+
+  <div>
+   <label>Көлік түрі</label>
+   <select id="taxiType">
+    <option value="standard">Стандарт</option>
+    <option value="comfort">Комфорт</option>
+    <option value="business">Бизнес</option>
+   </select>
+  </div>
+
+  <div>
+   <label>Жолаушылар</label>
+   <select id="taxiPeople">
+    <option>1</option>
+    <option>2</option>
+    <option>3</option>
+    <option>4</option>
+   </select>
+  </div>
+ </div>
+
+ <button class="action" onclick="calculateTaxi()">
+ 💰 Бағаны есептеу
+ </button>
+
+ <div class="info" id="taxiInfo">
+ Такси бағасы маршрут пен көлік түріне байланысты есептеледі.
+ </div>
+
+ <button class="action" onclick="requestTaxi()">
+ 🚕 Такси сұранысын сақтау
+ </button>
+</section>
+
+<!-- DELIVERY -->
+<section class="card hidden" id="deliveryPanel">
+ <h3>📦 IZDE DELIVERY</h3>
+
+ <label>Жіберушінің мекенжайы</label>
+ <input id="deliveryFrom" placeholder="Қай жерден алу керек?">
+
+ <label style="display:block;margin-top:10px">
+ Алушының мекенжайы
+ </label>
+ <input id="deliveryTo" placeholder="Қайда жеткізу керек?">
+
+ <label style="display:block;margin-top:10px">
+ Жүк түрі
+ </label>
+ <select id="deliveryType">
+  <option value="small">Шағын сәлемдеме</option>
+  <option value="medium">Орташа сәлемдеме</option>
+  <option value="large">Үлкен сәлемдеме</option>
+  <option value="food">Тамақ / азық-түлік</option>
+ </select>
+
+ <button class="action" onclick="calculateDelivery()">
+ Жеткізу бағасын есептеу
+ </button>
+
+ <div class="info" id="deliveryInfo">
+ Курьер жеткізуі туралы ақпарат.
+ </div>
+
+ <button class="action" onclick="requestDelivery()">
+ 📦 Жеткізу сұранысын сақтау
+ </button>
+</section>
+
+<!-- ROUTE -->
+<section class="card hidden" id="routePanel">
+ <h3>🧭 IZDE ROUTE</h3>
+
+ <label>Бастапқы нүкте</label>
+ <input id="routeFrom" placeholder="Қай жерден?">
+
+ <label style="display:block;margin-top:10px">
+ Соңғы нүкте
+ </label>
+ <input id="routeTo" placeholder="Қайда барасыз?">
+
+ <label style="display:block;margin-top:10px">
+ Қозғалыс түрі
+ </label>
+ <select id="routeMode">
+  <option value="driving">🚗 Автокөлік</option>
+  <option value="walking">🚶 Жаяу</option>
+  <option value="bus">🚌 Автобус</option>
+ </select>
+
+ <button class="action" onclick="buildRoute()">
+ 🧭 Маршрут құру
+ </button>
+
+ <div class="info" id="routeInfo">
+ Бастапқы және соңғы мекенжайды енгізіңіз.
+ </div>
+</section>
+
+<!-- ADDRESS -->
+<section class="card hidden" id="addressPanel">
+ <h3>📍 IZDE ADDRESS</h3>
+
+ <p class="location-status">
+ Картадан қажетті нүктені таңдаңыз немесе мекенжай іздеңіз.
+ </p>
+
+ <button class="action" onclick="findMyLocation()">
+ Менің орналасқан жерім
+ </button>
+
+ <button class="action secondary" onclick="saveCurrentAddress()">
+ ⭐ Таңдалған мекенжайды сақтау
+ </button>
+
+ <h3 style="margin-top:18px">Сақталған мекенжайлар</h3>
+ <div id="savedAddresses">
+  <div class="empty">Әзірге мекенжай сақталмаған.</div>
+ </div>
+</section>
+
+<!-- КАРТА -->
+<section class="card">
+ <h3>🌍 Қазақстан картасы</h3>
+ <div id="map"></div>
+
+ <button class="action" onclick="findMyLocation()">
+ 📍 Менің орналасқан жерімді көрсету
+ </button>
+
+ <button class="action secondary" onclick="clearRoute()">
+ Маршрутты тазалау
+ </button>
+
+ <p class="location-status">
+ Карта OpenStreetMap негізінде жұмыс істейді.
+ Картадан нүкте таңдағанда оның координаттары алынады.
+ </p>
+</section>
+
+<!-- САНАТТАР -->
 <section class="card">
  <h3>Санаттар</h3>
+
  <div class="filters">
   <button class="filter active" data-category="all">Барлығы</button>
   <button class="filter" data-category="shop">🏪 Дүкендер</button>
@@ -136,18 +405,19 @@ button{
  </div>
 </section>
 
-<section class="card">
- <h3>Қазақстан картасы</h3>
- <div id="map"></div>
- <button style="margin-top:12px" onclick="findMyLocation()">
- 📍 Менің орналасқан жерімді көрсету
- </button>
-</section>
-
+<!-- НӘТИЖЕ -->
 <section class="card">
  <h3>🔎 Табылған орындар</h3>
  <div id="results">
   <div class="empty">Іздеу үшін санатты таңдаңыз.</div>
+ </div>
+</section>
+
+<!-- СҰРАНЫСТАР -->
+<section class="card">
+ <h3>📋 Менің сұраныстарым</h3>
+ <div id="myRequests">
+  <div class="empty">Әзірге сұраныс жоқ.</div>
  </div>
 </section>
 
@@ -156,6 +426,10 @@ button{
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
+// ==================================
+// 1. КАРТА
+// ==================================
+
 const map=L.map("map").setView([42.3154,69.5869],12);
 
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
@@ -164,8 +438,13 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
 }).addTo(map);
 
 let markers=[];
-let selectedCategory="all";
 let userMarker=null;
+let selectedMarker=null;
+let routeLayer=null;
+let selectedCategory="all";
+let selectedPoint=null;
+let taxiDistance=0;
+let deliveryDistance=0;
 
 const categoryNames={
  shop:"Дүкендер",
@@ -199,16 +478,50 @@ function clearMarkers(){
 }
 
 function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,function(char){
-  return {
-   "&":"&amp;",
-   "<":"&lt;",
-   ">":"&gt;",
-   '"':"&quot;",
-   "'":"&#39;"
-  }[char];
- });
+ return String(value).replace(/[&<>"']/g,char=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[char]);
 }
+
+// ==================================
+// 2. ҚЫЗМЕТТЕР МӘЗІРІ
+// ==================================
+
+const panels={
+ bus:"busPanel",
+ taxi:"taxiPanel",
+ delivery:"deliveryPanel",
+ route:"routePanel",
+ address:"addressPanel"
+};
+
+document.querySelectorAll(".service").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".service").forEach(x=>
+   x.classList.remove("active")
+  );
+
+  button.classList.add("active");
+
+  Object.values(panels).forEach(id=>
+   document.getElementById(id).classList.add("hidden")
+  );
+
+  const service=button.dataset.service;
+
+  if(panels[service]){
+   document.getElementById(panels[service]).classList.remove("hidden");
+  }
+
+  if(service==="address")renderAddresses();
+
+  setTimeout(()=>map.invalidateSize(),150);
+ });
+});
+
+// ==================================
+// 3. ОРЫН ІЗДЕУ
+// ==================================
 
 function getCategory(tags){
  if(tags.amenity==="pharmacy")return "pharmacy";
@@ -223,7 +536,8 @@ function getCategory(tags){
 }
 
 function getName(tags){
- return tags.name||tags["name:kk"]||tags["name:ru"]||"Атауы көрсетілмеген орын";
+ return tags.name||tags["name:kk"]||tags["name:ru"]||
+ "Атауы көрсетілмеген орын";
 }
 
 function showResults(places){
@@ -231,17 +545,13 @@ function showResults(places){
  box.innerHTML="";
 
  if(!places.length){
-  box.innerHTML='<div class="empty">Бұл іздеуде орын табылмады.</div>';
+  box.innerHTML='<div class="empty">Орын табылмады.</div>';
   return;
  }
 
  places.forEach(place=>{
   const name=getName(place.tags);
   const category=getCategory(place.tags);
-  const address=[
-   place.tags["addr:street"],
-   place.tags["addr:housenumber"]
-  ].filter(Boolean).join(" ");
 
   const div=document.createElement("div");
   div.className="place";
@@ -250,8 +560,7 @@ function showResults(places){
   strong.textContent=name;
 
   const small=document.createElement("small");
-  small.textContent=(categoryNames[category]||"Орын")+
-   (address?" • "+address:"");
+  small.textContent=categoryNames[category]||"Орын";
 
   const link=document.createElement("a");
   link.href="https://www.openstreetmap.org/?mlat="+
@@ -260,69 +569,98 @@ function showResults(places){
   link.rel="noopener";
   link.textContent="Картадан ашу";
 
+  link.addEventListener("click",event=>{
+   event.preventDefault();
+   map.setView([place.lat,place.lon],17);
+  });
+
   div.append(strong,small,document.createElement("br"),link);
   box.appendChild(div);
  });
 }
 
-async function loadPlaces(category,searchText=""){
- clearMarkers();
- setStatus("Орындар ізделіп жатыр...");
+async function geocode(text){
+ const url="https://nominatim.openstreetmap.org/search?format=jsonv2&"+
+ "q="+encodeURIComponent(text+" Шымкент Қазақстан")+
+ "&limit=5&addressdetails=1";
 
- let query;
+ const response=await fetch(url);
+ if(!response.ok)throw new Error("Мекенжай іздеу қатесі");
 
- if(searchText){
-  const safe=searchText.replace(/[^\p{L}\p{N}\s-]/gu," ").trim();
-  if(!safe){
-   setStatus("Іздеу сөзін енгізіңіз.");
-   return;
-  }
+ const data=await response.json();
 
-  const url="https://nominatim.openstreetmap.org/search?format=jsonv2&"+
-   "q="+encodeURIComponent(safe+" Шымкент Қазақстан")+
-   "&limit=20&addressdetails=1";
+ return data.map(item=>({
+  lat:Number(item.lat),
+  lon:Number(item.lon),
+  name:item.display_name
+ }));
+}
 
-  try{
-   const response=await fetch(url);
-   if(!response.ok)throw new Error("Іздеу қатесі");
-   const data=await response.json();
+async function searchPlaces(){
+ const text=document.getElementById("searchInput").value.trim();
 
-   const places=data.map(item=>({
-    lat:Number(item.lat),
-    lon:Number(item.lon),
-    tags:{name:item.name||item.display_name}
-   }));
-
-   places.forEach(place=>{
-    const marker=L.marker([place.lat,place.lon]).addTo(map);
-    marker.bindPopup(escapeHTML(getName(place.tags)));
-    markers.push(marker);
-   });
-
-   if(places.length){
-    map.setView([places[0].lat,places[0].lon],14);
-   }
-
-   showResults(places);
-   setStatus("Табылған орындар: "+places.length);
-  }catch(error){
-   setStatus("Іздеу қызметіне қосылу мүмкін болмады. Интернетті тексеріңіз.");
-  }
+ if(!text){
+  setStatus("Іздеу сөзін енгізіңіз.");
   return;
  }
 
+ clearMarkers();
+ setStatus("Орын ізделіп жатыр...");
+
+ try{
+  const places=await geocode(text);
+
+  places.forEach(place=>{
+   const marker=L.marker([place.lat,place.lon]).addTo(map);
+   marker.bindPopup(escapeHTML(place.name));
+   markers.push(marker);
+  });
+
+  if(places.length){
+   map.setView([places[0].lat,places[0].lon],15);
+  }
+
+  showResults(places.map(place=>({
+   lat:place.lat,
+   lon:place.lon,
+   tags:{name:place.name}
+  })));
+
+  setStatus("Табылған орындар: "+places.length);
+
+ }catch(error){
+  setStatus("Іздеу қызметіне қосылу мүмкін болмады.");
+ }
+}
+
+document.getElementById("searchInput")
+ .addEventListener("keydown",event=>{
+  if(event.key==="Enter")searchPlaces();
+ });
+
+// ==================================
+// 4. САНАТТАР
+// ==================================
+
+async function loadPlaces(category){
+ clearMarkers();
+ setStatus("Орындар ізделіп жатыр...");
+
  if(category==="all"){
-  setStatus("Карта дайын. Санат таңдаңыз немесе іздеу жасаңыз.");
+  setStatus("Карта дайын. Санатты таңдаңыз.");
   showResults([]);
   return;
  }
 
  const tag=categoryFilters[category];
+ const parts=tag.split("=");
+
  const overpassQuery=
-  '[out:json][timeout:20];area["name"="Shymkent"]["boundary"="administrative"]->.a;'+
-  'nwr["'+tag.split("=")[0]+'"'+
-  (tag.includes("=")?'="'+tag.split("=")[1]+'"':'')+
-  '](area.a);out center 50;';
+ '[out:json][timeout:25];'+
+ 'area["name"="Shymkent"]["boundary"="administrative"]->.a;'+
+ 'nwr["'+parts[0]+'"'+
+ (parts[1]?'="'+parts[1]+'"':'')+
+ '](area.a);out center 50;';
 
  try{
   const response=await fetch(
@@ -333,7 +671,7 @@ async function loadPlaces(category,searchText=""){
    }
   );
 
-  if(!response.ok)throw new Error("Карта деректері қолжетімсіз");
+  if(!response.ok)throw new Error();
 
   const data=await response.json();
 
@@ -350,40 +688,38 @@ async function loadPlaces(category,searchText=""){
   });
 
   showResults(places);
-  setStatus("Табылған орындар: "+places.length+
-   ". Дерек OpenStreetMap картасынан алынды.");
+
+  setStatus("Табылған орындар: "+places.length);
 
  }catch(error){
-  setStatus("Орындарды жүктеу мүмкін болмады. Кейін қайталап көріңіз.");
+  setStatus("Карта деректерін алу мүмкін болмады.");
   showResults([]);
  }
 }
 
-function searchPlaces(){
- const text=document.getElementById("searchInput").value.trim();
- if(!text){
-  setStatus("Іздеу сөзін енгізіңіз.");
-  return;
- }
- loadPlaces("all",text);
-}
-
 document.querySelectorAll(".filter").forEach(button=>{
  button.addEventListener("click",()=>{
-  document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".filter").forEach(x=>
+   x.classList.remove("active")
+  );
+
   button.classList.add("active");
   selectedCategory=button.dataset.category;
   loadPlaces(selectedCategory);
  });
 });
 
+// ==================================
+// 5. GPS
+// ==================================
+
 function findMyLocation(){
  if(!navigator.geolocation){
-  setStatus("Бұл құрылғы геолокацияны қолдамайды.");
+  setStatus("GPS қолжетімсіз.");
   return;
  }
 
- setStatus("Орналасқан жеріңіз анықталып жатыр...");
+ setStatus("Орналасқан жер анықталуда...");
 
  navigator.geolocation.getCurrentPosition(
   position=>{
@@ -393,25 +729,446 @@ function findMyLocation(){
    if(userMarker)map.removeLayer(userMarker);
 
    userMarker=L.marker([lat,lon]).addTo(map)
-    .bindPopup("Сіздің орналасқан жеріңіз")
+    .bindPopup("📍 Сіздің орналасқан жеріңіз")
     .openPopup();
 
+   selectedPoint={lat,lon,name:"Менің орналасқан жерім"};
+
    map.setView([lat,lon],16);
-   setStatus("Орналасқан жеріңіз картада көрсетілді.");
+   setStatus("Орналасқан жеріңіз анықталды.");
   },
   ()=>{
-   setStatus("Геолокацияға рұқсат берілмеді немесе орын анықталмады.");
+   setStatus("GPS рұқсаты берілмеді.");
   },
   {enableHighAccuracy:true,timeout:15000}
  );
 }
 
-document.getElementById("searchInput")
- .addEventListener("keydown",event=>{
-  if(event.key==="Enter")searchPlaces();
+// ==================================
+// 6. КАРТАДАН НҮКТЕ ТАҢДАУ
+// ==================================
+
+map.on("click",event=>{
+ const lat=event.latlng.lat;
+ const lon=event.latlng.lng;
+
+ selectedPoint={
+  lat,
+  lon,
+  name:"Картадан таңдалған нүкте"
+ };
+
+ if(selectedMarker)map.removeLayer(selectedMarker);
+
+ selectedMarker=L.marker([lat,lon]).addTo(map)
+  .bindPopup("📍 Таңдалған нүкте").openPopup();
+
+ setStatus(
+  "Таңдалған координаттар: "+
+  lat.toFixed(5)+", "+lon.toFixed(5)
+ );
+});
+
+// ==================================
+// 7. ADDRESS
+// ==================================
+
+function getAddresses(){
+ try{
+  return JSON.parse(localStorage.getItem("izde_addresses")||"[]");
+ }catch(e){return []}
+}
+
+function saveCurrentAddress(){
+ if(!selectedPoint){
+  alert("Алдымен картадан нүкте таңдаңыз немесе GPS қосыңыз.");
+  return;
+ }
+
+ const name=prompt("Мекенжай атауын енгізіңіз:");
+
+ if(!name||!name.trim())return;
+
+ const addresses=getAddresses();
+
+ addresses.push({
+  id:Date.now(),
+  name:name.trim(),
+  lat:selectedPoint.lat,
+  lon:selectedPoint.lon
  });
 
-setStatus("Шымкент картасы дайын. Санатты таңдаңыз.");
+ localStorage.setItem("izde_addresses",JSON.stringify(addresses));
+
+ renderAddresses();
+ alert("Мекенжай сақталды.");
+}
+
+function renderAddresses(){
+ const box=document.getElementById("savedAddresses");
+ const addresses=getAddresses();
+
+ box.innerHTML="";
+
+ if(!addresses.length){
+  box.innerHTML='<div class="empty">Мекенжай сақталмаған.</div>';
+  return;
+ }
+
+ addresses.forEach(item=>{
+  const div=document.createElement("div");
+  div.className="saved-item";
+
+  const name=document.createElement("strong");
+  name.textContent=item.name;
+
+  const open=document.createElement("button");
+  open.textContent="Көрсету";
+  open.onclick=()=>{
+   map.setView([item.lat,item.lon],17);
+   selectedPoint={lat:item.lat,lon:item.lon,name:item.name};
+  };
+
+  const remove=document.createElement("button");
+  remove.textContent="Өшіру";
+  remove.className="secondary";
+  remove.onclick=()=>{
+   const updated=getAddresses().filter(x=>x.id!==item.id);
+   localStorage.setItem("izde_addresses",JSON.stringify(updated));
+   renderAddresses();
+  };
+
+  div.append(name,open,remove);
+  box.appendChild(div);
+ });
+}
+
+// ==================================
+// 8. ROUTE
+// ==================================
+
+async function buildRoute(){
+ const from=document.getElementById("routeFrom").value.trim();
+ const to=document.getElementById("routeTo").value.trim();
+ const mode=document.getElementById("routeMode").value;
+ const info=document.getElementById("routeInfo");
+
+ if(!from||!to){
+  info.textContent="Бастапқы және соңғы мекенжайды енгізіңіз.";
+  return;
+ }
+
+ info.textContent="Маршрут есептелуде...";
+
+ if(mode!=="driving"){
+  info.textContent=mode==="walking"
+   ?"Жаяу маршрут үшін арнайы жаяу навигация қызметін қосу қажет."
+   :"Автобус маршруты мен ауысуларын есептеу үшін қалалық көлік деректері қажет.";
+  return;
+ }
+
+ try{
+  const points=await Promise.all([geocode(from),geocode(to)]);
+
+  if(!points[0].length||!points[1].length){
+   throw new Error("Мекенжай табылмады");
+  }
+
+  const a=points[0][0];
+  const b=points[1][0];
+
+  const url=
+   "https://router.project-osrm.org/route/v1/driving/"+
+   a.lon+","+a.lat+";"+b.lon+","+b.lat+
+   "?overview=full&geometries=geojson";
+
+  const response=await fetch(url);
+  if(!response.ok)throw new Error();
+
+  const data=await response.json();
+
+  if(data.code!=="Ok"||!data.routes.length)throw new Error();
+
+  const route=data.routes[0];
+
+  clearRoute();
+
+  routeLayer=L.geoJSON(route.geometry,{
+   style:{color:"#087f62",weight:6,opacity:.85}
+  }).addTo(map);
+
+  map.fitBounds(routeLayer.getBounds(),{padding:[25,25]});
+
+  const km=(route.distance/1000).toFixed(1);
+  const minutes=Math.round(route.duration/60);
+
+  info.textContent=
+   "Қашықтық: "+km+" км. Шамамен уақыт: "+
+   minutes+" минут. Автокөлік маршруты.";
+
+ }catch(error){
+  info.textContent="Маршрутты есептеу мүмкін болмады. Мекенжайларды тексеріңіз.";
+ }
+}
+
+function clearRoute(){
+ if(routeLayer){
+  map.removeLayer(routeLayer);
+  routeLayer=null;
+ }
+}
+
+// ==================================
+// 9. TAXI
+// ==================================
+
+async function calculateTaxi(){
+ const from=document.getElementById("taxiFrom").value.trim();
+ const to=document.getElementById("taxiTo").value.trim();
+ const type=document.getElementById("taxiType").value;
+ const info=document.getElementById("taxiInfo");
+
+ if(!from||!to){
+  info.textContent="Екі мекенжайды да енгізіңіз.";
+  return;
+ }
+
+ info.textContent="Қашықтық есептелуде...";
+
+ try{
+  const points=await Promise.all([geocode(from),geocode(to)]);
+  if(!points[0].length||!points[1].length)throw new Error();
+
+  const a=points[0][0],b=points[1][0];
+
+  const response=await fetch(
+   "https://router.project-osrm.org/route/v1/driving/"+
+   a.lon+","+a.lat+";"+b.lon+","+b.lat+
+   "?overview=false"
+  );
+
+  const data=await response.json();
+  if(data.code!=="Ok")throw new Error();
+
+  taxiDistance=data.routes[0].distance/1000;
+
+  const rates={standard:150,comfort:200,business:300};
+  const price=Math.round(500+taxiDistance*rates[type]);
+
+  info.textContent=
+   "Қашықтық: "+taxiDistance.toFixed(1)+" км. "+
+   "Демо тариф бойынша есеп: "+price.toLocaleString("kk-KZ")+
+   " ₸. Бұл нақты тасымалдаушы бағасы емес.";
+
+ }catch(error){
+  info.textContent="Бағаны есептеу мүмкін болмады.";
+ }
+}
+
+function requestTaxi(){
+ const from=document.getElementById("taxiFrom").value.trim();
+ const to=document.getElementById("taxiTo").value.trim();
+
+ if(!from||!to){
+  alert("Мекенжайларды енгізіңіз.");
+  return;
+ }
+
+ addRequest("TAXI",from,to);
+ alert("Такси сұранысы демо ретінде сақталды. Жүргізуші шақырылған жоқ.");
+}
+
+// ==================================
+// 10. DELIVERY
+// ==================================
+
+async function calculateDelivery(){
+ const from=document.getElementById("deliveryFrom").value.trim();
+ const to=document.getElementById("deliveryTo").value.trim();
+ const type=document.getElementById("deliveryType").value;
+ const info=document.getElementById("deliveryInfo");
+
+ if(!from||!to){
+  info.textContent="Екі мекенжайды енгізіңіз.";
+  return;
+ }
+
+ info.textContent="Жеткізу қашықтығы есептелуде...";
+
+ try{
+  const points=await Promise.all([geocode(from),geocode(to)]);
+  if(!points[0].length||!points[1].length)throw new Error();
+
+  const a=points[0][0],b=points[1][0];
+
+  const response=await fetch(
+   "https://router.project-osrm.org/route/v1/driving/"+
+   a.lon+","+a.lat+";"+b.lon+","+b.lat+
+   "?overview=false"
+  );
+
+  const data=await response.json();
+  if(data.code!=="Ok")throw new Error();
+
+  deliveryDistance=data.routes[0].distance/1000;
+
+  const base={small:500,medium:800,large:1200,food:600};
+  const price=Math.round(base[type]+deliveryDistance*100);
+
+  info.textContent=
+   "Қашықтық: "+deliveryDistance.toFixed(1)+
+   " км. Демо жеткізу бағасы: "+
+   price.toLocaleString("kk-KZ")+" ₸.";
+
+ }catch(error){
+  info.textContent="Жеткізу бағасын есептеу мүмкін болмады.";
+ }
+}
+
+function requestDelivery(){
+ const from=document.getElementById("deliveryFrom").value.trim();
+ const to=document.getElementById("deliveryTo").value.trim();
+
+ if(!from||!to){
+  alert("Мекенжайларды енгізіңіз.");
+  return;
+ }
+
+ addRequest("DELIVERY",from,to);
+ alert("Жеткізу сұранысы демо ретінде сақталды. Курьер шақырылған жоқ.");
+}
+
+// ==================================
+// 11. СҰРАНЫСТАР ТАРИХЫ
+// ==================================
+
+function getRequests(){
+ try{
+  return JSON.parse(localStorage.getItem("izde_map_requests")||"[]");
+ }catch(e){return []}
+}
+
+function addRequest(type,from,to){
+ const requests=getRequests();
+
+ requests.unshift({
+  id:Date.now(),
+  type,
+  from,
+  to,
+  date:new Date().toLocaleString("kk-KZ"),
+  status:"Демо сұраныс"
+ });
+
+ localStorage.setItem("izde_map_requests",JSON.stringify(requests.slice(0,50)));
+ renderRequests();
+}
+
+function renderRequests(){
+ const box=document.getElementById("myRequests");
+ const requests=getRequests();
+
+ box.innerHTML="";
+
+ if(!requests.length){
+  box.innerHTML='<div class="empty">Әзірге сұраныс жоқ.</div>';
+  return;
+ }
+
+ requests.forEach(item=>{
+  const div=document.createElement("div");
+  div.className="place";
+
+  const title=document.createElement("strong");
+  title.textContent="IZDE "+item.type;
+
+  const detail=document.createElement("small");
+  detail.textContent=item.from+" → "+item.to;
+
+  const status=document.createElement("p");
+  status.textContent=item.status+" • "+item.date;
+  status.style.fontSize="12px";
+  status.style.color="#71877d";
+
+  div.append(title,detail,status);
+  box.appendChild(div);
+ });
+}
+
+// ==================================
+// 12. BUS
+// ==================================
+
+async function showBusStops(){
+ setStatus("Жақын аялдамалар ізделуде...");
+
+ const center=map.getCenter();
+
+ const query=
+ '[out:json][timeout:20];'+
+ 'node(around:3000,'+center.lat+','+center.lng+
+ ')["highway"="bus_stop"];out 50;';
+
+ try{
+  const response=await fetch(
+   "https://overpass-api.de/api/interpreter",
+   {
+    method:"POST",
+    body:"data="+encodeURIComponent(query)
+   }
+  );
+
+  if(!response.ok)throw new Error();
+
+  const data=await response.json();
+  clearMarkers();
+
+  const places=data.elements;
+
+  places.forEach(item=>{
+   const name=item.tags.name||"Автобус аялдамасы";
+
+   const marker=L.marker([item.lat,item.lon]).addTo(map)
+    .bindPopup(escapeHTML("🚌 "+name));
+
+   markers.push(marker);
+  });
+
+  document.getElementById("busInfo").textContent=
+   "Картадан табылған аялдамалар: "+places.length+
+   ". Нақты автобус қозғалысы мен келу уақыты әлі қосылған жоқ.";
+
+  setStatus("Аялдамалар: "+places.length);
+
+ }catch(error){
+  document.getElementById("busInfo").textContent=
+   "Аялдамаларды жүктеу мүмкін болмады.";
+ }
+}
+
+async function searchBus(){
+ const number=document.getElementById("busSearch").value.trim();
+
+ if(!number){
+  document.getElementById("busInfo").textContent=
+   "Автобус нөмірін енгізіңіз.";
+  return;
+ }
+
+ document.getElementById("busInfo").textContent=
+  number+" бағыты бойынша нақты маршрут деректері әлі қосылмаған. "+
+  "Қалалық тасымалдаушының дерекқоры қажет.";
+}
+
+// ==================================
+// 13. БАСТАПҚЫ ЖҮКТЕУ
+// ==================================
+
+renderAddresses();
+renderRequests();
+
+setStatus("Шымкент картасы дайын.");
+
 </script>
 
 </body>
