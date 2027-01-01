@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087f62">
+<title>IZDE MARKET</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f7f5;color:#173b32;padding-bottom:30px}
+header{background:linear-gradient(135deg,#064b3c,#087f62);color:white;padding:22px 16px;border-radius:0 0 22px 22px}
+header h1{font-size:27px;margin-bottom:8px}
+header p{font-size:14px}
+.back{display:inline-block;color:white;text-decoration:none;margin-bottom:18px}
+.search{display:flex;gap:8px;margin-top:18px}
+.search input{width:100%;min-width:0;padding:13px;border:0;border-radius:10px;font-size:15px}
+.search button{border:0;border-radius:10px;padding:0 16px;background:#e3b84f;font-weight:bold}
+h2{font-size:20px;margin:22px 15px 12px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 12px}
+.category{background:white;border:1px solid #e5ebe8;border-radius:15px;padding:15px 5px;text-align:center;cursor:pointer;color:#173b32}
+.category span{display:block;font-size:27px;margin-bottom:7px}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 12px}
+.product{background:white;border-radius:17px;padding:13px;border:1px solid #e5ebe8}
+.product .photo{height:95px;background:#edf5f1;border-radius:12px;display:grid;place-items:center;font-size:43px;margin-bottom:10px}
+.product h3{font-size:15px;margin-bottom:7px}
+.price{color:#087f62;font-size:17px;font-weight:bold;margin:8px 0}
+.product button{width:100%;padding:10px;border:0;border-radius:9px;background:#087f62;color:white;font-weight:bold}
+.cart{margin:20px 12px;background:#064b3c;color:white;border-radius:15px;padding:17px}
+.cart button{margin-top:10px;padding:10px 15px;border:0;border-radius:9px;background:#e3b84f;font-weight:bold}
+.empty{padding:20px;text-align:center;color:#71857e}
+</style>
+</head>
+<body>
+
+<header>
+<a class="back" href="home.html">← Басты бет</a>
+<h1>🛍️ IZDE MARKET</h1>
+<p>Қазақстандық тауарлар мен сауда алаңы</p>
+<div class="search">
+<input id="marketSearch" placeholder="Тауар атауын іздеу...">
+<button onclick="searchProducts()">Іздеу</button>
+</div>
+</header>
+
+<h2>Сауда санаттары</h2>
+<div class="categories">
+<button class="category" onclick="filterProducts('Барлығы')"><span>🛍️</span>Барлығы</button>
+<button class="category" onclick="filterProducts('Электроника')"><span>📱</span>Электроника</button>
+<button class="category" onclick="filterProducts('Киім')"><span>👕</span>Киім</button>
+<button class="category" onclick="filterProducts('Үй')"><span>🏠</span>Үй заттары</button>
+<button class="category" onclick="filterProducts('Азық-түлік')"><span>🥬</span>Азық-түлік</button>
+<button class="category" onclick="filterProducts('Басқа')"><span>📦</span>Басқа</button>
+</div>
+
+<h2>Тауарлар</h2>
+<div class="products" id="products"></div>
+
+<section class="cart">
+<h2 style="margin:0 0 10px;color:white">🛒 Менің себетім</h2>
+<p id="cartCount">Тауар саны: 0</p>
+<p id="cartTotal">Жалпы: 0 ₸</p>
+<button onclick="showCart()">Себетті көру</button>
+</section>
+
+<script>
+const products = [
+{id:1,name:"Смартфон",category:"Электроника",price:85000,icon:"📱"},
+{id:2,name:"Құлаққап",category:"Электроника",price:12000,icon:"🎧"},
+{id:3,name:"Ерлер киімі",category:"Киім",price:15000,icon:"👕"},
+{id:4,name:"Аяқ киім",category:"Киім",price:22000,icon:"👟"},
+{id:5,name:"Үйге арналған шам",category:"Үй",price:8500,icon:"💡"},
+{id:6,name:"Асүй ыдысы",category:"Үй",price:6000,icon:"🍽️"},
+{id:7,name:"Көкөніс жиынтығы",category:"Азық-түлік",price:3500,icon:"🥬"},
+{id:8,name:"Сөмке",category:"Басқа",price:9000,icon:"👜"}
+];
+
+let cart = JSON.parse(localStorage.getItem("izde_market_cart") || "[]");
+
+function renderProducts(list=products){
+const container=document.getElementById("products");
+container.innerHTML="";
+
+if(!list.length){
+container.innerHTML='<p class="empty">Тауар табылмады.</p>';
+return;
+}
+
+list.forEach(product=>{
+const card=document.createElement("article");
+card.className="product";
+card.innerHTML=`
+<div class="photo">${product.icon}</div>
+<h3>${product.name}</h3>
+<p>${product.category}</p>
+<div class="price">${product.price.toLocaleString("kk-KZ")} ₸</div>
+<button onclick="addToCart(${product.id})">Себетке қосу</button>
+`;
+container.appendChild(card);
+});
+}
+
+function addToCart(id){
+cart.push(id);
+saveCart();
+alert("Тауар себетке қосылды.");
+}
+
+function saveCart(){
+localStorage.setItem("izde_market_cart",JSON.stringify(cart));
+updateCart();
+}
+
+function updateCart(){
+document.getElementById("cartCount").textContent="Тауар саны: "+cart.length;
+const total=cart.reduce((sum,id)=>{
+const product=products.find(item=>item.id===id);
+return sum+(product?product.price:0);
+},0);
+document.getElementById("cartTotal").textContent="Жалпы: "+total.toLocaleString("kk-KZ")+" ₸";
+}
+
+function filterProducts(category){
+renderProducts(category==="Барлығы"?products:products.filter(p=>p.category===category));
+}
+
+function searchProducts(){
+const query=document.getElementById("marketSearch").value.trim().toLowerCase();
+renderProducts(products.filter(p=>p.name.toLowerCase().includes(query)));
+}
+
+function showCart(){
+if(!cart.length){
+alert("Себет бос.");
+return;
+}
+const names=cart.map(id=>products.find(p=>p.id===id)?.name||"Тауар");
+alert("Себеттегі тауарлар:\n"+names.join("\n"));
+}
+
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
