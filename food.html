@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f62">
+<title>IZDE — Тамақ және жеткізу</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7f5;color:#17352c}
+header{background:#087f62;color:white;padding:22px 16px;border-radius:0 0 20px 20px}
+header h1{margin:0 0 7px;font-size:23px}
+header p{margin:0;font-size:13px}
+.container{max-width:850px;margin:auto;padding:16px}
+.back{display:inline-block;margin-bottom:15px;color:#087f62;text-decoration:none;font-weight:bold}
+input,select,textarea{width:100%;padding:13px;margin-bottom:10px;border:1px solid #d5e3dc;border-radius:10px;background:white;font-size:15px}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:5px 0 15px}
+.categories button{white-space:nowrap;border:0;padding:10px 14px;border-radius:20px;background:#e1eee8;color:#176b50}
+.categories button.active{background:#087f62;color:white}
+.card,.form{background:white;border-radius:15px;padding:16px;margin-bottom:13px;box-shadow:0 3px 12px #153d2910}
+.card h3{margin:0 0 8px}
+.price{font-size:19px;color:#087f62;font-weight:bold}
+.info{font-size:13px;color:#71847b;line-height:1.7}
+.action{display:inline-block;border:0;border-radius:10px;padding:11px 15px;background:#087f62;color:white;font-weight:bold;text-decoration:none;margin-top:10px;cursor:pointer}
+.secondary{background:#e1eee8;color:#087f62}
+.empty{text-align:center;padding:25px;color:#71847b}
+h2{font-size:19px}
+textarea{resize:vertical;min-height:75px}
+.cart-total{font-size:19px;font-weight:bold;color:#087f62;margin:12px 0}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🍽 IZDE ТАМАҚ ЖӘНЕ ЖЕТКІЗУ</h1>
+  <p>Қазақстанның дәмі — бір қолданбада</p>
+</header>
+
+<main class="container">
+
+<a class="back" href="./home.html">← Басты бетке қайту</a>
+
+<input id="search" type="search"
+placeholder="Тағам немесе мейрамхана іздеу...">
+
+<div class="categories" id="categories">
+  <button class="active" data-category="Барлығы">Барлығы</button>
+  <button data-category="Ұлттық тағам">Ұлттық тағам</button>
+  <button data-category="Фастфуд">Фастфуд</button>
+  <button data-category="Пицца">Пицца</button>
+  <button data-category="Сусын">Сусын</button>
+  <button data-category="Тәтті">Тәтті</button>
+</div>
+
+<section id="foodList"></section>
+
+<section class="form">
+  <h2>🛒 Менің себетім</h2>
+  <div id="cartList"></div>
+  <div class="cart-total" id="cartTotal">Жалпы: 0 ₸</div>
+  <button class="action" id="clearCart">Себетті тазалау</button>
+</section>
+
+<section class="form">
+  <h2>📦 Тапсырыс беру</h2>
+  <input id="customer" placeholder="Аты-жөніңіз">
+  <input id="phone" type="tel" placeholder="Телефон нөмірі">
+  <input id="address" placeholder="Жеткізу мекенжайы">
+  <textarea id="comment" placeholder="Қосымша түсініктеме"></textarea>
+  <button class="action" id="orderButton">Тапсырысты рәсімдеу</button>
+</section>
+
+<section class="form">
+  <h2>＋ Тағам жариялау</h2>
+
+  <input id="foodName" placeholder="Тағам атауы">
+  <input id="restaurant" placeholder="Мейрамхана немесе дүкен">
+  <select id="foodCategory">
+    <option value="Ұлттық тағам">Ұлттық тағам</option>
+    <option value="Фастфуд">Фастфуд</option>
+    <option value="Пицца">Пицца</option>
+    <option value="Сусын">Сусын</option>
+    <option value="Тәтті">Тәтті</option>
+  </select>
+  <input id="foodPrice" type="number" placeholder="Бағасы (₸)">
+  <input id="foodCity" placeholder="Қала">
+  <input id="foodPhone" type="tel" placeholder="Байланыс телефоны">
+
+  <button class="action" id="publishButton">Тағам жариялау</button>
+</section>
+
+</main>
+
+<script>
+"use strict";
+
+const FOOD_KEY="izde_food_v1";
+const CART_KEY="izde_food_cart_v1";
+const ORDER_KEY="izde_food_orders_v1";
+
+const initialFoods=[
+  {id:1,name:"Бешбармақ",restaurant:"Ұлттық асхана",category:"Ұлттық тағам",price:4500,city:"Шымкент",phone:""},
+  {id:2,name:"Палау",restaurant:"Дәмді асхана",category:"Ұлттық тағам",price:2500,city:"Алматы",phone:""},
+  {id:3,name:"Пицца",restaurant:"Pizza House",category:"Пицца",price:3500,city:"Шымкент",phone:""},
+  {id:4,name:"Бургер",restaurant:"Burger House",category:"Фастфуд",price:2200,city:"Астана",phone:""},
+  {id:5,name:"Шырын",restaurant:"Fresh Bar",category:"Сусын",price:900,city:"Шымкент",phone:""},
+  {id:6,name:"Торт",restaurant:"Sweet House",category:"Тәтті",price:5000,city:"Алматы",phone:""}
+];
+
+function loadArray(key,fallback){
+  try{
+    const value=localStorage.getItem(key);
+    if(value===null)return fallback;
+    const parsed=JSON.parse(value);
+    return Array.isArray(parsed)?parsed:fallback;
+  }catch(error){
+    return fallback;
+  }
+}
+
+let foods=loadArray(FOOD_KEY,initialFoods);
+let cart=loadArray(CART_KEY,[]);
+let orders=loadArray(ORDER_KEY,[]);
+let activeCategory="Барлығы";
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+function formatPrice(value){
+  return Number(value).toLocaleString("kk-KZ")+" ₸";
+}
+
+function saveFoods(){
+  localStorage.setItem(FOOD_KEY,JSON.stringify(foods));
+}
+
+function saveCart(){
+  localStorage.setItem(CART_KEY,JSON.stringify(cart));
+}
+
+function saveOrders(){
+  localStorage.setItem(ORDER_KEY,JSON.stringify(orders));
+}
+
+function renderFoods(){
+  const search=document.getElementById("search").value.trim().toLowerCase();
+
+  const filtered=foods.filter(food=>{
+    const text=(food.name+" "+food.restaurant+" "+food.city).toLowerCase();
+    return text.includes(search)&&
+      (activeCategory==="Барлығы"||food.category===activeCategory);
+  });
+
+  const list=document.getElementById("foodList");
+
+  if(!filtered.length){
+    list.innerHTML='<div class="empty">Тағам табылмады.</div>';
+    return;
+  }
+
+  list.innerHTML=filtered.map(food=>`
+    <article class="card">
+      <h3>${escapeHTML(food.name)}</h3>
+      <div class="price">${formatPrice(food.price)}</div>
+      <div class="info">
+        Мейрамхана: ${escapeHTML(food.restaurant)}<br>
+        Санат: ${escapeHTML(food.category)}<br>
+        Қала: ${escapeHTML(food.city)}
+      </div>
+      <button class="action" data-add="${Number(food.id)}">
+        Себетке қосу
+      </button>
+      ${
+        food.phone
+        ? `<a class="action secondary" href="tel:${encodeURIComponent(food.phone)}">Хабарласу</a>`
+        : ""
+      }
+    </article>
+  `).join("");
+}
+
+function addToCart(id){
+  const food=foods.find(item=>item.id===id);
+  if(!food)return;
+
+  const existing=cart.find(item=>item.id===id);
+
+  if(existing){
+    existing.quantity++;
+  }else{
+    cart.push({
+      id:food.id,
+      name:food.name,
+      price:food.price,
+      quantity:1
+    });
+  }
+
+  saveCart();
+  renderCart();
+}
+
+function renderCart(){
+  const list=document.getElementById("cartList");
+
+  if(!cart.length){
+    list.innerHTML='<div class="empty">Себет бос.</div>';
+  }else{
+    list.innerHTML=cart.map(item=>`
+      <div class="card">
+        <strong>${escapeHTML(item.name)}</strong>
+        <div class="info">
+          ${formatPrice(item.price)} × ${Number(item.quantity)}
+        </div>
+        <button class="action secondary" data-minus="${Number(item.id)}">−</button>
+        <button class="action secondary" data-plus="${Number(item.id)}">+</button>
+        <button class="action" data-remove="${Number(item.id)}">Өшіру</button>
+      </div>
+    `).join("");
+  }
+
+  const total=cart.reduce((sum,item)=>
+    sum+Number(item.price)*Number(item.quantity),0
+  );
+
+  document.getElementById("cartTotal").textContent=
+    "Жалпы: "+formatPrice(total);
+}
+
+function changeQuantity(id,change){
+  const item=cart.find(item=>item.id===id);
+  if(!item)return;
+
+  item.quantity+=change;
+
+  if(item.quantity<=0){
+    cart=cart.filter(item=>item.id!==id);
+  }
+
+  saveCart();
+  renderCart();
+}
+
+function removeFromCart(id){
+  cart=cart.filter(item=>item.id!==id);
+  saveCart();
+  renderCart();
+}
+
+function publishFood(){
+  const name=document.getElementById("foodName").value.trim();
+  const restaurant=document.getElementById("restaurant").value.trim();
+  const category=document.getElementById("foodCategory").value;
+  const price=Number(document.getElementById("foodPrice").value);
+  const city=document.getElementById("foodCity").value.trim();
+  const phone=document.getElementById("foodPhone").value.trim();
+
+  if(!name||!restaurant||!price||!city||!phone){
+    alert("Барлық жолды толтырыңыз.");
+    return;
+  }
+
+  if(price<=0){
+    alert("Бағаны дұрыс енгізіңіз.");
+    return;
+  }
+
+  foods.unshift({
+    id:Date.now(),
+    name,restaurant,category,price,city,phone
+  });
+
+  try{
+    saveFoods();
+  }catch(error){
+    foods.shift();
+    alert("Сақтау мүмкін болмады.");
+    return;
+  }
+
+  document.querySelectorAll(".form input").forEach(input=>{
+    input.value="";
+  });
+
+  activeCategory="Барлығы";
+
+  document.querySelectorAll("#categories button").forEach(button=>{
+    button.classList.toggle(
+      "active",button.dataset.category==="Барлығы"
+    );
+  });
+
+  renderFoods();
+  alert("Тағам осы құрылғыда сақталды.");
+}
+
+function placeOrder(){
+  const customer=document.getElementById("customer").value.trim();
+  const phone=document.getElementById("phone").value.trim();
+  const address=document.getElementById("address").value.trim();
+  const comment=document.getElementById("comment").value.trim();
+
+  if(!cart.length){
+    alert("Алдымен себетке тағам қосыңыз.");
+    return;
+  }
+
+  if(!customer||!phone||!address){
+    alert("Аты-жөніңізді, телефонды және мекенжайды толтырыңыз.");
+    return;
+  }
+
+  const total=cart.reduce((sum,item)=>
+    sum+Number(item.price)*Number(item.quantity),0
+  );
+
+  const order={
+    id:Date.now(),
+    customer,
+    phone,
+    address,
+    comment,
+    items:cart.map(item=>({...item})),
+    total,
+    status:"Жаңа тапсырыс",
+    createdAt:new Date().toISOString()
+  };
+
+  orders.unshift(order);
+
+  try{
+    saveOrders();
+  }catch(error){
+    orders.shift();
+    alert("Тапсырысты сақтау мүмкін болмады.");
+    return;
+  }
+
+  cart=[];
+  saveCart();
+  renderCart();
+
+  document.getElementById("customer").value="";
+  document.getElementById("phone").value="";
+  document.getElementById("address").value="";
+  document.getElementById("comment").value="";
+
+  alert("Тапсырыс осы құрылғыда сақталды. Нөмірі: "+order.id);
+}
+
+document.getElementById("foodList").addEventListener("click",event=>{
+  const button=event.target.closest("[data-add]");
+  if(button)addToCart(Number(button.dataset.add));
+});
+
+document.getElementById("cartList").addEventListener("click",event=>{
+  const plus=event.target.closest("[data-plus]");
+  const minus=event.target.closest("[data-minus]");
+  const remove=event.target.closest("[data-remove]");
+
+  if(plus)changeQuantity(Number(plus.dataset.plus),1);
+  if(minus)changeQuantity(Number(minus.dataset.minus),-1);
+  if(remove)removeFromCart(Number(remove.dataset.remove));
+});
+
+document.getElementById("search").addEventListener("input",renderFoods);
+
+document.getElementById("categories").addEventListener("click",event=>{
+  const button=event.target.closest("button[data-category]");
+  if(!button)return;
+
+  activeCategory=button.dataset.category;
+
+  document.querySelectorAll("#categories button").forEach(item=>{
+    item.classList.toggle("active",item===button);
+  });
+
+  renderFoods();
+});
+
+document.getElementById("clearCart").addEventListener("click",()=>{
+  cart=[];
+  saveCart();
+  renderCart();
+});
+
+document.getElementById("orderButton").addEventListener("click",placeOrder);
+document.getElementById("publishButton").addEventListener("click",publishFood);
+
+renderFoods();
+renderCart();
+</script>
+
+</body>
+</html>
