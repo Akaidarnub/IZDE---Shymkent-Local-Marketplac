@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087f62">
+<title>IZDE — Сатушы кабинеті</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f7f5;color:#173b32;padding-bottom:30px}
+header{background:linear-gradient(135deg,#064b3c,#087f62);color:white;padding:22px 17px;border-radius:0 0 22px 22px}
+header a{color:white;text-decoration:none;display:inline-block;margin-bottom:17px}
+header h1{font-size:25px;margin-bottom:8px}
+main{padding:15px}
+.card{background:white;border:1px solid #e5ebe8;border-radius:16px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;margin-bottom:13px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#eaf5ef;border-radius:12px;padding:13px}
+.stat strong{display:block;color:#087f62;font-size:22px;margin-bottom:5px}
+label{display:block;font-size:14px;margin-top:10px}
+input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #ccd9d2;border-radius:9px;font-size:15px;background:white}
+button{cursor:pointer}
+.primary{width:100%;padding:13px;margin-top:13px;border:0;border-radius:10px;background:#087f62;color:white;font-weight:bold}
+.product,.order{background:#f3f7f5;border-radius:11px;padding:13px;margin-top:10px}
+.product strong,.order strong{display:block;margin-bottom:6px}
+.product button{padding:8px 11px;margin:8px 5px 0 0;border:0;border-radius:7px;background:#087f62;color:white}
+.product button.delete{background:#b83232}
+.muted{font-size:13px;color:#71857e}
+</style>
+</head>
+<body>
+
+<header>
+<a href="home.html">← Басты бет</a>
+<h1>🏬 IZDE Сатушы</h1>
+<p>Дүкеніңізді және тауар қорыңызды басқарыңыз</p>
+</header>
+
+<main>
+
+<section class="card">
+<h2>📊 Сату көрсеткіштері</h2>
+<div class="stats">
+<div class="stat"><strong id="productCount">0</strong>Тауар саны</div>
+<div class="stat"><strong id="stockCount">0</strong>Қоймадағы дана</div>
+<div class="stat"><strong id="soldCount">0</strong>Сатылған дана</div>
+<div class="stat"><strong id="revenue">0 ₸</strong>Жалпы сатылым</div>
+</div>
+</section>
+
+<section class="card">
+<h2>👤 Сатушы профилі</h2>
+<label>Дүкен атауы</label>
+<input id="shopName" placeholder="Дүкен атауы">
+<label>Сатушының аты-жөні</label>
+<input id="sellerName" placeholder="Аты-жөні">
+<label>Телефон</label>
+<input id="sellerPhone" type="tel" placeholder="+7">
+<label>Қала</label>
+<input id="sellerCity" placeholder="Шымкент">
+<button class="primary" onclick="saveSeller()">Профильді сақтау</button>
+</section>
+
+<section class="card">
+<h2>➕ Жаңа тауар қосу</h2>
+<label>Тауар атауы</label>
+<input id="productName" placeholder="Мысалы: Смартфон">
+<label>Санаты</label>
+<select id="productCategory">
+<option>Электроника</option>
+<option>Киім</option>
+<option>Үй заттары</option>
+<option>Азық-түлік</option>
+<option>Басқа</option>
+</select>
+<label>Бағасы (₸)</label>
+<input id="productPrice" type="number" min="1" placeholder="Бағасы">
+<label>Қоймадағы саны</label>
+<input id="productStock" type="number" min="0" placeholder="Дана саны">
+<button class="primary" onclick="addProduct()">Тауарды сақтау</button>
+</section>
+
+<section class="card">
+<h2>📦 Менің тауарларым</h2>
+<div id="productList"></div>
+</section>
+
+<section class="card">
+<h2>🧾 Тапсырыстар</h2>
+<div id="orderList"></div>
+</section>
+
+</main>
+
+<script>
+const PRODUCT_KEY="izde_seller_products_v1";
+const SELLER_KEY="izde_seller_profile_v1";
+const ORDER_KEY="izde_seller_orders_v1";
+
+let products=JSON.parse(localStorage.getItem(PRODUCT_KEY)||"[]");
+let seller=JSON.parse(localStorage.getItem(SELLER_KEY)||"{}");
+let orders=JSON.parse(localStorage.getItem(ORDER_KEY)||"[]");
+
+function saveProducts(){
+localStorage.setItem(PRODUCT_KEY,JSON.stringify(products));
+renderProducts();
+updateStats();
+}
+
+function addProduct(){
+const name=document.getElementById("productName").value.trim();
+const category=document.getElementById("productCategory").value;
+const price=Number(document.getElementById("productPrice").value);
+const stock=Number(document.getElementById("productStock").value);
+
+if(!name||!Number.isFinite(price)||price<=0||!Number.isInteger(stock)||stock<0){
+alert("Тауар атауын, дұрыс бағаны және санын енгізіңіз.");
+return;
+}
+
+products.push({
+id:Date.now(),
+name:name,
+category:category,
+price:price,
+stock:stock,
+sold:0
+});
+
+saveProducts();
+
+document.getElementById("productName").value="";
+document.getElementById("productPrice").value="";
+document.getElementById("productStock").value="";
+
+alert("Тауар демо қоймаға қосылды.");
+}
+
+function renderProducts(){
+const box=document.getElementById("productList");
+box.innerHTML="";
+
+if(!products.length){
+box.textContent="Әзірге тауар қосылмаған.";
+return;
+}
+
+products.forEach(product=>{
+const item=document.createElement("div");
+item.className="product";
+
+const title=document.createElement("strong");
+title.textContent=product.name;
+
+const details=document.createElement("p");
+details.textContent=product.category+" · "+product.price.toLocaleString("kk-KZ")+" ₸ · Қойма: "+product.stock;
+
+const edit=document.createElement("button");
+edit.textContent="Қойма санын өзгерту";
+edit.onclick=()=>changeStock(product.id);
+
+const remove=document.createElement("button");
+remove.textContent="Өшіру";
+remove.className="delete";
+remove.onclick=()=>deleteProduct(product.id);
+
+item.append(title,details,edit,remove);
+box.appendChild(item);
+});
+}
+
+function changeStock(id){
+const product=products.find(p=>p.id===id);
+if(!product)return;
+
+const value=prompt("Жаңа қойма санын енгізіңіз:",product.stock);
+if(value===null)return;
+
+const stock=Number(value);
+if(!Number.isInteger(stock)||stock<0){
+alert("Сан дұрыс емес.");
+return;
+}
+
+product.stock=stock;
+saveProducts();
+}
+
+function deleteProduct(id){
+if(!confirm("Тауарды өшіресіз бе?"))return;
+products=products.filter(p=>p.id!==id);
+saveProducts();
+}
+
+function saveSeller(){
+seller={
+shopName:document.getElementById("shopName").value.trim(),
+sellerName:document.getElementById("sellerName").value.trim(),
+phone:document.getElementById("sellerPhone").value.trim(),
+city:document.getElementById("sellerCity").value.trim()
+};
+
+localStorage.setItem(SELLER_KEY,JSON.stringify(seller));
+alert("Сатушы профилі сақталды.");
+}
+
+function renderOrders(){
+const box=document.getElementById("orderList");
+box.innerHTML="";
+
+if(!orders.length){
+box.textContent="Әзірге тапсырыс жоқ.";
+return;
+}
+
+orders.forEach(order=>{
+const item=document.createElement("div");
+item.className="order";
+item.textContent="Тапсырыс №"+order.id+" · "+order.status;
+box.appendChild(item);
+});
+}
+
+function updateStats(){
+const count=products.reduce((sum,p)=>sum+p.stock,0);
+const sold=products.reduce((sum,p)=>sum+(p.sold||0),0);
+const revenue=products.reduce((sum,p)=>sum+(p.sold||0)*p.price,0);
+
+document.getElementById("productCount").textContent=products.length;
+document.getElementById("stockCount").textContent=count;
+document.getElementById("soldCount").textContent=sold;
+document.getElementById("revenue").textContent=revenue.toLocaleString("kk-KZ")+" ₸";
+}
+
+document.getElementById("shopName").value=seller.shopName||"";
+document.getElementById("sellerName").value=seller.sellerName||"";
+document.getElementById("sellerPhone").value=seller.phone||"";
+document.getElementById("sellerCity").value=seller.city||"";
+
+renderProducts();
+renderOrders();
+updateStats();
+</script>
+
+</body>
+</html>
