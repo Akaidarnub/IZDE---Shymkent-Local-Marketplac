@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f62">
+<title>IZDE — Қауіпсіз кіру</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --green:#087f62;
+ --green2:#0aa77e;
+ --dark:#073d30;
+ --bg:#f1f8f5;
+ --white:#fff;
+ --border:#dcebe5;
+ --text:#142c25;
+}
+body{
+ font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#e5f5ed,#f8fcfa);
+ color:var(--text);
+ min-height:100vh;
+ padding:15px;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.container{max-width:480px;margin:auto}
+.top{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:8px 0 18px;
+}
+.logo{font-size:32px;font-weight:900;color:var(--green)}
+.logo span{color:#d2a83d}
+.lang{
+ border:1px solid var(--border);background:white;
+ border-radius:12px;padding:10px;max-width:155px;
+ color:var(--dark);font-weight:bold;
+}
+.hero{
+ background:linear-gradient(135deg,#087f62,#0aa77e);
+ color:white;border-radius:22px;padding:25px 18px;
+ text-align:center;margin-bottom:18px;
+ position:relative;overflow:hidden;
+}
+.hero h1{font-size:26px;margin-bottom:8px}
+.hero p{font-size:14px;line-height:1.5}
+.card{
+ background:white;border:1px solid var(--border);
+ border-radius:20px;padding:20px;
+ box-shadow:0 7px 25px #164c3510;
+ margin-bottom:15px;
+}
+.steps{display:flex;gap:7px;margin-bottom:20px}
+.step{
+ flex:1;text-align:center;font-size:11px;
+ color:#84958d;
+}
+.step i{
+ display:flex;width:34px;height:34px;
+ border-radius:50%;align-items:center;
+ justify-content:center;margin:0 auto 6px;
+ background:#e9f1ed;font-style:normal;
+ font-weight:bold;
+}
+.step.active{color:var(--green);font-weight:bold}
+.step.active i,.step.done i{
+ background:var(--green);color:white;
+}
+h2{font-size:21px;margin-bottom:8px}
+.desc{font-size:14px;color:#687b72;line-height:1.5;margin-bottom:18px}
+label{display:block;font-size:13px;font-weight:bold;margin:14px 0 7px}
+input{
+ width:100%;padding:15px;border:1px solid var(--border);
+ border-radius:12px;background:#fbfdfc;outline:none;
+}
+input:focus{border-color:var(--green)}
+.btn{
+ width:100%;padding:15px;border:0;border-radius:13px;
+ background:var(--green);color:white;font-weight:bold;
+ margin-top:16px;
+}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.secondary{
+ background:#e8f5ef;color:var(--green);
+ border:1px solid #b8ddcc;
+}
+.notice{
+ background:#eaf8f1;padding:13px;border-radius:12px;
+ color:#28644d;font-size:13px;line-height:1.5;
+ margin:14px 0;
+}
+.warning{
+ background:#fff6e6;padding:12px;border-radius:12px;
+ color:#77551b;font-size:12px;line-height:1.5;
+ margin-top:12px;
+}
+.hidden{display:none!important}
+.icon{
+ width:75px;height:75px;border-radius:22px;
+ display:flex;align-items:center;justify-content:center;
+ background:#e6f7ef;color:var(--green);
+ font-size:38px;margin:5px auto 18px;
+}
+video{
+ width:100%;border-radius:15px;background:#10251d;
+ max-height:320px;object-fit:cover;
+}
+.pin{letter-spacing:8px;text-align:center}
+.footer{text-align:center;font-size:12px;color:#82938b;padding:18px}
+.success{text-align:center;padding:20px}
+.success .icon{background:#dff7e9}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+ <div class="top">
+  <div class="logo">IZDE<span>●</span></div>
+  <select class="lang" id="language" aria-label="Тіл таңдау"></select>
+ </div>
+
+ <div class="hero">
+  <h1 id="welcome">Қош келдіңіз!</h1>
+  <p id="tagline">Бір аккаунт — барлық IZDE қызметтері</p>
+ </div>
+
+ <div class="card">
+
+  <div class="steps">
+   <div class="step active" id="s1"><i>1</i><span id="st1">ЖСН</span></div>
+   <div class="step" id="s2"><i>2</i><span id="st2">Бет-әлпет</span></div>
+   <div class="step" id="s3"><i>3</i><span id="st3">Биометрия</span></div>
+  </div>
+
+  <!-- 1-КЕЗЕҢ -->
+  <section id="stage1">
+   <h2 id="title1">Жеке тұлғаны растау</h2>
+   <p class="desc" id="desc1">Телефон нөмірі мен ЖСН енгізіңіз.</p>
+
+   <label id="phoneLabel">Телефон нөмірі</label>
+   <input id="phone" type="tel" inputmode="tel"
+    placeholder="+7 777 123 45 67" autocomplete="tel">
+
+   <label id="iinLabel">ЖСН (ИИН)</label>
+   <input id="iin" type="text" inputmode="numeric"
+    maxlength="12" placeholder="12 сан" autocomplete="off">
+
+   <div class="notice" id="privacy">
+    🔒 Жеке деректер қорғалған серверде өңделуі тиіс.
+   </div>
+
+   <button class="btn" onclick="nextStage2()" id="continue1">
+    Жалғастыру →
+   </button>
+  </section>
+
+  <!-- 2-КЕЗЕҢ -->
+  <section id="stage2" class="hidden">
+   <div class="icon">👤</div>
+   <h2 id="title2">Бет-әлпетті тексеру</h2>
+   <p class="desc" id="desc2">
+    Камераны қосып, бетіңізді кадрдың ортасына орналастырыңыз.
+   </p>
+
+   <video id="camera" autoplay muted playsinline class="hidden"></video>
+
+   <div class="notice" id="faceNotice">
+    📷 Бұл кезеңде тірі адамның бейнесін тексеру қажет.
+    Фото немесе дайын бейне тіркеуді растамайды.
+   </div>
+
+   <button class="btn" onclick="startCamera()" id="cameraBtn">
+    Камераны қосу
+   </button>
+
+   <button class="btn secondary hidden" onclick="captureFace()" id="captureBtn">
+    Камерадағы бейнені тексеру
+   </button>
+
+   <button class="btn secondary" onclick="backStage(1)" id="back1">
+    ← Артқа
+   </button>
+
+   <p class="warning" id="faceWarning">
+    Ескерту: камераны қосу адамның жеке басын автоматты түрде
+    растамайды. Ол үшін серверлік Liveness және сәйкестендіру
+    жүйесі қажет.
+   </p>
+  </section>
+
+  <!-- 3-КЕЗЕҢ -->
+  <section id="stage3" class="hidden">
+   <div class="icon">☝️</div>
+   <h2 id="title3">Саусақ ізі</h2>
+   <p class="desc" id="desc3">
+    Телефоныңыз қолдаса, биометрияны қосыңыз.
+   </p>
+
+   <div class="notice" id="fingerNotice">
+    🔐 Саусақ ізі телефонның қорғалған биометриялық жүйесі
+    арқылы тексеріледі.
+   </div>
+
+   <button class="btn" onclick="registerFingerprint()" id="fingerBtn">
+    Саусақ ізін қосу
+   </button>
+
+   <button class="btn secondary" onclick="showPin()" id="pinBtn">
+    Саусақ ізі жоқ — PIN орнату
+   </button>
+
+   <div id="pinArea" class="hidden">
+    <label id="pinLabel">4–6 таңбалы PIN-код</label>
+    <input id="pin" type="password" inputmode="numeric"
+     maxlength="6" class="pin" placeholder="••••">
+    <button class="btn" onclick="finishWithPin()" id="savePin">
+     PIN сақтау
+    </button>
+   </div>
+
+   <button class="btn secondary" onclick="backStage(2)" id="back2">
+    ← Артқа
+   </button>
+  </section>
+
+  <!-- АЯҚТАЛДЫ -->
+  <section id="finished" class="hidden success">
+   <div class="icon">✓</div>
+   <h2 id="successTitle">Тіркелу аяқталды!</h2>
+   <p class="desc" id="successDesc">
+    IZDE аккаунтыңыз құрылды.
+   </p>
+  </section>
+
+ </div>
+
+ <div class="footer" id="footer">
+  IZDE © 2027 · Қауіпсіздік — басты басымдық
+ </div>
+</div>
+
+<script>
+"use strict";
+
+/* =====================================
+   IZDE — 15 ТІЛДІК ЖҮЙЕ
+===================================== */
+
+const languages = {
+ kk:["Қазақша","Қош келдіңіз!","Бір аккаунт — барлық IZDE қызметтері",
+ "ЖСН","Бет-әлпет","Биометрия","Жеке тұлғаны растау",
+ "Телефон нөмірі мен ЖСН енгізіңіз.","Телефон нөмірі",
+ "ЖСН (ИИН)","Жеке деректер қорғалған серверде өңделуі тиіс.",
+ "Жалғастыру →","Бет-әлпетті тексеру",
+ "Камераны қосып, бетіңізді кадрдың ортасына орналастырыңыз.",
+ "Камераны қосу","Камерадағы бейнені тексеру","← Артқа",
+ "Саусақ ізі","Телефоныңыз қолдаса, биометрияны қосыңыз.",
+ "Саусақ ізін қосу","Саусақ ізі жоқ — PIN орнату",
+ "4–6 таңбалы PIN-код","PIN сақтау","Тіркелу аяқталды!",
+ "IZDE аккаунтыңыз құрылды.","Қауіпсіздік — басты басымдық"],
+
+ ru:["Русский","Добро пожаловать!","Один аккаунт — все сервисы IZDE",
+ "ИИН","Лицо","Биометрия","Подтверждение личности",
+ "Введите номер телефона и ИИН.","Номер телефона","ИИН",
+ "Личные данные должны обрабатываться на защищённом сервере.",
+ "Продолжить →","Проверка лица",
+ "Включите камеру и расположите лицо по центру.",
+ "Включить камеру","Проверить изображение","← Назад",
+ "Отпечаток пальца","Если телефон поддерживает, включите биометрию.",
+ "Добавить отпечаток","Нет отпечатка — установить PIN",
+ "PIN-код из 4–6 цифр","Сохранить PIN","Регистрация завершена!",
+ "Ваш аккаунт IZDE создан.","Безопасность — главный приоритет"],
+
+ en:["English","Welcome!","One account — all IZDE services",
+ "IIN","Face","Biometrics","Identity verification",
+ "Enter your phone number and IIN.","Phone number","IIN",
+ "Personal data must be processed on a secure server.",
+ "Continue →","Face verification",
+ "Turn on the camera and center your face.",
+ "Turn on camera","Check camera image","← Back",
+ "Fingerprint","Enable biometrics if your phone supports it.",
+ "Add fingerprint","No fingerprint — set a PIN",
+ "4–6 digit PIN","Save PIN","Registration complete!",
+ "Your IZDE account has been created.","Security is our priority"],
+
+ tr:["Türkçe","Hoş geldiniz!","Tek hesap — tüm IZDE hizmetleri",
+ "Kimlik No","Yüz","Biyometri","Kimlik doğrulama",
+ "Telefon numaranızı ve kimlik numaranızı girin.","Telefon numarası","Kimlik numarası",
+ "Kişisel veriler güvenli sunucuda işlenmelidir.",
+ "Devam et →","Yüz doğrulama",
+ "Kamerayı açın ve yüzünüzü ortalayın.","Kamerayı aç",
+ "Görüntüyü kontrol et","← Geri","Parmak izi",
+ "Telefonunuz destekliyorsa biyometriyi etkinleştirin.",
+ "Parmak izi ekle","Parmak izi yok — PIN belirle",
+ "4–6 haneli PIN","PIN kaydet","Kayıt tamamlandı!",
+ "IZDE hesabınız oluşturuldu.","Güvenlik önceliğimizdir"],
+
+ zh:["中文","欢迎！","一个账户 — 所有 IZDE 服务",
+ "身份号码","人脸","生物识别","身份验证",
+ "请输入电话号码和身份号码。","电话号码","身份号码",
+ "个人数据必须在安全服务器上处理。","继续 →",
+ "人脸验证","打开摄像头，将脸放在画面中央。",
+ "打开摄像头","检查摄像头画面","← 返回","指纹",
+ "如果手机支持，请启用生物识别。","添加指纹",
+ "没有指纹 — 设置 PIN","4–6 位 PIN","保存 PIN",
+ "注册完成！","您的 IZDE 账户已创建。","安全是我们的首要任务"],
+
+ az:["Azərbaycanca","Xoş gəlmisiniz!","Bir hesab — bütün IZDE xidmətləri",
+ "Şəxsiyyət nömrəsi","Üz","Biometriya","Şəxsiyyətin təsdiqi",
+ "Telefon nömrənizi və şəxsiyyət nömrənizi daxil edin.",
+ "Telefon nömrəsi","Şəxsiyyət nömrəsi",
+ "Şəxsi məlumatlar təhlükəsiz serverdə işlənməlidir.",
+ "Davam et →","Üzün yoxlanması",
+ "Kameranı açın və üzünüzü mərkəzə yerləşdirin.",
+ "Kameranı aç","Görüntünü yoxla","← Geri","Barmaq izi",
+ "Telefon dəstəkləyirsə biometrikanı aktiv edin.",
+ "Barmaq izi əlavə et","Barmaq izi yoxdur — PIN təyin et",
+ "4–6 rəqəmli PIN","PIN saxla","Qeydiyyat tamamlandı!",
+ "IZDE hesabınız yaradıldı.","Təhlükəsizlik əsas prioritetdir"],
+
+ uz:["O‘zbek tili","Xush kelibsiz!","Bitta akkaunt — barcha IZDE xizmatlari",
+ "JSHSHIR","Yuz","Biometriya","Shaxsni tasdiqlash",
+ "Telefon raqamingiz va JSHSHIRni kiriting.",
+ "Telefon raqami","JSHSHIR",
+ "Shaxsiy ma'lumotlar himoyalangan serverda qayta ishlanishi kerak.",
+ "Davom etish →","Yuzni tekshirish",
+ "Kamerani yoqing va yuzingizni markazga joylashtiring.",
+ "Kamerani yoqish","Tasvirni tekshirish","← Orqaga","Barmoq izi",
+ "Telefoningiz qo‘llab-quvvatlasa, biometrikani yoqing.",
+ "Barmoq izini qo‘shish","Barmoq izi yo‘q — PIN o‘rnatish",
+ "4–6 xonali PIN","PINni saqlash","Ro‘yxatdan o‘tish tugadi!",
+ "IZDE akkauntingiz yaratildi.","Xavfsizlik — bosh ustuvorlik"],
+
+ fr:["Français","Bienvenue !","Un compte — tous les services IZDE",
+ "Identifiant","Visage","Biométrie","Vérification d'identité",
+ "Saisissez votre numéro de téléphone et votre identifiant.",
+ "Téléphone","Identifiant","Les données doivent être traitées sur un serveur sécurisé.",
+ "Continuer →","Vérification du visage",
+ "Activez la caméra et centrez votre visage.",
+ "Activer la caméra","Vérifier l'image","← Retour","Empreinte digitale",
+ "Activez la biométrie si votre téléphone le permet.",
+ "Ajouter une empreinte","Pas d'empreinte — définir un PIN",
+ "PIN de 4 à 6 chiffres","Enregistrer le PIN","Inscription terminée !",
+ "Votre compte IZDE est créé.","La sécurité est notre priorité"],
+
+ de:["Deutsch","Willkommen!","Ein Konto — alle IZDE-Dienste",
+ "Identifikationsnummer","Gesicht","Biometrie","Identitätsprüfung",
+ "Geben Sie Telefonnummer und Identifikationsnummer ein.",
+ "Telefonnummer","Identifikationsnummer",
+ "Persönliche Daten müssen auf einem sicheren Server verarbeitet werden.",
+ "Weiter →","Gesichtsprüfung","Schalten Sie die Kamera ein und zentrieren Sie Ihr Gesicht.",
+ "Kamera einschalten","Bild überprüfen","← Zurück","Fingerabdruck",
+ "Aktivieren Sie die Biometrie, falls unterstützt.",
+ "Fingerabdruck hinzufügen","Kein Fingerabdruck — PIN festlegen",
+ "4–6-stellige PIN","PIN speichern","Registrierung abgeschlossen!",
+ "Ihr IZDE-Konto wurde erstellt.","Sicherheit hat höchste Priorität"],
+
+ es:["Español","¡Bienvenido!","Una cuenta — todos los servicios IZDE",
+ "Identificación","Rostro","Biometría","Verificación de identidad",
+ "Introduce tu teléfono y número de identificación.",
+ "Teléfono","Identificación","Los datos deben procesarse en un servidor seguro.",
+ "Continuar →","Verificación facial","Activa la cámara y centra tu rostro.",
+ "Activar cámara","Comprobar imagen","← Atrás","Huella dactilar",
+ "Activa la biometría si tu teléfono lo permite.",
+ "Añadir huella","Sin huella — establecer PIN","PIN de 4–6 dígitos",
+ "Guardar PIN","¡Registro completado!","Tu cuenta IZDE ha sido creada.",
+ "La seguridad es nuestra prioridad"],
+
+ ar:["العربية","مرحباً!","حساب واحد — جميع خدمات IZDE",
+ "رقم الهوية","الوجه","القياسات الحيوية","التحقق من الهوية",
+ "أدخل رقم الهاتف ورقم الهوية.","رقم الهاتف","رقم الهوية",
+ "يجب معالجة البيانات الشخصية على خادم آمن.",
+ "متابعة ←","التحقق من الوجه","شغّل الكاميرا وضع وجهك في المنتصف.",
+ "تشغيل الكاميرا","فحص الصورة","رجوع ←","بصمة الإصبع",
+ "فعّل القياسات الحيوية إذا كان هاتفك يدعمها.",
+ "إضافة بصمة","لا توجد بصمة — تعيين PIN","رمز PIN من 4–6 أرقام",
+ "حفظ PIN","اكتمل التسجيل!","تم إنشاء حساب IZDE الخاص بك.",
+ "الأمان هو أولويتنا"],
+
+ hi:["हिन्दी","स्वागत है!","एक खाता — सभी IZDE सेवाएँ",
+ "पहचान संख्या","चेहरा","बायोमेट्रिक्स","पहचान सत्यापन",
+ "अपना फोन नंबर और पहचान संख्या दर्ज करें।",
+ "फोन नंबर","पहचान संख्या","व्यक्तिगत डेटा सुरक्षित सर्वर पर संसाधित होना चाहिए।",
+ "जारी रखें →","चेहरा सत्यापन","कैमरा चालू करें और चेहरा बीच में रखें।",
+ "कैमरा चालू करें","चित्र जांचें","← वापस","फिंगरप्रिंट",
+ "यदि आपका फोन समर्थन करता है तो बायोमेट्रिक्स चालू करें।",
+ "फिंगरप्रिंट जोड़ें","फिंगरप्रिंट नहीं — PIN सेट करें",
+ "4–6 अंकों का PIN","PIN सहेजें","पंजीकरण पूरा हुआ!",
+ "आपका IZDE खाता बनाया गया।","सुरक्षा हमारी प्राथमिकता है"],
+
+ pt:["Português","Bem-vindo!","Uma conta — todos os serviços IZDE",
+ "Identificação","Rosto","Biometria","Verificação de identidade",
+ "Insira seu telefone e número de identificação.",
+ "Telefone","Identificação","Os dados devem ser processados num servidor seguro.",
+ "Continuar →","Verificação facial","Ligue a câmera e centralize seu rosto.",
+ "Ligar câmera","Verificar imagem","← Voltar","Impressão digital",
+ "Ative a biometria se o telefone for compatível.",
+ "Adicionar impressão","Sem impressão — definir PIN",
+ "PIN de 4–6 dígitos","Salvar PIN","Cadastro concluído!",
+ "Sua conta IZDE foi criada.","Segurança é nossa prioridade"],
+
+ ko:["한국어","환영합니다!","하나의 계정 — 모든 IZDE 서비스",
+ "식별 번호","얼굴","생체 인식","신원 확인",
+ "전화번호와 식별 번호를 입력하세요.","전화번호","식별 번호",
+ "개인 데이터는 보안 서버에서 처리해야 합니다.",
+ "계속 →","얼굴 확인","카메라를 켜고 얼굴을 중앙에 맞추세요.",
+ "카메라 켜기","영상 확인","← 뒤로","지문",
+ "휴대전화가 지원하면 생체 인식을 활성화하세요.",
+ "지문 추가","지문 없음 — PIN 설정","4–6자리 PIN",
+ "PIN 저장","등록 완료!","IZDE 계정이 생성되었습니다.",
+ "보안이 최우선입니다"],
+
+ ja:["日本語","ようこそ！","1つのアカウントですべてのIZDEサービス",
+ "識別番号","顔","生体認証","本人確認",
+ "電話番号と識別番号を入力してください。",
+ "電話番号","識別番号","個人データは安全なサーバーで処理する必要があります。",
+ "続行 →","顔認証","カメラを起動して顔を中央に合わせてください。",
+ "カメラを起動","映像を確認","← 戻る","指紋",
+ "対応端末では生体認証を有効にしてください。",
+ "指紋を追加","指紋なし — PINを設定","4〜6桁のPIN",
+ "PINを保存","登録完了！","IZDEアカウントが作成されました。",
+ "セキュリティを最優先します"]
+};
+
+const langNames={
+ kk:"🇰🇿 Қазақша",ru:"🇷🇺 Русский",en:"🇬🇧 English",
+ tr:"🇹🇷 Türkçe",zh:"🇨🇳 中文",az:"🇦🇿 Azərbaycanca",
+ uz:"🇺🇿 O‘zbek tili",fr:"🇫🇷 Français",de:"🇩🇪 Deutsch",
+ es:"🇪🇸 Español",ar:"🇸🇦 العربية",hi:"🇮🇳 हिन्दी",
+ pt:"🇵🇹 Português",ko:"🇰🇷 한국어",ja:"🇯🇵 日本語"
+};
+
+const ids=[
+ "welcome","tagline","st1","st2","st3","title1","desc1",
+ "phoneLabel","iinLabel","privacy","continue1","title2",
+ "desc2","cameraBtn","captureBtn","back1","title3","desc3",
+ "fingerNotice","fingerBtn","pinBtn","pinLabel","savePin",
+ "successTitle","successDesc","footer"
+];
+
+const language=document.getElementById("language");
+
+Object.entries(langNames).forEach(([id,name])=>{
+ const opt=document.createElement("option");
+ opt.value=id;opt.textContent=name;
+ language.appendChild(opt);
+});
+
+function setLanguage(code){
+ const t=languages[code]||languages.kk;
+ ids.forEach((id,index)=>{
+  const el=document.getElementById(id);
+  if(el)el.textContent=t[index+1];
+ });
+ document.documentElement.lang=code;
+ document.documentElement.dir=code==="ar"?"rtl":"ltr";
+ localStorage.setItem("izde_selected_language",code);
+}
+language.value=localStorage.getItem("izde_selected_language")||"kk";
+setLanguage(language.value);
+language.addEventListener("change",()=>setLanguage(language.value));
+
+/* =====================================
+   БІР АККАУНТ ҚАҒИДАСЫ — ДЕМО
+===================================== */
+
+const ACCOUNT_KEY="izde_account_registered_v1";
+
+if(localStorage.getItem(ACCOUNT_KEY)){
+ document.getElementById("stage1").classList.add("hidden");
+ document.getElementById("stage2").classList.add("hidden");
+ document.getElementById("stage3").classList.add("hidden");
+ document.getElementById("finished").classList.remove("hidden");
+}
+
+/* =====================================
+   1. ТЕЛЕФОН + ЖСН
+===================================== */
+
+function showStage(n){
+ [1,2,3].forEach(i=>{
+  document.getElementById("stage"+i).classList.toggle("hidden",i!==n);
+  document.getElementById("s"+i).classList.toggle("active",i===n);
+  document.getElementById("s"+i).classList.toggle("done",i<n);
+ });
+}
+
+function nextStage2(){
+ const phone=document.getElementById("phone").value.trim();
+ const iin=document.getElementById("iin").value.trim();
+
+ if(!/^\+?[\d\s()-]{10,18}$/.test(phone)){
+  alert("Телефон нөмірін дұрыс енгізіңіз.");
+  return;
+ }
+ if(!/^\d{12}$/.test(iin)){
+  alert("ЖСН 12 саннан тұруы керек.");
+  return;
+ }
+
+ if(localStorage.getItem(ACCOUNT_KEY)){
+  alert("Бұл құрылғыда тіркелу аяқталған.");
+  return;
+ }
+
+ showStage(2);
+}
+
+/* =====================================
+   2. КАМЕРА
+===================================== */
+
+let cameraStream=null;
+let faceChecked=false;
+
+async function startCamera(){
+ try{
+  cameraStream=await navigator.mediaDevices.getUserMedia({
+   video:{facingMode:"user"},audio:false
+  });
+  const video=document.getElementById("camera");
+  video.srcObject=cameraStream;
+  video.classList.remove("hidden");
+  document.getElementById("cameraBtn").classList.add("hidden");
+  document.getElementById("captureBtn").classList.remove("hidden");
+ }catch(error){
+  alert("Камераны қосу мүмкін болмады. Рұқсатты тексеріңіз.");
+ }
+}
+
+function captureFace(){
+ if(!cameraStream)return;
+
+ // Бұл тек камера ағынының бар екенін тексереді.
+ // Нақты Liveness және бет сәйкестігі серверде орындалады.
+ faceChecked=true;
+
+ cameraStream.getTracks().forEach(track=>track.stop());
+ cameraStream=null;
+
+ document.getElementById("camera").classList.add("hidden");
+ document.getElementById("captureBtn").classList.add("hidden");
+
+ alert("Камера тексерілді. Нақты бет сәйкестігін сервер растауы қажет.");
+
+ showStage(3);
+}
+
+/* =====================================
+   3. WEB AUTHENTICATION / PIN
+===================================== */
+
+async function registerFingerprint(){
+ if(!window.PublicKeyCredential){
+  alert("Бұл браузер биометриялық кіруді қолдамайды. PIN баламасын қолданыңыз.");
+  return;
+ }
+
+ alert(
+  "Саусақ ізі үшін серверден бір реттік қауіпсіз challenge және " +
+  "WebAuthn тіркеу параметрлері қажет. Сервер қосылған соң іске қосылады."
+ );
+}
+
+function showPin(){
+ document.getElementById("pinArea").classList.remove("hidden");
+}
+
+function finishWithPin(){
+ const pin=document.getElementById("pin").value;
+
+ if(!/^\d{4,6}$/.test(pin)){
+  alert("4–6 таңбалы PIN енгізіңіз.");
+  return;
+ }
+ if(!faceChecked){
+  alert("Алдымен бет-әлпетті тексеріңіз.");
+  return;
+ }
+
+ // Тек демонстрациялық аяқтау белгісі.
+ // PIN мен ЖСН браузерде сақталмайды.
+ localStorage.setItem(ACCOUNT_KEY,"demo_registered");
+
+ document.getElementById("stage1").classList.add("hidden");
+ document.getElementById("stage2").classList.add("hidden");
+ document.getElementById("stage3").classList.add("hidden");
+ document.getElementById("finished").classList.remove("hidden");
+}
+
+/* =====================================
+   АРТҚА ҚАЙТУ
+===================================== */
+
+function backStage(n){
+ if(cameraStream){
+  cameraStream.getTracks().forEach(track=>track.stop());
+  cameraStream=null;
+ }
+ showStage(n);
+}
+</script>
+</body>
+</html>
