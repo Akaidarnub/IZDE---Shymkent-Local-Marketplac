@@ -1120,29 +1120,6 @@ async function loadAIModel(){
   }
 }
 
-async function switchCamera(){
-  const wasDetecting =
-    document.getElementById("aiDetectionToggle").checked;
-
-  facingMode =
-    facingMode === "environment" ? "user" : "environment";
-
-  if(cameraStream){
-    await startCamera();
-
-    if(wasDetecting && cameraStream){
-      document.getElementById("aiDetectionToggle").checked = true;
-      data.settings.personDetection = true;
-      saveData();
-
-      await startDetection();
-    }
-  }else{
-    setCameraStatus(
-      "Камера режимі ауыстырылды. Енді камераны қос."
-    );
-  }
-}
 
 function stopDetection(){
   detectionRunning=false;
