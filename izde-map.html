@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f62">
+<title>IZDE MAP — Қазақстан картасы</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f6f4;
+ color:#18352c;
+}
+header{
+ background:linear-gradient(135deg,#075b48,#0aa77e);
+ color:white;
+ padding:20px 16px;
+ border-radius:0 0 22px 22px;
+}
+header h1{margin:0 0 7px;font-size:24px}
+header p{margin:0;font-size:13px}
+.container{max-width:950px;margin:auto;padding:14px}
+.back{
+ display:inline-block;
+ margin:0 0 13px;
+ color:#087f62;
+ text-decoration:none;
+ font-weight:bold;
+}
+.card{
+ background:white;
+ border-radius:15px;
+ padding:14px;
+ margin-bottom:13px;
+ box-shadow:0 3px 12px #0000000b;
+}
+.search{
+ display:flex;
+ gap:7px;
+}
+input,select,button{
+ width:100%;
+ padding:12px;
+ border:1px solid #d9e6df;
+ border-radius:10px;
+ font-size:14px;
+}
+button{
+ background:#087f62;
+ color:white;
+ border:0;
+ font-weight:bold;
+ cursor:pointer;
+}
+.search button{width:95px}
+.filters{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:7px;
+}
+.filter{
+ background:#eaf5ef;
+ color:#087f62;
+ font-size:12px;
+ padding:10px 5px;
+}
+.filter.active{
+ background:#087f62;
+ color:white;
+}
+#map{
+ width:100%;
+ height:430px;
+ border-radius:13px;
+ z-index:1;
+}
+.location-status{
+ color:#647c70;
+ font-size:12px;
+ line-height:1.5;
+}
+.place{
+ padding:12px 0;
+ border-bottom:1px solid #edf1ee;
+}
+.place strong{display:block;margin-bottom:5px}
+.place small{color:#71877d}
+.place a{color:#087f62;font-size:13px}
+.empty{
+ text-align:center;
+ padding:20px;
+ color:#71877d;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>🗺️ IZDE MAP</h1>
+ <p>Қазақстандағы қажетті орындарды бір картадан табыңыз</p>
+</header>
+
+<div class="container">
+
+<a class="back" href="home.html">← Басты бетке қайту</a>
+
+<section class="card">
+ <h3>📍 Орын іздеу</h3>
+ <div class="search">
+  <input id="searchInput" placeholder="Мекеме, дүкен, мекенжай...">
+  <button onclick="searchPlaces()">Іздеу</button>
+ </div>
+ <p class="location-status" id="status">
+ Карта Шымкент қаласының орталығынан ашылады.
+ </p>
+</section>
+
+<section class="card">
+ <h3>Санаттар</h3>
+ <div class="filters">
+  <button class="filter active" data-category="all">Барлығы</button>
+  <button class="filter" data-category="shop">🏪 Дүкендер</button>
+  <button class="filter" data-category="pharmacy">💊 Дәріхана</button>
+  <button class="filter" data-category="hospital">🏥 Аурухана</button>
+  <button class="filter" data-category="food">🍽️ Тамақтану</button>
+  <button class="filter" data-category="fuel">⛽ Жанармай</button>
+  <button class="filter" data-category="government">🏢 Мемлекеттік</button>
+  <button class="filter" data-category="transport">🚕 Көлік</button>
+  <button class="filter" data-category="education">🎓 Білім</button>
+ </div>
+</section>
+
+<section class="card">
+ <h3>Қазақстан картасы</h3>
+ <div id="map"></div>
+ <button style="margin-top:12px" onclick="findMyLocation()">
+ 📍 Менің орналасқан жерімді көрсету
+ </button>
+</section>
+
+<section class="card">
+ <h3>🔎 Табылған орындар</h3>
+ <div id="results">
+  <div class="empty">Іздеу үшін санатты таңдаңыз.</div>
+ </div>
+</section>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+const map=L.map("map").setView([42.3154,69.5869],12);
+
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
+ maxZoom:19,
+ attribution:'&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+let markers=[];
+let selectedCategory="all";
+let userMarker=null;
+
+const categoryNames={
+ shop:"Дүкендер",
+ pharmacy:"Дәріханалар",
+ hospital:"Ауруханалар",
+ food:"Тамақтану орындары",
+ fuel:"Жанармай бекеттері",
+ government:"Мемлекеттік мекемелер",
+ transport:"Көлік қызметтері",
+ education:"Білім беру орындары"
+};
+
+const categoryFilters={
+ shop:'shop',
+ pharmacy:'amenity=pharmacy',
+ hospital:'amenity=hospital',
+ food:'amenity=restaurant',
+ fuel:'amenity=fuel',
+ government:'office=government',
+ transport:'amenity=taxi',
+ education:'amenity=school'
+};
+
+function setStatus(message){
+ document.getElementById("status").textContent=message;
+}
+
+function clearMarkers(){
+ markers.forEach(marker=>map.removeLayer(marker));
+ markers=[];
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,function(char){
+  return {
+   "&":"&amp;",
+   "<":"&lt;",
+   ">":"&gt;",
+   '"':"&quot;",
+   "'":"&#39;"
+  }[char];
+ });
+}
+
+function getCategory(tags){
+ if(tags.amenity==="pharmacy")return "pharmacy";
+ if(tags.amenity==="hospital"||tags.amenity==="clinic")return "hospital";
+ if(tags.amenity==="restaurant"||tags.amenity==="cafe")return "food";
+ if(tags.amenity==="fuel")return "fuel";
+ if(tags.office==="government")return "government";
+ if(tags.amenity==="taxi")return "transport";
+ if(tags.amenity==="school"||tags.amenity==="university")return "education";
+ if(tags.shop)return "shop";
+ return "all";
+}
+
+function getName(tags){
+ return tags.name||tags["name:kk"]||tags["name:ru"]||"Атауы көрсетілмеген орын";
+}
+
+function showResults(places){
+ const box=document.getElementById("results");
+ box.innerHTML="";
+
+ if(!places.length){
+  box.innerHTML='<div class="empty">Бұл іздеуде орын табылмады.</div>';
+  return;
+ }
+
+ places.forEach(place=>{
+  const name=getName(place.tags);
+  const category=getCategory(place.tags);
+  const address=[
+   place.tags["addr:street"],
+   place.tags["addr:housenumber"]
+  ].filter(Boolean).join(" ");
+
+  const div=document.createElement("div");
+  div.className="place";
+
+  const strong=document.createElement("strong");
+  strong.textContent=name;
+
+  const small=document.createElement("small");
+  small.textContent=(categoryNames[category]||"Орын")+
+   (address?" • "+address:"");
+
+  const link=document.createElement("a");
+  link.href="https://www.openstreetmap.org/?mlat="+
+   place.lat+"&mlon="+place.lon+"#map=18/"+place.lat+"/"+place.lon;
+  link.target="_blank";
+  link.rel="noopener";
+  link.textContent="Картадан ашу";
+
+  div.append(strong,small,document.createElement("br"),link);
+  box.appendChild(div);
+ });
+}
+
+async function loadPlaces(category,searchText=""){
+ clearMarkers();
+ setStatus("Орындар ізделіп жатыр...");
+
+ let query;
+
+ if(searchText){
+  const safe=searchText.replace(/[^\p{L}\p{N}\s-]/gu," ").trim();
+  if(!safe){
+   setStatus("Іздеу сөзін енгізіңіз.");
+   return;
+  }
+
+  const url="https://nominatim.openstreetmap.org/search?format=jsonv2&"+
+   "q="+encodeURIComponent(safe+" Шымкент Қазақстан")+
+   "&limit=20&addressdetails=1";
+
+  try{
+   const response=await fetch(url);
+   if(!response.ok)throw new Error("Іздеу қатесі");
+   const data=await response.json();
+
+   const places=data.map(item=>({
+    lat:Number(item.lat),
+    lon:Number(item.lon),
+    tags:{name:item.name||item.display_name}
+   }));
+
+   places.forEach(place=>{
+    const marker=L.marker([place.lat,place.lon]).addTo(map);
+    marker.bindPopup(escapeHTML(getName(place.tags)));
+    markers.push(marker);
+   });
+
+   if(places.length){
+    map.setView([places[0].lat,places[0].lon],14);
+   }
+
+   showResults(places);
+   setStatus("Табылған орындар: "+places.length);
+  }catch(error){
+   setStatus("Іздеу қызметіне қосылу мүмкін болмады. Интернетті тексеріңіз.");
+  }
+  return;
+ }
+
+ if(category==="all"){
+  setStatus("Карта дайын. Санат таңдаңыз немесе іздеу жасаңыз.");
+  showResults([]);
+  return;
+ }
+
+ const tag=categoryFilters[category];
+ const overpassQuery=
+  '[out:json][timeout:20];area["name"="Shymkent"]["boundary"="administrative"]->.a;'+
+  'nwr["'+tag.split("=")[0]+'"'+
+  (tag.includes("=")?'="'+tag.split("=")[1]+'"':'')+
+  '](area.a);out center 50;';
+
+ try{
+  const response=await fetch(
+   "https://overpass-api.de/api/interpreter",
+   {
+    method:"POST",
+    body:"data="+encodeURIComponent(overpassQuery)
+   }
+  );
+
+  if(!response.ok)throw new Error("Карта деректері қолжетімсіз");
+
+  const data=await response.json();
+
+  const places=data.elements.map(item=>({
+   lat:item.lat??item.center?.lat,
+   lon:item.lon??item.center?.lon,
+   tags:item.tags||{}
+  })).filter(x=>Number.isFinite(x.lat)&&Number.isFinite(x.lon));
+
+  places.forEach(place=>{
+   const marker=L.marker([place.lat,place.lon]).addTo(map);
+   marker.bindPopup(escapeHTML(getName(place.tags)));
+   markers.push(marker);
+  });
+
+  showResults(places);
+  setStatus("Табылған орындар: "+places.length+
+   ". Дерек OpenStreetMap картасынан алынды.");
+
+ }catch(error){
+  setStatus("Орындарды жүктеу мүмкін болмады. Кейін қайталап көріңіз.");
+  showResults([]);
+ }
+}
+
+function searchPlaces(){
+ const text=document.getElementById("searchInput").value.trim();
+ if(!text){
+  setStatus("Іздеу сөзін енгізіңіз.");
+  return;
+ }
+ loadPlaces("all",text);
+}
+
+document.querySelectorAll(".filter").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+  button.classList.add("active");
+  selectedCategory=button.dataset.category;
+  loadPlaces(selectedCategory);
+ });
+});
+
+function findMyLocation(){
+ if(!navigator.geolocation){
+  setStatus("Бұл құрылғы геолокацияны қолдамайды.");
+  return;
+ }
+
+ setStatus("Орналасқан жеріңіз анықталып жатыр...");
+
+ navigator.geolocation.getCurrentPosition(
+  position=>{
+   const lat=position.coords.latitude;
+   const lon=position.coords.longitude;
+
+   if(userMarker)map.removeLayer(userMarker);
+
+   userMarker=L.marker([lat,lon]).addTo(map)
+    .bindPopup("Сіздің орналасқан жеріңіз")
+    .openPopup();
+
+   map.setView([lat,lon],16);
+   setStatus("Орналасқан жеріңіз картада көрсетілді.");
+  },
+  ()=>{
+   setStatus("Геолокацияға рұқсат берілмеді немесе орын анықталмады.");
+  },
+  {enableHighAccuracy:true,timeout:15000}
+ );
+}
+
+document.getElementById("searchInput")
+ .addEventListener("keydown",event=>{
+  if(event.key==="Enter")searchPlaces();
+ });
+
+setStatus("Шымкент картасы дайын. Санатты таңдаңыз.");
+</script>
+
+</body>
+</html>
