@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f62">
+<title>IZDE — Денсаулық</title>
+
+<style>
+:root {
+  --green:#087f62;
+  --light:#0aa77e;
+  --bg:#f3f7f5;
+  --white:#ffffff;
+  --text:#17352d;
+  --muted:#71847c;
+  --border:#e1ebe6;
+  --red:#d94343;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header {
+  background:linear-gradient(135deg,#075d49,#0aa77e);
+  color:white;
+  padding:20px 16px 24px;
+  border-radius:0 0 22px 22px;
+}
+.top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo {font-size:23px;font-weight:800}
+.back {
+  color:white;
+  text-decoration:none;
+  background:#ffffff22;
+  padding:9px 13px;
+  border-radius:10px;
+}
+header h1 {font-size:25px;margin:22px 0 7px}
+header p {font-size:13px;opacity:.9;margin:0}
+main {padding:15px;max-width:850px;margin:auto}
+.search {
+  width:100%;
+  border:1px solid var(--border);
+  background:white;
+  padding:15px;
+  border-radius:13px;
+  font-size:15px;
+  outline:none;
+  margin-bottom:13px;
+}
+.categories {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:9px;
+}
+.category {
+  border:1px solid var(--border);
+  background:white;
+  padding:13px 10px;
+  border-radius:13px;
+  text-align:left;
+  color:var(--text);
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  min-height:65px;
+}
+.category.active {
+  background:#e0f5ed;
+  border:1px solid var(--green);
+  color:var(--green);
+}
+.category span {
+  display:block;
+  font-size:22px;
+  margin-bottom:5px;
+}
+.section-title {
+  font-size:18px;
+  margin:22px 0 12px;
+}
+.emergency {
+  background:#fff0ef;
+  border:1px solid #ffd4d0;
+  border-radius:14px;
+  padding:15px;
+  margin-top:15px;
+}
+.emergency strong {color:var(--red);font-size:17px}
+.emergency p {font-size:13px;color:#74504d}
+.emergency a {
+  display:inline-block;
+  background:var(--red);
+  color:white;
+  padding:10px 17px;
+  border-radius:9px;
+  text-decoration:none;
+  font-weight:bold;
+}
+.cards {display:grid;gap:12px}
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:15px;
+}
+.card h3 {font-size:16px;margin:0 0 8px}
+.card p {font-size:13px;color:var(--muted);margin:5px 0}
+.tag {
+  display:inline-block;
+  background:#e6f5ef;
+  color:var(--green);
+  padding:5px 9px;
+  border-radius:7px;
+  font-size:11px;
+  margin-bottom:8px;
+}
+.verified {
+  color:var(--green);
+  font-size:12px;
+  font-weight:bold;
+}
+.actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+.btn {
+  border:0;
+  background:var(--green);
+  color:white;
+  padding:10px 13px;
+  border-radius:9px;
+  font-size:12px;
+  font-weight:bold;
+  cursor:pointer;
+  text-decoration:none;
+}
+.btn.secondary {
+  background:#e8f3ee;
+  color:var(--green);
+}
+.empty {
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  text-align:center;
+  color:var(--muted);
+}
+.notice {
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.5;
+  margin:18px 2px;
+}
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0008;
+  z-index:5;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+.modal.show {display:flex}
+.modal-box {
+  background:white;
+  width:100%;
+  max-width:440px;
+  border-radius:17px;
+  padding:19px;
+  max-height:90vh;
+  overflow:auto;
+}
+.modal-box h2 {margin-top:0;font-size:20px}
+.modal-box input,.modal-box select {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  margin:6px 0 12px;
+  font-size:14px;
+}
+.close {
+  float:right;
+  border:0;
+  background:#eee;
+  border-radius:8px;
+  padding:7px 10px;
+  cursor:pointer;
+}
+footer {
+  text-align:center;
+  padding:22px;
+  color:var(--muted);
+  font-size:12px;
+}
+@media(min-width:600px) {
+  .categories {grid-template-columns:repeat(3,1fr)}
+  .cards {grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <div class="logo">IZDE</div>
+    <a class="back" href="home.html">← Басты бет</a>
+  </div>
+  <h1>Денсаулық 🏥</h1>
+  <p>Қазақстан бойынша медициналық қызметтерді іздеу</p>
+</header>
+
+<main>
+
+  <input
+    class="search"
+    id="search"
+    type="search"
+    placeholder="Дәрігер, стоматология, сынықшы іздеу..."
+    oninput="renderCards()"
+  >
+
+  <h2 class="section-title">Медициналық бөлімдер</h2>
+  <div class="categories" id="categories"></div>
+
+  <div class="emergency">
+    <strong>🚑 Шұғыл медициналық көмек</strong>
+    <p>Өмірге қауіп төнген жағдайда жедел жәрдем шақырыңыз.</p>
+    <a href="tel:103">103 нөміріне қоңырау шалу</a>
+  </div>
+
+  <h2 class="section-title" id="resultTitle">Медициналық қызметтер</h2>
+  <div class="cards" id="cards"></div>
+
+  <p class="notice">
+    Ескерту: көрсетілген ақпарат пен үлгі жазбалар демонстрациялық мақсатта.
+    Медициналық қызмет көрсетушінің лицензиясы мен біліктілігін тексеріңіз.
+    Сынықшы қызметі дәрігерлік тексеру мен қажетті медициналық көмекті алмастырмайды.
+  </p>
+
+  <button class="btn" onclick="openModal()">＋ Медициналық қызмет қосу</button>
+
+</main>
+
+<footer>IZDE HEALTH · Қазақстанға арналған цифрлық платформа</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal()">✕</button>
+    <h2>Медициналық қызмет қосу</h2>
+
+    <form id="addForm">
+      <label>Қызмет атауы</label>
+      <input id="name" required maxlength="80" placeholder="Мысалы: Қалалық стоматология">
+
+      <label>Санаты</label>
+      <select id="category" required></select>
+
+      <label>Мекенжайы</label>
+      <input id="address" required maxlength="150" placeholder="Қала, көше">
+
+      <label>Телефон</label>
+      <input id="phone" required type="tel" maxlength="20" placeholder="+7 700 000 00 00">
+
+      <label>Қызмет бағасы</label>
+      <input id="price" maxlength="60" placeholder="Мысалы: 5000 ₸ бастап">
+
+      <label>Біліктілік немесе лицензия туралы ақпарат</label>
+      <input id="qualification" maxlength="150" placeholder="Лицензия/маман туралы мәлімет">
+
+      <button class="btn" type="submit">Жариялау</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "izde_health_v1";
+
+const categories = [
+  {id:"all",name:"Барлығы",icon:"🏥"},
+  {id:"hospital",name:"Ауруханалар",icon:"🏨"},
+  {id:"clinic",name:"Емханалар",icon:"🩺"},
+  {id:"pharmacy",name:"Дәріханалар",icon:"💊"},
+  {id:"doctor",name:"Дәрігерлер",icon:"👨‍⚕️"},
+  {id:"dentist",name:"Стоматология — тіс емдеу",icon:"🦷"},
+  {id:"bonesetter",name:"Сынықшылар",icon:"🦴"},
+  {id:"lab",name:"Зертханалар және талдау",icon:"🔬"},
+  {id:"diagnostic",name:"УДЗ және диагностика",icon:"🩻"},
+  {id:"rehab",name:"Массаж және оңалту",icon:"💆"},
+  {id:"ambulance",name:"Жедел жәрдем",icon:"🚑"}
+];
+
+let activeCategory = "all";
+
+const demoData = [
+  {
+    id:"demo1",
+    name:"Қалалық медициналық орталық",
+    category:"hospital",
+    address:"Шымкент қаласы",
+    phone:"",
+    price:"Ақпаратты орталықтан нақтылаңыз",
+    qualification:"Демо жазба",
+    demo:true
+  },
+  {
+    id:"demo2",
+    name:"Стоматология орталығы",
+    category:"dentist",
+    address:"Шымкент қаласы",
+    phone:"",
+    price:"Бағасы қабылдауға байланысты",
+    qualification:"Лицензиясын тексеріңіз",
+    demo:true
+  },
+  {
+    id:"demo3",
+    name:"Сүйек-буын маманы",
+    category:"bonesetter",
+    address:"Шымкент қаласы",
+    phone:"",
+    price:"Бағасын нақтылаңыз",
+    qualification:"Біліктілігі мен медициналық құжатын тексеріңіз",
+    demo:true
+  },
+  {
+    id:"demo4",
+    name:"Медициналық зертхана",
+    category:"lab",
+    address:"Шымкент қаласы",
+    phone:"",
+    price:"Талдау түріне байланысты",
+    qualification:"Демо жазба",
+    demo:true
+  }
+];
+
+function loadServices() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+let services = loadServices();
+
+function saveServices() {
+  try {
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(services));
+    return true;
+  } catch {
+    alert("Ақпаратты сақтау мүмкін болмады.");
+    return false;
+  }
+}
+
+function categoryName(id) {
+  const item = categories.find(c=>c.id===id);
+  return item ? item.name : "Басқа қызмет";
+}
+
+function renderCategories() {
+  const box = document.getElementById("categories");
+  box.innerHTML = "";
+
+  categories.forEach(c=>{
+    const button = document.createElement("button");
+    button.className = "category" +
+      (activeCategory===c.id ? " active" : "");
+    button.innerHTML = `<span>${c.icon}</span>${c.name}`;
+    button.onclick = ()=>{
+      activeCategory = c.id;
+      renderCategories();
+      renderCards();
+    };
+    box.appendChild(button);
+  });
+}
+
+function renderCards() {
+  const query = document.getElementById("search").value
+    .trim().toLowerCase();
+
+  const all = [...demoData,...services];
+
+  const filtered = all.filter(item=>{
+    const matchesCategory =
+      activeCategory==="all" || item.category===activeCategory;
+
+    const text = [
+      item.name,item.address,item.price,
+      item.qualification,categoryName(item.category)
+    ].join(" ").toLowerCase();
+
+    return matchesCategory && text.includes(query);
+  });
+
+  document.getElementById("resultTitle").textContent =
+    activeCategory==="all"
+      ? "Барлық медициналық қызметтер"
+      : categoryName(activeCategory);
+
+  const box = document.getElementById("cards");
+  box.innerHTML = "";
+
+  if(!filtered.length) {
+    box.innerHTML =
+      '<div class="empty">Бұл санатта әзірге қызмет табылмады.</div>';
+    return;
+  }
+
+  filtered.forEach(item=>{
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const tag = document.createElement("div");
+    tag.className = "tag";
+    tag.textContent = categoryName(item.category);
+
+    const title = document.createElement("h3");
+    title.textContent = item.name;
+
+    const address = document.createElement("p");
+    address.textContent = "📍 " + item.address;
+
+    const price = document.createElement("p");
+    price.textContent = "💰 " + (item.price || "Бағасы көрсетілмеген");
+
+    const qualification = document.createElement("p");
+    qualification.textContent =
+      "📋 " + (item.qualification || "Ақпарат көрсетілмеген");
+
+    const status = document.createElement("p");
+    status.className = "verified";
+    status.textContent = item.demo
+      ? "Демо ақпарат · Нақты мекеме емес"
+      : "Пайдаланушы жариялаған · Ресми тексерілмеген";
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    if(item.phone) {
+      const call = document.createElement("a");
+      call.className = "btn";
+      call.href = "tel:" + item.phone.replace(/[^\d+]/g,"");
+      call.textContent = "📞 Қоңырау шалу";
+      actions.appendChild(call);
+    }
+
+    if(!item.demo) {
+      const remove = document.createElement("button");
+      remove.className = "btn secondary";
+      remove.textContent = "Өшіру";
+      remove.onclick = ()=>{
+        if(confirm("Бұл хабарландыруды өшіресіз бе?")) {
+          services = services.filter(s=>s.id!==item.id);
+          if(saveServices()) renderCards();
+        }
+      };
+      actions.appendChild(remove);
+    }
+
+    card.append(tag,title,address,price,qualification,status,actions);
+    box.appendChild(card);
+  });
+}
+
+function openModal() {
+  document.getElementById("modal").classList.add("show");
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.remove("show");
+}
+
+document.getElementById("category").innerHTML =
+  categories.filter(c=>c.id!=="all")
+  .map(c=>`<option value="${c.id}">${c.name}</option>`)
+  .join("");
+
+document.getElementById("addForm").addEventListener("submit",e=>{
+  e.preventDefault();
+
+  const item = {
+    id:"health_"+Date.now(),
+    name:document.getElementById("name").value.trim(),
+    category:document.getElementById("category").value,
+    address:document.getElementById("address").value.trim(),
+    phone:document.getElementById("phone").value.trim(),
+    price:document.getElementById("price").value.trim(),
+    qualification:document.getElementById("qualification").value.trim(),
+    demo:false
+  };
+
+  if(!item.name || !item.address || !item.phone) {
+    alert("Міндетті жолдарды толтырыңыз.");
+    return;
+  }
+
+  services.push(item);
+
+  if(saveServices()) {
+    e.target.reset();
+    closeModal();
+    activeCategory = "all";
+    renderCategories();
+    renderCards();
+    alert("Демо хабарландыру сақталды.");
+  }
+});
+
+renderCategories();
+renderCards();
+</script>
+
+</body>
+</html>
