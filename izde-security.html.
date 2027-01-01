@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f62">
+<title>IZDE — Қауіпсіздік</title>
+<style>
+:root{
+--green:#087f62;
+--light:#0aa77e;
+--bg:#f3f7f5;
+--text:#17352d;
+--muted:#71847c;
+--border:#e1ebe6;
+--red:#d94343;
+--yellow:#e5a000;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(135deg,#075d49,#0aa77e);color:white;padding:20px 16px 24px;border-radius:0 0 22px 22px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:800}
+.back{color:white;text-decoration:none;background:#ffffff22;padding:9px 13px;border-radius:10px}
+header h1{font-size:25px;margin:22px 0 7px}
+header p{font-size:13px;opacity:.9;margin:0}
+main{padding:15px;max-width:850px;margin:auto}
+.demo{background:#fff6dc;border:1px solid #f1dfa5;border-radius:12px;padding:13px;font-size:12px;line-height:1.5;margin-bottom:14px}
+.status{background:#e3f6ed;border:1px solid #c5e9d6;border-radius:14px;padding:17px;margin-bottom:14px}
+.status h2{font-size:18px;margin:0 0 8px}
+.status p{font-size:13px;margin:5px 0;color:#39745b}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:white;border:1px solid var(--border);border-radius:14px;padding:14px}
+.card h3{font-size:14px;margin:0 0 9px}
+.value{font-size:23px;font-weight:bold;margin:8px 0}
+.small{font-size:11px;color:var(--muted)}
+.section-title{font-size:18px;margin:22px 0 12px}
+.panel{background:white;border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:12px}
+.btn{border:0;background:var(--green);color:white;padding:11px 14px;border-radius:9px;font-size:12px;font-weight:bold;cursor:pointer}
+.btn.secondary{background:#e8f3ee;color:var(--green)}
+.btn.red{background:var(--red)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+input,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;margin:6px 0 12px;font-size:14px}
+.member,.history-item{padding:12px 0;border-bottom:1px solid var(--border);font-size:13px}
+.member:last-child,.history-item:last-child{border:0}
+.member strong{display:block;margin-bottom:5px}
+.history-item p{margin:5px 0;color:var(--muted)}
+.device{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.toggle{width:20px;height:20px;accent-color:var(--green)}
+.alert{background:#fff0ef;border:1px solid #ffd4d0;border-radius:12px;padding:14px;margin-top:12px}
+.alert strong{color:var(--red)}
+.notice{font-size:11px;color:var(--muted);line-height:1.5;margin:18px 2px}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:5;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.modal-box{background:white;width:100%;max-width:420px;border-radius:17px;padding:19px;max-height:90vh;overflow:auto}
+.close{float:right;border:0;background:#eee;border-radius:8px;padding:7px 10px;cursor:pointer}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="top">
+<div class="logo">IZDE</div>
+<a class="back" href="home.html">← Басты бет</a>
+</div>
+<h1>Қауіпсіздік 🛡️</h1>
+<p>Үй, отбасы және өрт қауіпсіздігін бақылау кабинеті</p>
+</header>
+
+<main>
+
+<div class="demo">
+<strong>ДЕМО РЕЖИМІ</strong><br>
+Нақты датчиктерге қосылмаған. Көрсеткіштер тек сынақ үшін берілген.
+Бұл экран нақты газ, түтін немесе өрт қауіпін анықтамайды.
+</div>
+
+<div class="status">
+<h2>🟢 Үйдің қауіпсіздік жағдайы</h2>
+<p id="mainStatus">Демо жүйе қалыпты режимде</p>
+<p id="homeName">🏠 Менің үйім</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>🌡️ Температура</h3>
+<div class="value">22°C</div>
+<div class="small">Демо көрсеткіші</div>
+</div>
+<div class="card">
+<h3>💧 Ылғалдылық</h3>
+<div class="value">45%</div>
+<div class="small">Демо көрсеткіші</div>
+</div>
+<div class="card">
+<h3>🔥 Түтін</h3>
+<div class="value">Қалыпты</div>
+<div class="small">Датчик қосылмаған</div>
+</div>
+<div class="card">
+<h3>🟡 Газ</h3>
+<div class="value">Қалыпты</div>
+<div class="small">Датчик қосылмаған</div>
+</div>
+<div class="card">
+<h3>☠️ CO</h3>
+<div class="value">Қалыпты</div>
+<div class="small">Датчик қосылмаған</div>
+</div>
+<div class="card">
+<h3>🔋 Батарея</h3>
+<div class="value">92%</div>
+<div class="small">Демо көрсеткіші</div>
+</div>
+</div>
+
+<h2 class="section-title">Менің қауіпсіздік кабинеті</h2>
+
+<div class="panel">
+<h3>🏠 Үйді басқару</h3>
+<label>Үй атауы</label>
+<input id="homeInput" maxlength="60" placeholder="Мысалы: Менің үйім">
+<button class="btn" onclick="saveHome()">Үй атауын сақтау</button>
+</div>
+
+<div class="panel">
+<h3>🚪 Бөлмелер</h3>
+<div id="rooms"></div>
+<div class="actions">
+<button class="btn secondary" onclick="addRoom()">＋ Бөлме қосу</button>
+</div>
+</div>
+
+<div class="panel">
+<h3>📡 Құрылғылар</h3>
+<div id="devices"></div>
+<p class="small">Бұл тізім нақты құрылғыларға қосылмаған.</p>
+</div>
+
+<div class="panel">
+<h3>👨‍👩‍👧‍👦 Отбасы мүшелері</h3>
+<div id="family"></div>
+<button class="btn secondary" onclick="openModal()">＋ Мүше қосу</button>
+</div>
+
+<div class="panel">
+<h3>🔔 Хабарландыру баптаулары</h3>
+<div class="device">
+<span>Қауіп туралы хабарлама</span>
+<input class="toggle" id="alertToggle" type="checkbox">
+</div>
+<div class="device">
+<span>SMS хабарламасы</span>
+<input class="toggle" id="smsToggle" type="checkbox">
+</div>
+<div class="device">
+<span>Отбасы мүшелеріне хабарлау</span>
+<input class="toggle" id="familyToggle" type="checkbox">
+</div>
+<button class="btn" onclick="saveSettings()">Баптауларды сақтау</button>
+</div>
+
+<div class="panel">
+<h3>🚨 SOS жедел көмек</h3>
+<p class="small">Шұғыл жағдайда 112 нөміріне хабарласыңыз.</p>
+<div class="actions">
+<a class="btn red" href="tel:112" style="text-decoration:none">112 — Қоңырау шалу</a>
+</div>
+</div>
+
+<div class="panel">
+<h3>📋 Қауіпсіздік тарихы</h3>
+<div id="history" class="small">Әзірге оқиға тіркелмеген.</div>
+</div>
+
+<p class="notice">
+Маңызды: газ иісі сезілсе, қауіпсіз жерге шығып, тиісті жедел қызметке
+хабарласыңыз. Электр қосқыштарын пайдаланбаңыз және ашық от жақпаңыз.
+Бұл демо интерфейс қауіпсіздік жүйесі немесе кәсіби датчиктің орнына жүрмейді.
+</p>
+
+</main>
+
+<footer>IZDE SECURITY · FIRE GUARD</footer>
+
+<div class="modal" id="modal">
+<div class="modal-box">
+<button class="close" onclick="closeModal()">✕</button>
+<h2>Отбасы мүшесін қосу</h2>
+<form id="familyForm">
+<label>Аты</label>
+<input id="memberName" required maxlength="60">
+<label>Байланыс телефоны</label>
+<input id="memberPhone" type="tel" maxlength="20" placeholder="+7 700 000 00 00">
+<button class="btn" type="submit">Қосу</button>
+</form>
+</div>
+</div>
+
+<script>
+const STORAGE_KEY="izde_fire_guard_v2";
+
+const DEFAULT_DATA={
+home:"Менің үйім",
+rooms:["Қонақ бөлме","Ас үй","Жатын бөлме"],
+family:[],
+devices:[
+{name:"Түтін датчигі",type:"smoke",active:false},
+{name:"Газ датчигі",type:"gas",active:false},
+{name:"CO датчигі",type:"co",active:false},
+{name:"Температура датчигі",type:"temperature",active:false}
+],
+settings:{
+alert:true,
+sms:false,
+family:true
+},
+history:[]
+};
+
+function loadData(){
+try{
+const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+if(!saved||typeof saved!=="object")return structuredClone(DEFAULT_DATA);
+return {
+...structuredClone(DEFAULT_DATA),
+...saved,
+settings:{...DEFAULT_DATA.settings,...(saved.settings||{})}
+};
+}catch{
+return structuredClone(DEFAULT_DATA);
+}
+}
+
+let data=loadData();
+
+function saveData(){
+try{
+localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+return true;
+}catch{
+alert("Сақтау мүмкін болмады.");
+return false;
+}
+}
+
+function saveHome(){
+const value=document.getElementById("homeInput").value.trim();
+if(!value){alert("Үй атауын енгізіңіз.");return;}
+data.home=value;
+if(saveData())render();
+}
+
+function addRoom(){
+const value=prompt("Бөлме атауын енгізіңіз:");
+if(!value||!value.trim())return;
+if(data.rooms.length>=30){alert("Бөлме санының шегіне жеттіңіз.");return;}
+data.rooms.push(value.trim().slice(0,60));
+if(saveData())render();
+}
+
+function openModal(){
+document.getElementById("modal").classList.add("show");
+}
+function closeModal(){
+document.getElementById("modal").classList.remove("show");
+}
+
+document.getElementById("familyForm").addEventListener("submit",e=>{
+e.preventDefault();
+const name=document.getElementById("memberName").value.trim();
+const phone=document.getElementById("memberPhone").value.trim();
+if(!name)return;
+data.family.push({
+id:"family_"+Date.now(),
+name:name.slice(0,60),
+phone:phone.slice(0,20)
+});
+if(saveData()){
+e.target.reset();
+closeModal();
+render();
+}
+});
+
+function saveSettings(){
+data.settings={
+alert:document.getElementById("alertToggle").checked,
+sms:document.getElementById("smsToggle").checked,
+family:document.getElementById("familyToggle").checked
+};
+if(saveData())alert("Баптаулар сақталды.");
+}
+
+function render(){
+document.getElementById("homeName").textContent="🏠 "+data.home;
+document.getElementById("homeInput").value=data.home;
+
+const rooms=document.getElementById("rooms");
+rooms.innerHTML="";
+data.rooms.forEach((room,index)=>{
+const row=document.createElement("div");
+row.className="member";
+row.textContent="🚪 "+room+" ";
+const remove=document.createElement("button");
+remove.className="btn secondary";
+remove.textContent="Өшіру";
+remove.onclick=()=>{
+if(confirm("Бөлмені өшіресіз бе?")){
+data.rooms.splice(index,1);
+if(saveData())render();
+}
+};
+row.appendChild(remove);
+rooms.appendChild(row);
+});
+
+const devices=document.getElementById("devices");
+devices.innerHTML="";
+data.devices.forEach(device=>{
+const row=document.createElement("div");
+row.className="member device";
+const name=document.createElement("span");
+name.textContent="📡 "+device.name;
+const state=document.createElement("span");
+state.textContent=device.active?"Қосулы":"Қосылмаған";
+state.style.color=device.active?"#087f62":"#71847c";
+row.append(name,state);
+devices.appendChild(row);
+});
+
+const family=document.getElementById("family");
+family.innerHTML="";
+if(!data.family.length){
+family.textContent="Отбасы мүшелері әлі қосылмаған.";
+}else{
+data.family.forEach((member,index)=>{
+const row=document.createElement("div");
+row.className="member";
+const title=document.createElement("strong");
+title.textContent=member.name;
+const phone=document.createElement("span");
+phone.textContent=member.phone||"Телефон көрсетілмеген";
+const remove=document.createElement("button");
+remove.className="btn secondary";
+remove.textContent="Өшіру";
+remove.onclick=()=>{
+data.family.splice(index,1);
+if(saveData())render();
+};
+row.append(title,phone,document.createTextNode(" "),remove);
+family.appendChild(row);
+});
+}
+
+document.getElementById("alertToggle").checked=data.settings.alert;
+document.getElementById("smsToggle").checked=data.settings.sms;
+document.getElementById("familyToggle").checked=data.settings.family;
+
+const history=document.getElementById("history");
+history.innerHTML="";
+if(!data.history.length){
+history.textContent="Әзірге оқиға тіркелмеген.";
+}else{
+data.history.slice().reverse().forEach(item=>{
+const row=document.createElement("div");
+row.className="history-item";
+const title=document.createElement("strong");
+title.textContent=item.message;
+const date=document.createElement("p");
+date.textContent=item.date;
+row.append(title,date);
+history.appendChild(row);
+});
+}
+}
+
+render();
+</script>
+</body>
+</html>
