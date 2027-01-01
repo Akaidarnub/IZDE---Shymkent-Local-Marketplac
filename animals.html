@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087f62">
+<title>IZDE — Мал базары</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f7f5;color:#173b32;padding-bottom:30px}
+header{background:linear-gradient(135deg,#064b3c,#087f62);color:white;padding:22px 17px;border-radius:0 0 22px 22px}
+header a{color:white;text-decoration:none;display:block;margin-bottom:17px}
+header h1{font-size:25px;margin-bottom:8px}
+main{padding:15px}
+.card{background:white;border:1px solid #e5ebe8;border-radius:16px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;margin-bottom:13px}
+input,select{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccd9d2;border-radius:9px;font-size:15px;background:white}
+label{font-size:14px}
+button{cursor:pointer}
+.primary{width:100%;padding:13px;border:0;border-radius:10px;background:#087f62;color:white;font-weight:bold}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.category{background:#eaf5ef;border:0;border-radius:12px;padding:13px 5px;color:#173b32}
+.category span{display:block;font-size:26px;margin-bottom:6px}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.animal{background:#fff;border:1px solid #e5ebe8;border-radius:14px;padding:12px}
+.photo{height:90px;background:#eaf5ef;border-radius:10px;display:grid;place-items:center;font-size:43px;margin-bottom:9px}
+.animal h3{font-size:15px;margin-bottom:7px}
+.price{color:#087f62;font-weight:bold;margin:8px 0}
+.animal button{width:100%;padding:9px;border:0;border-radius:8px;background:#087f62;color:white}
+.empty{color:#71857e;padding:12px}
+</style>
+</head>
+<body>
+
+<header>
+<a href="home.html">← Басты бет</a>
+<h1>🐄 IZDE МАЛ БАЗАРЫ</h1>
+<p>Қазақстан бойынша мал сату және сатып алу</p>
+</header>
+
+<main>
+
+<section class="card">
+<h2>🔎 Мал іздеу</h2>
+<input id="search" placeholder="Мал атауын іздеу...">
+<select id="filter">
+<option value="Барлығы">Барлық мал</option>
+<option>Ірі қара</option>
+<option>Қой</option>
+<option>Жылқы</option>
+<option>Түйе</option>
+<option>Құс</option>
+</select>
+<button class="primary" onclick="searchAnimals()">Іздеу</button>
+</section>
+
+<section class="card">
+<h2>Мал санаттары</h2>
+<div class="categories">
+<button class="category" onclick="filterAnimals('Ірі қара')"><span>🐄</span>Ірі қара</button>
+<button class="category" onclick="filterAnimals('Қой')"><span>🐑</span>Қой</button>
+<button class="category" onclick="filterAnimals('Жылқы')"><span>🐎</span>Жылқы</button>
+<button class="category" onclick="filterAnimals('Түйе')"><span>🐪</span>Түйе</button>
+<button class="category" onclick="filterAnimals('Құс')"><span>🐔</span>Құс</button>
+<button class="category" onclick="filterAnimals('Барлығы')"><span>🐾</span>Барлығы</button>
+</div>
+</section>
+
+<section class="card">
+<h2>➕ Мал сату хабарландыруы</h2>
+<label>Мал атауы</label>
+<input id="name" placeholder="Мысалы: Қазақтың ақбас сиыры">
+<label>Санаты</label>
+<select id="category">
+<option>Ірі қара</option>
+<option>Қой</option>
+<option>Жылқы</option>
+<option>Түйе</option>
+<option>Құс</option>
+</select>
+<label>Бағасы (₸)</label>
+<input id="price" type="number" min="1" placeholder="Бағасы">
+<label>Саны</label>
+<input id="quantity" type="number" min="1" placeholder="Дана">
+<label>Қала</label>
+<input id="city" placeholder="Шымкент">
+<label>Телефон</label>
+<input id="phone" type="tel" placeholder="+7">
+<button class="primary" onclick="addAnimal()">Хабарландыру жариялау</button>
+</section>
+
+<section class="card">
+<h2>🐾 Мал хабарландырулары</h2>
+<div class="list" id="animalList"></div>
+</section>
+
+</main>
+
+<script>
+const KEY="izde_animals_v1";
+
+const initialAnimals=[
+{id:1,name:"Қазақтың ақбас сиыры",category:"Ірі қара",price:450000,quantity:2,city:"Шымкент",phone:"",icon:"🐄"},
+{id:2,name:"Еділбай қойы",category:"Қой",price:85000,quantity:10,city:"Түркістан",phone:"",icon:"🐑"},
+{id:3,name:"Қазақ жылқысы",category:"Жылқы",price:750000,quantity:1,city:"Шымкент",phone:"",icon:"🐎"},
+{id:4,name:"Түйе",category:"Түйе",price:900000,quantity:1,city:"Қызылорда",phone:"",icon:"🐪"},
+{id:5,name:"Үй тауықтары",category:"Құс",price:5000,quantity:20,city:"Шымкент",phone:"",icon:"🐔"}
+];
+
+let animals=JSON.parse(localStorage.getItem(KEY)||"null")||initialAnimals;
+
+function save(){
+localStorage.setItem(KEY,JSON.stringify(animals));
+}
+
+function render(list=animals){
+const box=document.getElementById("animalList");
+box.innerHTML="";
+
+if(!list.length){
+box.innerHTML='<p class="empty">Хабарландыру табылмады.</p>';
+return;
+}
+
+list.forEach(a=>{
+const card=document.createElement("article");
+card.className="animal";
+
+const photo=document.createElement("div");
+photo.className="photo";
+photo.textContent=a.icon||"🐾";
+
+const title=document.createElement("h3");
+title.textContent=a.name;
+
+const info=document.createElement("p");
+info.textContent=a.category+" · "+a.quantity+" дана · "+a.city;
+
+const price=document.createElement("p");
+price.className="price";
+price.textContent=a.price.toLocaleString("kk-KZ")+" ₸";
+
+const contact=document.createElement("button");
+contact.textContent="Байланысу";
+contact.onclick=()=>alert(a.phone?"Телефон: "+a.phone:"Сатушы телефон нөмірін көрсетпеген.");
+
+card.append(photo,title,info,price,contact);
+box.appendChild(card);
+});
+}
+
+function filterAnimals(category){
+render(category==="Барлығы"?animals:animals.filter(a=>a.category===category));
+}
+
+function searchAnimals(){
+const query=document.getElementById("search").value.trim().toLowerCase();
+const category=document.getElementById("filter").value;
+
+render(animals.filter(a=>
+a.name.toLowerCase().includes(query)&&
+(category==="Барлығы"||a.category===category)
+));
+}
+
+function addAnimal(){
+const name=document.getElementById("name").value.trim();
+const category=document.getElementById("category").value;
+const price=Number(document.getElementById("price").value);
+const quantity=Number(document.getElementById("quantity").value);
+const city=document.getElementById("city").value.trim();
+const phone=document.getElementById("phone").value.trim();
+
+if(!name||!Number.isFinite(price)||price<=0||!Number.isInteger(quantity)||quantity<=0||!city){
+alert("Міндетті мәліметтерді дұрыс толтырыңыз.");
+return;
+}
+
+const icons={"Ірі қара":"🐄","Қой":"🐑","Жылқы":"🐎","Түйе":"🐪","Құс":"🐔"};
+
+animals.unshift({
+id:Date.now(),name,category,price,quantity,city,phone,
+icon:icons[category]
+});
+
+save();
+render();
+
+document.getElementById("name").value="";
+document.getElementById("price").value="";
+document.getElementById("quantity").value="";
+document.getElementById("city").value="";
+document.getElementById("phone").value="";
+
+alert("Хабарландыру демо режимінде жарияланды.");
+}
+
+render();
+</script>
+
+</body>
+</html>
