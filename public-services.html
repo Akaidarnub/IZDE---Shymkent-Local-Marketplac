@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f62">
+<title>IZDE — Мемлекеттік қызметтер</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f6f4;
+ color:#18352c;
+}
+header{
+ background:linear-gradient(135deg,#075b48,#0aa77e);
+ color:white;
+ padding:20px 16px;
+ border-radius:0 0 22px 22px;
+}
+header h1{margin:0 0 8px;font-size:23px}
+header p{margin:0;font-size:13px}
+.container{padding:15px;max-width:900px;margin:auto}
+.back{
+ display:inline-block;
+ margin-bottom:12px;
+ color:#087f62;
+ text-decoration:none;
+ font-weight:bold;
+}
+.card{
+ background:white;
+ padding:15px;
+ border-radius:15px;
+ margin-bottom:13px;
+ box-shadow:0 3px 12px #0000000b;
+}
+.card h2{font-size:17px;margin:0 0 12px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+.service{
+ background:#f1f8f5;
+ padding:13px 10px;
+ border-radius:12px;
+ border:1px solid #e1eee8;
+ cursor:pointer;
+}
+.service strong{display:block;font-size:14px}
+.service small{color:#668075}
+input,select,button{
+ width:100%;
+ padding:12px;
+ border-radius:10px;
+ border:1px solid #d6e4dc;
+ margin:5px 0;
+ font-size:14px;
+}
+button{
+ background:#087f62;
+ color:white;
+ border:0;
+ font-weight:bold;
+ cursor:pointer;
+}
+button.secondary{background:#e6f2ed;color:#087f62}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+.stat{
+ background:#f2f8f5;
+ padding:13px;
+ border-radius:12px;
+}
+.stat small{color:#71877d}
+.stat strong{display:block;font-size:21px;margin-top:6px}
+.up{color:#d94b4b}
+.down{color:#07966c}
+.neutral{color:#71877d}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{
+ padding:10px 5px;
+ border-bottom:1px solid #e8eee9;
+ text-align:left;
+}
+th{color:#648074}
+canvas{width:100%;height:190px}
+.notice{
+ font-size:12px;
+ color:#6b7f75;
+ line-height:1.5;
+}
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>IZDE — Мемлекеттік қызметтер</h1>
+ <p>Қазақстанға арналған мемлекеттік және қоғамдық ақпарат орталығы</p>
+</header>
+
+<div class="container">
+
+<a class="back" href="home.html">← Басты бетке қайту</a>
+
+<section class="card">
+ <h2>Мемлекеттік қызметтер</h2>
+ <div class="grid">
+  <div class="service" onclick="showInfo('Құжаттар мен анықтамалар')">
+   <strong>📄 Құжаттар</strong><small>Анықтамалар, өтініштер</small>
+  </div>
+  <div class="service" onclick="showInfo('Айыппұлдар')">
+   <strong>🚘 Айыппұлдар</strong><small>Айыппұл туралы ақпарат</small>
+  </div>
+  <div class="service" onclick="showInfo('Салық қызметтері')">
+   <strong>💰 Салық</strong><small>Салық төлемдері</small>
+  </div>
+  <div class="service" onclick="showInfo('Жер мәселелері')">
+   <strong>🌍 Жер</strong><small>Жер учаскелері</small>
+  </div>
+  <div class="service" onclick="showInfo('Тұрғын үй қызметтері')">
+   <strong>🏠 Тұрғын үй</strong><small>Тұрғын үй бағдарламалары</small>
+  </div>
+  <div class="service" onclick="showInfo('Мемлекеттік сатып алу')">
+   <strong>📊 Тендерлер</strong><small>Сатып алу статистикасы</small>
+  </div>
+  <div class="service" onclick="showInfo('Өтініштер')">
+   <strong>✉️ Өтініш беру</strong><small>Өтініш мәртебесі</small>
+  </div>
+  <div class="service" onclick="showInfo('Мемлекеттік мекемелер')">
+   <strong>🏢 Мекемелер</strong><small>Мекемелер туралы ақпарат</small>
+  </div>
+ </div>
+ <div id="serviceInfo" class="notice"></div>
+</section>
+
+<section class="card">
+ <h2>📈 Баға мониторингі</h2>
+ <p class="notice">
+ Тауарлар мен қызметтердің бағасын тіркеп, өзгерісін автоматты есептеу.
+ </p>
+
+ <label>Тауар немесе қызмет</label>
+ <input id="itemName" placeholder="Мысалы: Ұн, бензин, пәтер">
+
+ <label>Санат</label>
+ <select id="itemCategory">
+  <option>Азық-түлік</option>
+  <option>Жанармай</option>
+  <option>Дәрі-дәрмек</option>
+  <option>Құрылыс материалдары</option>
+  <option>Тұрғын үй</option>
+  <option>Қызметтер</option>
+  <option>Басқа</option>
+ </select>
+
+ <label>Бағасы (теңге)</label>
+ <input id="itemPrice" type="number" min="0" placeholder="Мысалы: 2500">
+
+ <label>Қала немесе аудан</label>
+ <input id="itemLocation" placeholder="Мысалы: Шымкент">
+
+ <button onclick="addPrice()">Бағаны тіркеу</button>
+
+ <p class="notice">
+ Ескерту: баға дерегін пайдаланушы енгізеді. Нақты автоматты жинау үшін ресми дереккөздер мен дүкен жүйелерін қосу қажет.
+ </p>
+</section>
+
+<section class="card">
+ <h2>📊 Автоматты статистика</h2>
+ <div class="stats">
+  <div class="stat">
+   <small>Тіркелген бағалар</small>
+   <strong id="totalCount">0</strong>
+  </div>
+  <div class="stat">
+   <small>Бағасы өскен</small>
+   <strong class="up" id="upCount">0</strong>
+  </div>
+  <div class="stat">
+   <small>Бағасы төмендеген</small>
+   <strong class="down" id="downCount">0</strong>
+  </div>
+  <div class="stat">
+   <small>Өзгермеген</small>
+   <strong class="neutral" id="sameCount">0</strong>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>📉 Баға өзгерісінің графигі</h2>
+ <canvas id="priceChart" width="700" height="190"></canvas>
+ <p class="notice">
+ График соңғы тіркелген бағалардың өзгерісін көрсетеді.
+ </p>
+</section>
+
+<section class="card">
+ <h2>📋 Бағалар тарихы</h2>
+ <input id="searchPrice" placeholder="Тауар немесе қала бойынша іздеу..." oninput="renderPrices()">
+ <div style="overflow-x:auto">
+ <table>
+  <thead>
+   <tr>
+    <th>Тауар</th>
+    <th>Баға</th>
+    <th>Өзгеріс</th>
+    <th>Күні</th>
+   </tr>
+  </thead>
+  <tbody id="priceTable"></tbody>
+ </table>
+ </div>
+ <button class="secondary" onclick="exportPrices()">Статистиканы жүктеу (CSV)</button>
+</section>
+
+<section class="card">
+ <h2>📅 Статистика кезеңі</h2>
+ <select id="period" onchange="renderAll()">
+  <option value="all">Барлық уақыт</option>
+  <option value="7">Соңғы 7 күн</option>
+  <option value="30">Соңғы 30 күн</option>
+ </select>
+ <p id="periodInfo" class="notice"></p>
+</section>
+
+</div>
+
+<script>
+const STORAGE_KEY="izde_public_services_prices_v1";
+
+let prices=[];
+try{
+ prices=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+ if(!Array.isArray(prices)) prices=[];
+}catch(e){prices=[];}
+
+function save(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(prices));
+}
+
+function showInfo(name){
+ document.getElementById("serviceInfo").textContent=
+ name+" бөлімі таңдалды. Нақты мемлекеттік қызметке қосылу үшін тиісті ресми жүйемен интеграция қажет.";
+}
+
+function addPrice(){
+ const name=document.getElementById("itemName").value.trim();
+ const category=document.getElementById("itemCategory").value;
+ const price=Number(document.getElementById("itemPrice").value);
+ const location=document.getElementById("itemLocation").value.trim();
+
+ if(!name||!location||!Number.isFinite(price)||price<=0){
+  alert("Тауар атауын, орнын және дұрыс бағасын енгізіңіз.");
+  return;
+ }
+
+ const previous=prices
+  .filter(x=>x.name.toLowerCase()===name.toLowerCase()
+   &&x.location.toLowerCase()===location.toLowerCase())
+  .sort((a,b)=>b.timestamp-a.timestamp)[0];
+
+ let change=0;
+ if(previous) change=price-previous.price;
+
+ prices.push({
+  id:Date.now(),
+  name,
+  category,
+  price,
+  location,
+  change,
+  timestamp:Date.now()
+ });
+
+ save();
+ document.getElementById("itemName").value="";
+ document.getElementById("itemPrice").value="";
+ renderAll();
+}
+
+function getFiltered(){
+ const period=document.getElementById("period").value;
+ if(period==="all") return prices.slice();
+
+ const days=Number(period);
+ const limit=Date.now()-days*24*60*60*1000;
+ return prices.filter(x=>x.timestamp>=limit);
+}
+
+function getChanges(list){
+ const sorted=list.slice().sort((a,b)=>a.timestamp-b.timestamp);
+ const latest={};
+ const changes=[];
+
+ sorted.forEach(x=>{
+  const key=x.name.toLowerCase()+"|"+x.location.toLowerCase();
+  if(latest[key]){
+   changes.push({
+    name:x.name,
+    location:x.location,
+    change:x.price-latest[key].price,
+    price:x.price,
+    timestamp:x.timestamp
+   });
+  }
+  latest[key]=x;
+ });
+ return changes;
+}
+
+function renderStats(){
+ const list=getFiltered();
+ const changes=getChanges(list);
+
+ document.getElementById("totalCount").textContent=list.length;
+ document.getElementById("upCount").textContent=
+  changes.filter(x=>x.change>0).length;
+ document.getElementById("downCount").textContent=
+  changes.filter(x=>x.change<0).length;
+ document.getElementById("sameCount").textContent=
+  changes.filter(x=>x.change===0).length;
+
+ document.getElementById("periodInfo").textContent=
+  "Таңдалған кезеңде "+list.length+
+  " баға жазбасы бар. Салыстыру бірдей тауар мен бірдей орын бойынша жасалады.";
+}
+
+function renderPrices(){
+ const search=document.getElementById("searchPrice").value.toLowerCase();
+ const list=getFiltered()
+  .filter(x=>(x.name+" "+x.location+" "+x.category).toLowerCase().includes(search))
+  .sort((a,b)=>b.timestamp-a.timestamp);
+
+ const tbody=document.getElementById("priceTable");
+ tbody.innerHTML="";
+
+ list.forEach(x=>{
+  const change=x.change||0;
+  const tr=document.createElement("tr");
+
+  const name=document.createElement("td");
+  name.textContent=x.name+" / "+x.location;
+
+  const price=document.createElement("td");
+  price.textContent=x.price.toLocaleString("kk-KZ")+" ₸";
+
+  const diff=document.createElement("td");
+  diff.textContent=change>0?"↑ "+change.toLocaleString("kk-KZ")+" ₸":
+   change<0?"↓ "+Math.abs(change).toLocaleString("kk-KZ")+" ₸":"—";
+  diff.className=change>0?"up":change<0?"down":"neutral";
+
+  const date=document.createElement("td");
+  date.textContent=new Date(x.timestamp).toLocaleDateString("kk-KZ");
+
+  tr.append(name,price,diff,date);
+  tbody.appendChild(tr);
+ });
+}
+
+function drawChart(){
+ const canvas=document.getElementById("priceChart");
+ const ctx=canvas.getContext("2d");
+ const width=canvas.width;
+ const height=canvas.height;
+ ctx.clearRect(0,0,width,height);
+
+ const list=getFiltered().slice().sort((a,b)=>a.timestamp-b.timestamp);
+
+ if(!list.length){
+  ctx.fillStyle="#71877d";
+  ctx.font="16px Arial";
+  ctx.fillText("Әзірге дерек енгізілмеген",20,90);
+  return;
+ }
+
+ const values=list.slice(-20).map(x=>x.price);
+ const min=Math.min(...values);
+ const max=Math.max(...values);
+ const range=max-min||1;
+
+ ctx.strokeStyle="#dce9e2";
+ ctx.lineWidth=1;
+ for(let i=0;i<5;i++){
+  const y=15+i*38;
+  ctx.beginPath();
+  ctx.moveTo(35,y);
+  ctx.lineTo(width-15,y);
+  ctx.stroke();
+ }
+
+ ctx.strokeStyle="#087f62";
+ ctx.lineWidth=3;
+ ctx.beginPath();
+
+ values.forEach((v,i)=>{
+  const x=35+(i/(Math.max(values.length-1,1)))*(width-55);
+  const y=165-((v-min)/range)*135;
+  if(i===0)ctx.moveTo(x,y);
+  else ctx.lineTo(x,y);
+ });
+ ctx.stroke();
+
+ values.forEach((v,i)=>{
+  const x=35+(i/(Math.max(values.length-1,1)))*(width-55);
+  const y=165-((v-min)/range)*135;
+  ctx.fillStyle="#087f62";
+  ctx.beginPath();
+  ctx.arc(x,y,4,0,Math.PI*2);
+  ctx.fill();
+ });
+}
+
+function renderAll(){
+ renderStats();
+ renderPrices();
+ drawChart();
+}
+
+function exportPrices(){
+ const list=getFiltered();
+ if(!list.length){
+  alert("Жүктеу үшін дерек жоқ.");
+  return;
+ }
+
+ const rows=[
+  ["Тауар","Санат","Қала","Баға","Өзгеріс","Күні"],
+  ...list.map(x=>[
+   x.name,x.category,x.location,x.price,x.change||0,
+   new Date(x.timestamp).toLocaleString("kk-KZ")
+  ])
+ ];
+
+ const csv="\uFEFF"+rows.map(row=>
+  row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")
+ ).join("\n");
+
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="izde-baga-statistikasy.csv";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+renderAll();
+</script>
+
+</body>
+</html>
