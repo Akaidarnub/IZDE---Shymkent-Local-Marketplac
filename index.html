@@ -298,11 +298,15 @@ button{cursor:pointer}
   <button class="filter-btn" onclick="openModal('filterModal')" aria-label="Сүзгі">☷</button>
 </div>
 
-<h2 class="section-title">IZDE қызметтері</h2>
+<h2 class="section-title" data-i18n="services_title">IZDE қызметтері</h2>
 
 <main>
   <section class="modules" id="modulesGrid">
-
+<button class="module" data-name="маркет тауар дүкен сатып алу" onclick="openModule('market')">
+  <span class="symbol">🛒</span>
+  <span class="module-name" data-i18n="market">Маркет</span>
+</button>
+    
     <button class="module" data-name="маркет тауар дүкен сатып алу" onclick="openModule('market')">
       <span class="symbol">🛒</span>
       <span class="module-name">Маркет</span>
