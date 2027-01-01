@@ -960,10 +960,9 @@ function openPage(id) {
 /* ==========================================
    SERVICE CLICK
 ========================================== */
-
 function handleServiceClick(sectionId, serviceName) {
 
-  // Қауіпсіздік бөлімі
+  // ҚАУІПСІЗДІК
   if (
     sectionId === "security" &&
     serviceName === "Диспетчерлік басқару"
@@ -976,11 +975,15 @@ function handleServiceClick(sectionId, serviceName) {
 
   // IZDE MARKET
   if (sectionId === "market") {
-    openMarketService(serviceName);
+    if (typeof window.openMarketService === "function") {
+      window.openMarketService(serviceName);
+    } else {
+      alert("IZDE MARKET қызметі әзірленуде.");
+    }
     return;
   }
 
-  // Басқа бөлімдер
+  // БАСҚА БӨЛІМДЕР
   alert(
     serviceName +
     "\n\nБұл қызмет келесі даму кезеңінде толық іске қосылады."
@@ -1997,7 +2000,8 @@ document.addEventListener("input",function(e){
   });
  }
 });
-/*
+})(); 
+  /*
   =====================================
    IZDE MAP — ІШКІ БЕТІ
 =====================================
