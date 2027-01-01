@@ -302,13 +302,7 @@ button{cursor:pointer}
 
 <main>
   <section class="modules" id="modulesGrid">
-<button class="module" data-name="маркет тауар дүкен сатып алу" onclick="openModule('market')">
-  <span class="symbol">🛒</span>
-  <span class="module-name" data-i18n="market">Маркет</span>
-</button>
-<button onclick="openIZDELogin()">🔐 Аккаунтқа кіру</button>
 
-<button onclick="openIZDEJobs()">💼 Жұмыс іздеу</button>
     <button class="module" data-name="сатып алушы клиент" onclick="openModule('customer')">
       <span class="symbol">👥</span>
       <span class="module-name" data-i18n="customer">Сатып алушы</span>
@@ -392,17 +386,14 @@ button{cursor:pointer}
   </section>
 
   <section class="quick-actions">
-    <button class="quick-action" onclick="openPayment()">
-      <span>👛</span>
-      Қауіпсіз төлем
-    </button>
-    <button class="quick-action" onclick="openBottom('orders')">
-      <span>📦</span>
-      Менің тапсырыстарым
-    </button>
-    <button class="quick-action" onclick="openBottom('cards')">
-      <span>💳</span>
-      Карталарым
+    <button class="module" data-name="маркет тауар дүкен сатып алу" onclick="openModule('market')">
+  <span class="symbol">🛒</span>
+  <span class="module-name" data-i18n="market">Маркет</span>
+</button>
+
+<button onclick="openIZDELogin()">🔐 Аккаунтқа кіру</button>
+
+<button onclick="openIZDEJobs()">💼 Жұмыс іздеу</button>
     </button>
   </section>
 
