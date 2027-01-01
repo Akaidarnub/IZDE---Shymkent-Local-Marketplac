@@ -4,9 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#087f62">
+<meta name="description" content="IZDE — Қазақстанға арналған білім беру платформасы">
 <title>IZDE — Білім</title>
+
 <style>
-:root {
+:root{
   --green:#087f62;
   --light:#0aa77e;
   --bg:#f3f7f5;
@@ -15,40 +17,194 @@
   --border:#e1ebe6;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-header{background:linear-gradient(135deg,#075d49,#0aa77e);color:white;padding:20px 16px 24px;border-radius:0 0 22px 22px}
-.top{display:flex;justify-content:space-between;align-items:center}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+button,input,select,textarea{font-family:inherit}
+button:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible,
+a:focus-visible{
+  outline:2px solid var(--light);
+  outline-offset:3px;
+}
+header{
+  background:linear-gradient(135deg,#075d49,#0aa77e);
+  color:white;
+  padding:20px 16px 24px;
+  border-radius:0 0 22px 22px;
+}
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
 .logo{font-size:23px;font-weight:800}
-.back{color:white;text-decoration:none;background:#ffffff22;padding:9px 13px;border-radius:10px}
+.back{
+  color:white;
+  text-decoration:none;
+  background:#ffffff22;
+  padding:9px 13px;
+  border-radius:10px;
+}
 header h1{font-size:25px;margin:22px 0 7px}
 header p{font-size:13px;opacity:.9;margin:0}
-main{padding:15px;max-width:850px;margin:auto}
-.search{width:100%;border:1px solid var(--border);background:white;padding:15px;border-radius:13px;font-size:15px;margin-bottom:13px;outline:none}
-.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.category{border:1px solid var(--border);background:white;padding:13px 10px;border-radius:13px;text-align:left;color:var(--text);font-size:13px;font-weight:700;cursor:pointer;min-height:65px}
-.category.active{background:#e0f5ed;border-color:var(--green);color:var(--green)}
-.category span{display:block;font-size:22px;margin-bottom:5px}
+main{
+  padding:15px;
+  max-width:850px;
+  margin:auto;
+}
+.search{
+  width:100%;
+  border:1px solid var(--border);
+  background:white;
+  padding:15px;
+  border-radius:13px;
+  font-size:15px;
+  margin-bottom:13px;
+}
+.categories{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:9px;
+}
+.category{
+  border:1px solid var(--border);
+  background:white;
+  padding:13px 10px;
+  border-radius:13px;
+  text-align:left;
+  color:var(--text);
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  min-height:65px;
+}
+.category.active{
+  background:#e0f5ed;
+  border-color:var(--green);
+  color:var(--green);
+}
+.category span{
+  display:block;
+  font-size:22px;
+  margin-bottom:5px;
+}
 .section-title{font-size:18px;margin:22px 0 12px}
 .cards{display:grid;gap:12px}
-.card{background:white;border:1px solid var(--border);border-radius:14px;padding:15px}
-.card h3{font-size:16px;margin:0 0 8px}
-.card p{font-size:13px;color:var(--muted);margin:6px 0}
-.tag{display:inline-block;background:#e6f5ef;color:var(--green);padding:5px 9px;border-radius:7px;font-size:11px;margin-bottom:8px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.btn{border:0;background:var(--green);color:white;padding:10px 13px;border-radius:9px;font-size:12px;font-weight:bold;cursor:pointer;text-decoration:none}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:15px;
+  min-width:0;
+}
+.card h3{font-size:16px;margin:0 0 8px;overflow-wrap:anywhere}
+.card p{
+  font-size:13px;
+  color:var(--muted);
+  margin:6px 0;
+  overflow-wrap:anywhere;
+}
+.tag{
+  display:inline-block;
+  background:#e6f5ef;
+  color:var(--green);
+  padding:5px 9px;
+  border-radius:7px;
+  font-size:11px;
+  margin-bottom:8px;
+}
+.actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+.btn{
+  border:0;
+  background:var(--green);
+  color:white;
+  padding:10px 13px;
+  border-radius:9px;
+  font-size:12px;
+  font-weight:bold;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+}
 .btn.secondary{background:#e8f3ee;color:var(--green)}
-.empty{background:white;padding:25px;border-radius:12px;text-align:center;color:var(--muted)}
-.notice{font-size:11px;color:var(--muted);line-height:1.5;margin:18px 2px}
-.modal{display:none;position:fixed;inset:0;background:#0008;z-index:5;align-items:center;justify-content:center;padding:15px}
+.empty{
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  text-align:center;
+  color:var(--muted);
+}
+.notice{
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.5;
+  margin:18px 2px;
+}
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0008;
+  z-index:5;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
 .modal.show{display:flex}
-.modal-box{background:white;width:100%;max-width:440px;border-radius:17px;padding:19px;max-height:90vh;overflow:auto}
+.modal-box{
+  background:white;
+  width:100%;
+  max-width:440px;
+  border-radius:17px;
+  padding:19px;
+  max-height:90vh;
+  overflow:auto;
+}
 .modal-box h2{margin-top:0;font-size:20px}
-.modal-box input,.modal-box select,.modal-box textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;margin:6px 0 12px;font-size:14px}
-.close{float:right;border:0;background:#eee;border-radius:8px;padding:7px 10px;cursor:pointer}
-footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
-@media(min-width:600px){.categories{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
+.modal-box input,
+.modal-box select,
+.modal-box textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  margin:6px 0 12px;
+  font-size:14px;
+}
+.modal-box label{
+  font-size:13px;
+  font-weight:bold;
+}
+.close{
+  float:right;
+  border:0;
+  background:#eee;
+  border-radius:8px;
+  padding:7px 10px;
+  cursor:pointer;
+}
+footer{
+  text-align:center;
+  padding:22px;
+  color:var(--muted);
+  font-size:12px;
+}
+@media(min-width:600px){
+  .categories{grid-template-columns:repeat(3,1fr)}
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -61,240 +217,454 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
 </header>
 
 <main>
-<input class="search" id="search" type="search"
-placeholder="Мектеп, курс, репетитор іздеу..." oninput="renderCards()">
+
+<input
+ class="search"
+ id="search"
+ type="search"
+ placeholder="Мектеп, курс, репетитор іздеу..."
+ aria-label="Білім қызметтерін іздеу"
+>
 
 <h2 class="section-title">Білім санаттары</h2>
 <div class="categories" id="categories"></div>
 
-<h2 class="section-title" id="resultTitle">Барлық білім қызметтері</h2>
-<div class="cards" id="cards"></div>
+<h2 class="section-title" id="resultTitle">
+Барлық білім қызметтері
+</h2>
+
+<div class="cards" id="cards" aria-live="polite"></div>
 
 <p class="notice">
-  Бұл бөлімдегі үлгі ақпарат демонстрациялық мақсатта.
-  Оқу орнының лицензиясын, аккредитациясын және оқытушының
-  біліктілігін өзіңіз тексеріңіз.
+Бұл бөлімдегі үлгі ақпарат демонстрациялық мақсатта.
+Оқу орнының лицензиясын, аккредитациясын және
+оқытушының біліктілігін өзіңіз тексеріңіз.
+Жарияланған ақпарат ресми тексеруден өтпеген.
 </p>
 
-<button class="btn" onclick="openModal()">＋ Оқу қызметін қосу</button>
+<button class="btn" id="openButton" type="button">
+＋ Оқу қызметін қосу
+</button>
+
 </main>
 
-<footer>IZDE EDUCATION · Қазақстанға арналған білім платформасы</footer>
+<footer>
+IZDE EDUCATION · Қазақстанға арналған білім платформасы
+</footer>
 
-<div class="modal" id="modal">
-<div class="modal-box">
-<button class="close" onclick="closeModal()">✕</button>
-<h2>Оқу қызметін жариялау</h2>
-<form id="addForm">
-<label>Атауы</label>
-<input id="name" required maxlength="80" placeholder="Оқу орталығы немесе курс атауы">
+<div class="modal" id="modal"
+ role="dialog"
+ aria-modal="true"
+ aria-labelledby="modalTitle">
 
-<label>Санаты</label>
-<select id="category"></select>
+  <div class="modal-box">
 
-<label>Қала және мекенжай</label>
-<input id="address" required maxlength="150" placeholder="Шымкент, көше атауы">
+    <button class="close" id="closeButton"
+    type="button" aria-label="Жабу">✕</button>
 
-<label>Телефон</label>
-<input id="phone" required type="tel" maxlength="20" placeholder="+7 700 000 00 00">
+    <h2 id="modalTitle">Оқу қызметін жариялау</h2>
 
-<label>Бағасы</label>
-<input id="price" maxlength="60" placeholder="Мысалы: 15 000 ₸ / ай">
+    <form id="addForm">
 
-<label>Оқу туралы ақпарат</label>
-<textarea id="description" maxlength="500" rows="3" placeholder="Оқу бағдарламасы, сабақ уақыты..."></textarea>
+      <label for="name">Атауы</label>
+      <input id="name" required maxlength="80"
+      placeholder="Оқу орталығы немесе курс атауы">
 
-<button class="btn" type="submit">Жариялау</button>
-</form>
-</div>
+      <label for="category">Санаты</label>
+      <select id="category" required></select>
+
+      <label for="address">Қала және мекенжай</label>
+      <input id="address" required maxlength="150"
+      placeholder="Шымкент, көше атауы">
+
+      <label for="phone">Телефон</label>
+      <input id="phone" required type="tel"
+      maxlength="20" autocomplete="tel"
+      placeholder="+7 700 000 00 00">
+
+      <label for="price">Бағасы</label>
+      <input id="price" maxlength="60"
+      placeholder="Мысалы: 15 000 ₸ / ай">
+
+      <label for="description">Оқу туралы ақпарат</label>
+      <textarea id="description" maxlength="500"
+      rows="3"
+      placeholder="Оқу бағдарламасы, сабақ уақыты..."></textarea>
+
+      <button class="btn" type="submit">Жариялау</button>
+
+    </form>
+  </div>
 </div>
 
 <script>
-const STORAGE_KEY="izde_education_v1";
+"use strict";
 
-const categories=[
-{id:"all",name:"Барлығы",icon:"🎓"},
-{id:"school",name:"Мектептер",icon:"🏫"},
-{id:"kindergarten",name:"Балабақшалар",icon:"🧒"},
-{id:"college",name:"Колледждер",icon:"📚"},
-{id:"university",name:"Университеттер",icon:"🏛️"},
-{id:"center",name:"Оқу орталықтары",icon:"🏢"},
-{id:"online",name:"Онлайн курстар",icon:"💻"},
-{id:"tutor",name:"Репетиторлар",icon:"👨‍🏫"},
-{id:"language",name:"Тіл үйрену",icon:"🌍"},
-{id:"it",name:"IT және бағдарламалау",icon:"🖥️"},
-{id:"unt",name:"ҰБТ дайындығы",icon:"📝"},
-{id:"books",name:"Кітаптар және материалдар",icon:"📖"}
+const STORAGE_KEY = "izde_education_v1";
+
+const categories = [
+ {id:"all",name:"Барлығы",icon:"🎓"},
+ {id:"school",name:"Мектептер",icon:"🏫"},
+ {id:"kindergarten",name:"Балабақшалар",icon:"🧒"},
+ {id:"college",name:"Колледждер",icon:"📚"},
+ {id:"university",name:"Университеттер",icon:"🏛️"},
+ {id:"center",name:"Оқу орталықтары",icon:"🏢"},
+ {id:"online",name:"Онлайн курстар",icon:"💻"},
+ {id:"tutor",name:"Репетиторлар",icon:"👨‍🏫"},
+ {id:"language",name:"Тіл үйрену",icon:"🌍"},
+ {id:"it",name:"IT және бағдарламалау",icon:"🖥️"},
+ {id:"unt",name:"ҰБТ дайындығы",icon:"📝"},
+ {id:"books",name:"Кітаптар және материалдар",icon:"📖"}
 ];
 
-const demoData=[
-{id:"edu1",name:"Жалпы білім беретін мектеп",category:"school",address:"Шымкент қаласы",phone:"",price:"Ақпаратты нақтылаңыз",description:"Демонстрациялық жазба",demo:true},
-{id:"edu2",name:"Балаларға арналған оқу орталығы",category:"center",address:"Шымкент қаласы",phone:"",price:"Бағасын нақтылаңыз",description:"Демонстрациялық жазба",demo:true},
-{id:"edu3",name:"Ағылшын тілі курсы",category:"language",address:"Шымкент қаласы / Онлайн",phone:"",price:"Бағасын нақтылаңыз",description:"Демонстрациялық жазба",demo:true},
-{id:"edu4",name:"IT бағдарламалау курсы",category:"it",address:"Онлайн",phone:"",price:"Бағасын нақтылаңыз",description:"Демонстрациялық жазба",demo:true}
+const demoData = [
+ {
+  id:"edu1",
+  name:"Жалпы білім беретін мектеп",
+  category:"school",
+  address:"Шымкент қаласы",
+  phone:"",
+  price:"Ақпаратты нақтылаңыз",
+  description:"Демонстрациялық жазба",
+  demo:true
+ },
+ {
+  id:"edu2",
+  name:"Балаларға арналған оқу орталығы",
+  category:"center",
+  address:"Шымкент қаласы",
+  phone:"",
+  price:"Бағасын нақтылаңыз",
+  description:"Демонстрациялық жазба",
+  demo:true
+ },
+ {
+  id:"edu3",
+  name:"Ағылшын тілі курсы",
+  category:"language",
+  address:"Шымкент қаласы / Онлайн",
+  phone:"",
+  price:"Бағасын нақтылаңыз",
+  description:"Демонстрациялық жазба",
+  demo:true
+ },
+ {
+  id:"edu4",
+  name:"IT бағдарламалау курсы",
+  category:"it",
+  address:"Онлайн",
+  phone:"",
+  price:"Бағасын нақтылаңыз",
+  description:"Демонстрациялық жазба",
+  demo:true
+ }
 ];
 
-let activeCategory="all";
-let services=loadServices();
+const elements = {
+ search:document.getElementById("search"),
+ categories:document.getElementById("categories"),
+ cards:document.getElementById("cards"),
+ resultTitle:document.getElementById("resultTitle"),
+ modal:document.getElementById("modal"),
+ form:document.getElementById("addForm"),
+ category:document.getElementById("category"),
+ name:document.getElementById("name"),
+ address:document.getElementById("address"),
+ phone:document.getElementById("phone"),
+ price:document.getElementById("price"),
+ description:document.getElementById("description")
+};
+
+let activeCategory = "all";
+let services = loadServices();
+
+function validService(item){
+ return item &&
+ typeof item === "object" &&
+ typeof item.id === "string" &&
+ typeof item.name === "string" &&
+ typeof item.category === "string" &&
+ categories.some(c=>c.id===item.category && c.id!=="all") &&
+ typeof item.address === "string" &&
+ typeof item.phone === "string" &&
+ typeof item.price === "string" &&
+ typeof item.description === "string" &&
+ item.demo === false;
+}
 
 function loadServices(){
-try{
-const data=JSON.parse(localStorage.getItem(STORAGE_KEY));
-return Array.isArray(data)?data:[];
-}catch{return []}
+ try{
+  const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if(!Array.isArray(data)) return [];
+  return data.filter(validService);
+ }catch(error){
+  console.warn("IZDE Education: сақтау дерегін оқу қатесі",error);
+  return [];
+ }
 }
 
-function saveServices(){
-try{
-localStorage.setItem(STORAGE_KEY,JSON.stringify(services));
-return true;
-}catch{
-alert("Ақпаратты сақтау мүмкін болмады.");
-return false;
-}
+function saveServices(nextServices){
+ try{
+  localStorage.setItem(
+   STORAGE_KEY,
+   JSON.stringify(nextServices)
+  );
+  services = nextServices;
+  return true;
+ }catch(error){
+  console.error("IZDE Education сақтау қатесі:",error);
+  alert("Ақпаратты сақтау мүмкін болмады. Құрылғы жадын тексеріңіз.");
+  return false;
+ }
 }
 
 function categoryName(id){
-const item=categories.find(c=>c.id===id);
-return item?item.name:"Басқа санат";
+ const item = categories.find(c=>c.id===id);
+ return item ? item.name : "Басқа санат";
 }
 
 function renderCategories(){
-const box=document.getElementById("categories");
-box.innerHTML="";
-categories.forEach(c=>{
-const button=document.createElement("button");
-button.className="category"+(activeCategory===c.id?" active":"");
-const icon=document.createElement("span");
-icon.textContent=c.icon;
-button.append(icon,document.createTextNode(c.name));
-button.onclick=()=>{
-activeCategory=c.id;
-renderCategories();
-renderCards();
-};
-box.appendChild(button);
-});
+ const box = elements.categories;
+ box.replaceChildren();
+
+ categories.forEach(c=>{
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className =
+   "category" +
+   (activeCategory===c.id ? " active":"");
+
+  const icon = document.createElement("span");
+  icon.textContent = c.icon;
+
+  button.append(
+   icon,
+   document.createTextNode(c.name)
+  );
+
+  button.setAttribute(
+   "aria-pressed",
+   String(activeCategory===c.id)
+  );
+
+  button.addEventListener("click",()=>{
+   activeCategory=c.id;
+   renderCategories();
+   renderCards();
+  });
+
+  box.appendChild(button);
+ });
 }
 
 function renderCards(){
-const query=document.getElementById("search").value.trim().toLowerCase();
-const all=[...demoData,...services];
+ const query = elements.search.value
+  .trim()
+  .toLocaleLowerCase("kk");
 
-const filtered=all.filter(item=>{
-const matchCategory=activeCategory==="all"||item.category===activeCategory;
-const text=[item.name,item.address,item.price,item.description,categoryName(item.category)].join(" ").toLowerCase();
-return matchCategory&&text.includes(query);
-});
+ const all = [...demoData,...services];
 
-document.getElementById("resultTitle").textContent=
-activeCategory==="all"?"Барлық білім қызметтері":categoryName(activeCategory);
+ const filtered = all.filter(item=>{
+  const matchCategory =
+   activeCategory==="all" ||
+   item.category===activeCategory;
 
-const box=document.getElementById("cards");
-box.innerHTML="";
+  const text = [
+   item.name,
+   item.address,
+   item.price,
+   item.description,
+   categoryName(item.category)
+  ].join(" ").toLocaleLowerCase("kk");
 
-if(!filtered.length){
-box.innerHTML='<div class="empty">Бұл санатта әзірге қызмет табылмады.</div>';
-return;
-}
+  return matchCategory && text.includes(query);
+ });
 
-filtered.forEach(item=>{
-const card=document.createElement("article");
-card.className="card";
+ elements.resultTitle.textContent =
+  activeCategory==="all"
+   ? "Барлық білім қызметтері"
+   : categoryName(activeCategory);
 
-const tag=document.createElement("div");
-tag.className="tag";
-tag.textContent=categoryName(item.category);
+ const box = elements.cards;
+ box.replaceChildren();
 
-const title=document.createElement("h3");
-title.textContent=item.name;
+ if(!filtered.length){
+  const empty = document.createElement("div");
+  empty.className="empty";
+  empty.textContent="Бұл санатта әзірге қызмет табылмады.";
+  box.appendChild(empty);
+  return;
+ }
 
-const address=document.createElement("p");
-address.textContent="📍 "+item.address;
+ filtered.forEach(item=>{
+  const card = document.createElement("article");
+  card.className="card";
 
-const price=document.createElement("p");
-price.textContent="💰 "+(item.price||"Бағасы көрсетілмеген");
+  const tag = document.createElement("div");
+  tag.className="tag";
+  tag.textContent=categoryName(item.category);
 
-const description=document.createElement("p");
-description.textContent="📚 "+(item.description||"Ақпарат көрсетілмеген");
+  const title = document.createElement("h3");
+  title.textContent=item.name;
 
-const status=document.createElement("p");
-status.style.fontSize="11px";
-status.style.color="#087f62";
-status.textContent=item.demo?"Демо ақпарат · Нақты оқу орны емес":"Пайдаланушы жариялаған · Ресми тексерілмеген";
+  const address = document.createElement("p");
+  address.textContent="📍 "+item.address;
 
-const actions=document.createElement("div");
-actions.className="actions";
+  const price = document.createElement("p");
+  price.textContent="💰 "+
+   (item.price || "Бағасы көрсетілмеген");
 
-if(item.phone){
-const call=document.createElement("a");
-call.className="btn";
-call.href="tel:"+item.phone.replace(/[^\d+]/g,"");
-call.textContent="📞 Байланысу";
-actions.appendChild(call);
-}
+  const description = document.createElement("p");
+  description.textContent="📚 "+
+   (item.description || "Ақпарат көрсетілмеген");
 
-if(!item.demo){
-const remove=document.createElement("button");
-remove.className="btn secondary";
-remove.textContent="Өшіру";
-remove.onclick=()=>{
-if(confirm("Жарияланымды өшіресіз бе?")){
-services=services.filter(s=>s.id!==item.id);
-if(saveServices())renderCards();
-}
-};
-actions.appendChild(remove);
-}
+  const status = document.createElement("p");
+  status.style.fontSize="11px";
+  status.style.color="#087f62";
 
-card.append(tag,title,address,price,description,status,actions);
-box.appendChild(card);
-});
+  status.textContent = item.demo
+   ? "Демо ақпарат · Нақты оқу орны емес"
+   : "Пайдаланушы жариялаған · Ресми тексерілмеген";
+
+  const actions = document.createElement("div");
+  actions.className="actions";
+
+  if(item.phone){
+   const call = document.createElement("a");
+   call.className="btn";
+   call.href="tel:"+item.phone.replace(/[^\d+]/g,"");
+   call.textContent="📞 Байланысу";
+   actions.appendChild(call);
+  }
+
+  if(!item.demo){
+   const remove = document.createElement("button");
+   remove.type="button";
+   remove.className="btn secondary";
+   remove.textContent="Өшіру";
+
+   remove.addEventListener("click",()=>{
+    if(!confirm("Жарияланымды өшіресіз бе?")) return;
+
+    const next = services.filter(
+     s=>s.id!==item.id
+    );
+
+    if(saveServices(next)){
+     renderCards();
+    }
+   });
+
+   actions.appendChild(remove);
+  }
+
+  card.append(
+   tag,title,address,price,
+   description,status,actions
+  );
+
+  box.appendChild(card);
+ });
 }
 
 function openModal(){
-document.getElementById("modal").classList.add("show");
+ elements.modal.classList.add("show");
+ elements.name.focus();
 }
+
 function closeModal(){
-document.getElementById("modal").classList.remove("show");
+ elements.modal.classList.remove("show");
+ document.getElementById("openButton").focus();
 }
 
-document.getElementById("category").innerHTML=
-categories.filter(c=>c.id!=="all")
-.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
-
-document.getElementById("addForm").addEventListener("submit",e=>{
-e.preventDefault();
-
-const item={
-id:"education_"+Date.now(),
-name:document.getElementById("name").value.trim(),
-category:document.getElementById("category").value,
-address:document.getElementById("address").value.trim(),
-phone:document.getElementById("phone").value.trim(),
-price:document.getElementById("price").value.trim(),
-description:document.getElementById("description").value.trim(),
-demo:false
-};
-
-if(!item.name||!item.address||!item.phone){
-alert("Міндетті жолдарды толтырыңыз.");
-return;
+function validPhone(phone){
+ const digits=phone.replace(/\D/g,"");
+ return digits.length>=10 && digits.length<=15;
 }
 
-services.push(item);
-if(saveServices()){
-e.target.reset();
-closeModal();
-activeCategory="all";
-renderCategories();
-renderCards();
-alert("Демо хабарландыру сақталды.");
+function createCategoryOptions(){
+ elements.category.replaceChildren();
+
+ categories
+  .filter(c=>c.id!=="all")
+  .forEach(c=>{
+   const option=document.createElement("option");
+   option.value=c.id;
+   option.textContent=c.name;
+   elements.category.appendChild(option);
+  });
 }
+
+elements.search.addEventListener("input",renderCards);
+
+document.getElementById("openButton")
+ .addEventListener("click",openModal);
+
+document.getElementById("closeButton")
+ .addEventListener("click",closeModal);
+
+elements.modal.addEventListener("click",e=>{
+ if(e.target===elements.modal) closeModal();
 });
 
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape" &&
+ elements.modal.classList.contains("show")){
+  closeModal();
+ }
+});
+
+elements.form.addEventListener("submit",e=>{
+ e.preventDefault();
+
+ const item = {
+  id:"education_"+Date.now()+"_"+Math.random().toString(36).slice(2,8),
+  name:elements.name.value.trim(),
+  category:elements.category.value,
+  address:elements.address.value.trim(),
+  phone:elements.phone.value.trim(),
+  price:elements.price.value.trim(),
+  description:elements.description.value.trim(),
+  demo:false
+ };
+
+ if(!item.name || !item.address || !item.phone){
+  alert("Міндетті жолдарды толтырыңыз.");
+  return;
+ }
+
+ if(!validPhone(item.phone)){
+  alert("Телефон нөмірін дұрыс енгізіңіз.");
+  elements.phone.focus();
+  return;
+ }
+
+ if(!validService(item)){
+  alert("Жарияланым мәліметтерін тексеріңіз.");
+  return;
+ }
+
+ const next=[...services,item];
+
+ if(saveServices(next)){
+  elements.form.reset();
+  elements.category.selectedIndex=0;
+  elements.modal.classList.remove("show");
+
+  activeCategory="all";
+  elements.search.value="";
+
+  renderCategories();
+  renderCards();
+
+  alert("Хабарландыру құрылғыда сақталды.");
+ }
+});
+
+createCategoryOptions();
 renderCategories();
 renderCards();
+
 </script>
 </body>
 </html>
