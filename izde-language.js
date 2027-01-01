@@ -435,6 +435,107 @@
     }
   };
 
+  // ==========================================
+  // IZDE — 16 БӨЛІМГЕ ҚОСЫМША АУДАРМАЛАР
+  // ==========================================
+
+  const extraTranslations = {
+    kk: {
+      customer: "Сатып алушы",
+      government: "Қоғамдық және мемлекеттік қызметтер",
+      map: "IZDE MAP",
+      services_title: "IZDE қызметтері"
+    },
+    ru: {
+      customer: "Покупатель",
+      government: "Общественные и государственные услуги",
+      map: "IZDE MAP",
+      services_title: "Сервисы IZDE"
+    },
+    en: {
+      customer: "Customer",
+      government: "Public and Government Services",
+      map: "IZDE MAP",
+      services_title: "IZDE Services"
+    },
+    zh: {
+      customer: "买家",
+      government: "公共和政府服务",
+      map: "IZDE MAP",
+      services_title: "IZDE 服务"
+    },
+    tr: {
+      customer: "Müşteri",
+      government: "Kamu ve Devlet Hizmetleri",
+      map: "IZDE MAP",
+      services_title: "IZDE Hizmetleri"
+    },
+    de: {
+      customer: "Kunde",
+      government: "Öffentliche und staatliche Dienste",
+      map: "IZDE MAP",
+      services_title: "IZDE Dienste"
+    },
+    fr: {
+      customer: "Acheteur",
+      government: "Services publics et gouvernementaux",
+      map: "IZDE MAP",
+      services_title: "Services IZDE"
+    },
+    ko: {
+      customer: "구매자",
+      government: "공공 및 정부 서비스",
+      map: "IZDE MAP",
+      services_title: "IZDE 서비스"
+    },
+    ja: {
+      customer: "購入者",
+      government: "公共・政府サービス",
+      map: "IZDE MAP",
+      services_title: "IZDE サービス"
+    },
+    ar: {
+      customer: "المشتري",
+      government: "الخدمات العامة والحكومية",
+      map: "IZDE MAP",
+      services_title: "خدمات IZDE"
+    },
+    uz: {
+      customer: "Xaridor",
+      government: "Jamoat va davlat xizmatlari",
+      map: "IZDE MAP",
+      services_title: "IZDE xizmatlari"
+    },
+    es: {
+      customer: "Comprador",
+      government: "Servicios públicos y gubernamentales",
+      map: "IZDE MAP",
+      services_title: "Servicios IZDE"
+    },
+    it: {
+      customer: "Acquirente",
+      government: "Servizi pubblici e governativi",
+      map: "IZDE MAP",
+      services_title: "Servizi IZDE"
+    },
+    pl: {
+      customer: "Kupujący",
+      government: "Usługi publiczne i rządowe",
+      map: "IZDE MAP",
+      services_title: "Usługi IZDE"
+    },
+    hi: {
+      customer: "खरीदार",
+      government: "सार्वजनिक और सरकारी सेवाएँ",
+      map: "IZDE MAP",
+      services_title: "IZDE सेवाएँ"
+    }
+  };
+
+  Object.keys(extraTranslations).forEach(language => {
+    Object.assign(translations[language], extraTranslations[language]);
+  });
+
   const IZDELanguage = {
     languages,
     translations,
