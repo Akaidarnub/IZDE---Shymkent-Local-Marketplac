@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f62">
+<title>IZDE — Қазақстан Digital</title>
+
+<style>
+:root {
+  --green: #087f62;
+  --dark: #064b3c;
+  --bg: #f3f7f5;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: #173b32;
+  padding-bottom: 90px;
+}
+
+.header {
+  background: linear-gradient(135deg,#064b3c,#087f62);
+  color: white;
+  padding: 24px 18px;
+  border-radius: 0 0 25px 25px;
+}
+
+.header h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.header p {
+  font-size: 14px;
+}
+
+.location {
+  margin-top: 18px;
+  padding: 10px;
+  border: 1px solid #ffffff55;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.search {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+.search button {
+  background: #e3b84f;
+  border: none;
+  border-radius: 12px;
+  padding: 0 18px;
+  font-weight: bold;
+}
+
+.section-title {
+  padding: 22px 18px 12px;
+  font-size: 21px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  padding: 0 14px;
+}
+
+.section-card {
+  min-height: 135px;
+  background: white;
+  border: 1px solid #e5ebe8;
+  border-radius: 23px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 12px 7px;
+  color: #173b32;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.section-card:active {
+  transform: scale(.97);
+}
+
+.section-icon {
+  font-size: 37px;
+}
+
+.fireguard {
+  margin: 25px 14px;
+  padding: 22px;
+  background: linear-gradient(135deg,#064b3c,#087f62);
+  border: 2px solid #d7ae55;
+  border-radius: 25px;
+  color: white;
+}
+
+.fireguard h2 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.fireguard p {
+  line-height: 1.5;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #064b3c;
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  padding: 12px 4px;
+  z-index: 10;
+}
+
+.bottom-nav a {
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  font-size: 12px;
+}
+
+.bottom-nav span {
+  display: block;
+  font-size: 23px;
+  margin-bottom: 5px;
+}
+
+@media(max-width:360px) {
+  .grid {
+    gap: 8px;
+    padding: 0 9px;
+  }
+
+  .section-card {
+    font-size: 12px;
+    min-height: 120px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <h1>🕊 IZDE</h1>
+  <p>QAZAQSTAN DIGITAL</p>
+  <div class="location">📍 Шымкент • Демо нұсқа</div>
+
+  <div class="search">
+    <input id="mainSearch"
+      type="search"
+      placeholder="Тауар, қызмет, жұмыс іздеу...">
+    <button onclick="searchIZDE()">Іздеу</button>
+  </div>
+</header>
+
+<h2 class="section-title">Негізгі бөлімдер</h2>
+
+<main class="grid" id="categoryGrid">
+
+  <a class="section-card" href="market.html">
+    <span class="section-icon">🛍️</span>
+    Маркет
+  </a>
+
+  <a class="section-card" href="buyer.html">
+    <span class="section-icon">🛒</span>
+    Сатып алушы
+  </a>
+
+  <a class="section-card" href="seller.html">
+    <span class="section-icon">🏬</span>
+    Сатушы
+  </a>
+
+  <a class="section-card" href="animals.html">
+    <span class="section-icon">🐄</span>
+    Мал және ауыл шаруашылығы
+  </a>
+
+  <a class="section-card" href="vehicles.html">
+    <span class="section-icon">🚘</span>
+    Көлік
+  </a>
+
+  <a class="section-card" href="jobs.html">
+    <span class="section-icon">💼</span>
+    Жұмыс
+  </a>
+
+  <a class="section-card" href="property.html">
+    <span class="section-icon">🏡</span>
+    Жылжымайтын мүлік
+  </a>
+
+  <a class="section-card" href="services.html">
+    <span class="section-icon">🔧</span>
+    Қызметтер
+  </a>
+
+  <a class="section-card" href="food.html">
+    <span class="section-icon">🍽️</span>
+    Тамақ және жеткізу
+  </a>
+
+  <a class="section-card" href="health.html">
+    <span class="section-icon">🏥</span>
+    Денсаулық
+  </a>
+
+  <a class="section-card" href="education.html">
+    <span class="section-icon">🎓</span>
+    Білім
+  </a>
+
+  <a class="section-card" href="travel.html">
+    <span class="section-icon">✈️</span>
+    Саяхат
+  </a>
+
+  <a class="section-card" href="translate.html">
+    <span class="section-icon">🌐</span>
+    Аударма
+  </a>
+
+  <a class="section-card" href="security.html">
+    <span class="section-icon">🛡️</span>
+    Қауіпсіздік
+  </a>
+
+  <a class="section-card" href="public-services.html">
+    <span class="section-icon">🏛️</span>
+    Қоғамдық және мемлекеттік қызметтер
+  </a>
+
+  <a class="section-card" href="izde-map.html">
+    <span class="section-icon">🗺️</span>
+    IZDE MAP
+  </a>
+
+</main>
+
+<section class="fireguard">
+  <h2>🛡️ IZDE FIRE GUARD</h2>
+  <p>
+    Үйіңіздегі газ, түтін, көміртек тотығы
+    және температура қауіпсіздігін бақылау жүйесі.
+  </p>
+</section>
+
+<nav class="bottom-nav">
+  <a href="home.html"><span>⌂</span>Басты бет</a>
+  <a href="market.html"><span>▦</span>Маркет</a>
+  <a href="buyer.html"><span>🛒</span>Тапсырыс</a>
+  <a href="seller.html"><span>🏬</span>Сатушы</a>
+  <a href="#"><span>♙</span>Профиль</a>
+</nav>
+
+<script>
+function searchIZDE() {
+  const input = document.getElementById("mainSearch");
+  const query = input.value.trim().toLocaleLowerCase("kk");
+
+  if (!query) {
+    input.focus();
+    return;
+  }
+
+  const cards = document.querySelectorAll(".section-card");
+  let found = 0;
+
+  cards.forEach(card => {
+    const match = card.textContent
+      .toLocaleLowerCase("kk")
+      .includes(query);
+
+    card.style.display = match ? "flex" : "none";
+
+    if (match) found++;
+  });
+
+  if (!found) {
+    alert("Сәйкес бөлім табылмады.");
+  }
+}
+</script>
+
+</body>
+</html>
