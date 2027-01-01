@@ -1,384 +1,1360 @@
-
 <!DOCTYPE html>
 <html lang="kk">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#087f62">
-<title>IZDE — Қауіпсіздік</title>
+<title>IZDE — Қауіпсіздік жүйесі</title>
+
 <style>
-:root{
---green:#087f62;
---light:#0aa77e;
---bg:#f3f7f5;
---text:#17352d;
---muted:#71847c;
---border:#e1ebe6;
---red:#d94343;
---yellow:#e5a000;
+:root {
+  --green:#087f62;
+  --green2:#0aa77e;
+  --dark:#102b23;
+  --bg:#f2f7f5;
+  --white:#fff;
+  --text:#18352c;
+  --muted:#71847c;
+  --border:#e0ebe6;
+  --red:#dc3545;
+  --yellow:#e6a700;
+  --shadow:0 5px 20px rgba(15,65,48,.07);
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-header{background:linear-gradient(135deg,#075d49,#0aa77e);color:white;padding:20px 16px 24px;border-radius:0 0 22px 22px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:800}
-.back{color:white;text-decoration:none;background:#ffffff22;padding:9px 13px;border-radius:10px}
-header h1{font-size:25px;margin:22px 0 7px}
-header p{font-size:13px;opacity:.9;margin:0}
-main{padding:15px;max-width:850px;margin:auto}
-.demo{background:#fff6dc;border:1px solid #f1dfa5;border-radius:12px;padding:13px;font-size:12px;line-height:1.5;margin-bottom:14px}
-.status{background:#e3f6ed;border:1px solid #c5e9d6;border-radius:14px;padding:17px;margin-bottom:14px}
-.status h2{font-size:18px;margin:0 0 8px}
-.status p{font-size:13px;margin:5px 0;color:#39745b}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.card{background:white;border:1px solid var(--border);border-radius:14px;padding:14px}
-.card h3{font-size:14px;margin:0 0 9px}
-.value{font-size:23px;font-weight:bold;margin:8px 0}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+  background:linear-gradient(135deg,#075d49,#0aa77e);
+  color:white;
+  padding:18px 16px 24px;
+  border-radius:0 0 25px 25px;
+}
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px}
+.back{
+  color:white;
+  text-decoration:none;
+  background:#ffffff20;
+  padding:9px 13px;
+  border-radius:12px;
+  font-size:13px;
+}
+header h1{font-size:23px;margin:22px 0 7px}
+header p{font-size:13px;opacity:.9;margin:0;line-height:1.5}
+.status{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:#ffffff20;
+  border-radius:20px;
+  padding:7px 11px;
+  font-size:11px;
+  margin-top:14px;
+}
+.status-dot{
+  width:8px;height:8px;border-radius:50%;background:#ffc94d;
+}
+.container{
+  max-width:850px;
+  margin:auto;
+  padding:15px;
+}
+.notice{
+  background:#fff8df;
+  border:1px solid #f2df9e;
+  color:#765b13;
+  padding:13px;
+  border-radius:14px;
+  font-size:12px;
+  line-height:1.5;
+  margin-bottom:15px;
+}
+.section-title{
+  font-size:17px;
+  font-weight:800;
+  margin:23px 0 12px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+}
+.card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:15px;
+  box-shadow:var(--shadow);
+  min-width:0;
+}
+.metric-label{font-size:12px;color:var(--muted)}
+.metric-value{font-size:25px;font-weight:900;margin:9px 0 5px}
+.metric-note{font-size:11px;color:var(--muted)}
+.icon{font-size:23px;margin-bottom:8px}
+.green{color:var(--green)}
+.yellow{color:var(--yellow)}
+.red{color:var(--red)}
+.panel{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:16px;
+  margin-bottom:13px;
+  box-shadow:var(--shadow);
+}
+.panel h3{font-size:15px;margin:0 0 12px}
+.field{margin:11px 0}
+.field label{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+.field input,.field select{
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:12px;
+  background:#fbfdfc;
+  outline:none;
+  color:var(--text);
+}
+.field input:focus,.field select:focus{border-color:var(--green)}
+.btn{
+  border:0;
+  border-radius:11px;
+  background:var(--green);
+  color:white;
+  padding:11px 15px;
+  font-weight:700;
+  font-size:13px;
+}
+.btn.secondary{background:#e7f3ee;color:var(--green)}
+.btn.danger{background:#fff0f1;color:var(--red)}
+.btn.dark{background:var(--dark)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  border-bottom:1px solid var(--border);
+  padding:12px 0;
+}
+.item:last-child{border-bottom:0}
+.item-main{min-width:0}
+.item-name{font-weight:700;font-size:13px}
+.item-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.tag{
+  display:inline-block;
+  padding:5px 8px;
+  border-radius:20px;
+  font-size:10px;
+  background:#e8f5ef;
+  color:var(--green);
+}
+.tag.off{background:#f0f2f1;color:#77837e}
+.tag.warning{background:#fff5d8;color:#946e00}
+.tag.danger{background:#ffe9eb;color:var(--red)}
+.empty{
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:16px 5px;
+}
+.camera-box{
+  position:relative;
+  width:100%;
+  background:#081b15;
+  border-radius:14px;
+  overflow:hidden;
+  aspect-ratio:4/3;
+  margin-top:12px;
+}
+.camera-box video,.camera-box canvas{
+  position:absolute;
+  width:100%;
+  height:100%;
+  inset:0;
+  object-fit:cover;
+}
+.camera-box canvas{pointer-events:none}
+.camera-placeholder{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:#d9e8e1;
+  text-align:center;
+  padding:20px;
+  font-size:13px;
+}
+.camera-placeholder strong{font-size:34px;margin-bottom:8px}
+.camera-status{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:9px;
+  line-height:1.5;
+}
+.camera-card{
+  border:1px solid var(--border);
+  padding:13px;
+  border-radius:13px;
+  margin-top:12px;
+}
+.camera-card h4{margin:0 0 5px;font-size:14px}
 .small{font-size:11px;color:var(--muted)}
-.section-title{font-size:18px;margin:22px 0 12px}
-.panel{background:white;border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:12px}
-.btn{border:0;background:var(--green);color:white;padding:11px 14px;border-radius:9px;font-size:12px;font-weight:bold;cursor:pointer}
-.btn.secondary{background:#e8f3ee;color:var(--green)}
-.btn.red{background:var(--red)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-input,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;margin:6px 0 12px;font-size:14px}
-.member,.history-item{padding:12px 0;border-bottom:1px solid var(--border);font-size:13px}
-.member:last-child,.history-item:last-child{border:0}
-.member strong{display:block;margin-bottom:5px}
-.history-item p{margin:5px 0;color:var(--muted)}
-.device{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.toggle{width:20px;height:20px;accent-color:var(--green)}
-.alert{background:#fff0ef;border:1px solid #ffd4d0;border-radius:12px;padding:14px;margin-top:12px}
-.alert strong{color:var(--red)}
-.notice{font-size:11px;color:var(--muted);line-height:1.5;margin:18px 2px}
-.modal{display:none;position:fixed;inset:0;background:#0008;z-index:5;align-items:center;justify-content:center;padding:15px}
-.modal.show{display:flex}
-.modal-box{background:white;width:100%;max-width:420px;border-radius:17px;padding:19px;max-height:90vh;overflow:auto}
-.close{float:right;border:0;background:#eee;border-radius:8px;padding:7px 10px;cursor:pointer}
-footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
-@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+.switch-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+.switch-row:last-child{border:0}
+.switch{
+  width:43px;height:24px;
+  position:relative;
+  flex-shrink:0;
+}
+.switch input{display:none}
+.switch span{
+  position:absolute;inset:0;
+  background:#cbd6d1;border-radius:20px;
+  transition:.2s;
+}
+.switch span:before{
+  content:"";
+  position:absolute;
+  width:18px;height:18px;
+  left:3px;top:3px;
+  background:white;border-radius:50%;
+  transition:.2s;
+}
+.switch input:checked+span{background:var(--green)}
+.switch input:checked+span:before{transform:translateX(19px)}
+.event{
+  padding:11px 0;
+  border-bottom:1px solid var(--border);
+  font-size:12px;
+  line-height:1.5;
+}
+.event:last-child{border:0}
+.event-time{font-size:10px;color:var(--muted)}
+footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  padding:25px 10px 35px;
+}
+hr{border:0;border-top:1px solid var(--border);margin:14px 0}
+@media(min-width:650px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="top">
-<div class="logo">IZDE</div>
-<a class="back" href="home.html">← Басты бет</a>
-</div>
-<h1>Қауіпсіздік 🛡️</h1>
-<p>Үй, отбасы және өрт қауіпсіздігін бақылау кабинеті</p>
+  <div class="top">
+    <div class="logo">IZDE</div>
+    <a class="back" href="./index.html">← Басты бет</a>
+  </div>
+  <h1>Қауіпсіздік жүйесі</h1>
+  <p>Үй, отбасы және нысандар қауіпсіздігін бір жерден бақылау.</p>
+  <div class="status">
+    <span class="status-dot"></span>
+    <span id="systemStatus">ДЕМО РЕЖИМІ</span>
+  </div>
 </header>
 
-<main>
+<main class="container">
 
-<div class="demo">
-<strong>ДЕМО РЕЖИМІ</strong><br>
-Нақты датчиктерге қосылмаған. Көрсеткіштер тек сынақ үшін берілген.
-Бұл экран нақты газ, түтін немесе өрт қауіпін анықтамайды.
-</div>
+  <div class="notice">
+    <strong>Маңызды:</strong> Бұл — бағдарламалық демо-нұсқа.
+    Нақты газ, түтін, CO және температура көрсеткіштері физикалық
+    датчиктер қосылғанда ғана алынады. Қазір көрсетілген сандар
+    демонстрациялық мәндер.
+  </div>
 
-<div class="status">
-<h2>🟢 Үйдің қауіпсіздік жағдайы</h2>
-<p id="mainStatus">Демо жүйе қалыпты режимде</p>
-<p id="homeName">🏠 Менің үйім</p>
-</div>
+  <div class="section-title">Қауіпсіздік көрсеткіштері</div>
 
-<div class="grid">
-<div class="card">
-<h3>🌡️ Температура</h3>
-<div class="value">22°C</div>
-<div class="small">Демо көрсеткіші</div>
-</div>
-<div class="card">
-<h3>💧 Ылғалдылық</h3>
-<div class="value">45%</div>
-<div class="small">Демо көрсеткіші</div>
-</div>
-<div class="card">
-<h3>🔥 Түтін</h3>
-<div class="value">Қалыпты</div>
-<div class="small">Датчик қосылмаған</div>
-</div>
-<div class="card">
-<h3>🟡 Газ</h3>
-<div class="value">Қалыпты</div>
-<div class="small">Датчик қосылмаған</div>
-</div>
-<div class="card">
-<h3>☠️ CO</h3>
-<div class="value">Қалыпты</div>
-<div class="small">Датчик қосылмаған</div>
-</div>
-<div class="card">
-<h3>🔋 Батарея</h3>
-<div class="value">92%</div>
-<div class="small">Демо көрсеткіші</div>
-</div>
-</div>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">🌡️</div>
+      <div class="metric-label">Бөлме температурасы</div>
+      <div class="metric-value" id="temperature">22°C</div>
+      <div class="metric-note">Демо көрсеткіш</div>
+    </div>
+    <div class="card">
+      <div class="icon">💧</div>
+      <div class="metric-label">Ылғалдылық</div>
+      <div class="metric-value" id="humidity">45%</div>
+      <div class="metric-note">Демо көрсеткіш</div>
+    </div>
+    <div class="card">
+      <div class="icon">🔥</div>
+      <div class="metric-label">Түтін датчигі</div>
+      <div class="metric-value green">Қалыпты</div>
+      <div class="metric-note">Нақты датчик қосылмаған</div>
+    </div>
+    <div class="card">
+      <div class="icon">🛡️</div>
+      <div class="metric-label">Газ және CO</div>
+      <div class="metric-value green">Қалыпты</div>
+      <div class="metric-note">Нақты датчик қосылмаған</div>
+    </div>
+  </div>
 
-<h2 class="section-title">Менің қауіпсіздік кабинеті</h2>
+  <div class="section-title">Менің үйім</div>
 
-<div class="panel">
-<h3>🏠 Үйді басқару</h3>
-<label>Үй атауы</label>
-<input id="homeInput" maxlength="60" placeholder="Мысалы: Менің үйім">
-<button class="btn" onclick="saveHome()">Үй атауын сақтау</button>
-</div>
+  <div class="panel">
+    <h3>🏠 Үй туралы мәлімет</h3>
+    <div class="field">
+      <label>Үйдің атауы</label>
+      <input id="homeName" placeholder="Мысалы: Менің үйім">
+    </div>
+    <div class="field">
+      <label>Мекенжайы</label>
+      <input id="homeAddress" placeholder="Қала, көше, үй нөмірі">
+    </div>
+    <div class="field">
+      <label>Үй көлемі (м²)</label>
+      <input id="homeArea" type="number" min="1" placeholder="Мысалы: 100">
+    </div>
+    <button class="btn" id="saveHomeBtn">Мәліметті сақтау</button>
+  </div>
 
-<div class="panel">
-<h3>🚪 Бөлмелер</h3>
-<div id="rooms"></div>
-<div class="actions">
-<button class="btn secondary" onclick="addRoom()">＋ Бөлме қосу</button>
-</div>
-</div>
+  <div class="panel">
+    <h3>🚪 Бөлмелер</h3>
+    <div id="roomsList"></div>
+    <div class="field">
+      <label>Жаңа бөлме атауы</label>
+      <input id="newRoom" placeholder="Мысалы: Балалар бөлмесі">
+    </div>
+    <button class="btn secondary" id="addRoomBtn">+ Бөлме қосу</button>
+  </div>
 
-<div class="panel">
-<h3>📡 Құрылғылар</h3>
-<div id="devices"></div>
-<p class="small">Бұл тізім нақты құрылғыларға қосылмаған.</p>
-</div>
+  <div class="section-title">Датчиктер</div>
 
-<div class="panel">
-<h3>👨‍👩‍👧‍👦 Отбасы мүшелері</h3>
-<div id="family"></div>
-<button class="btn secondary" onclick="openModal()">＋ Мүше қосу</button>
-</div>
+  <div class="panel">
+    <h3>📡 Құрылғыларды тіркеу</h3>
+    <div id="devicesList"></div>
+    <hr>
+    <div class="field">
+      <label>Датчик түрі</label>
+      <select id="deviceType">
+        <option value="smoke">Түтін датчигі</option>
+        <option value="gas">Газ датчигі</option>
+        <option value="co">Көміртек тотығы (CO)</option>
+        <option value="temperature">Температура датчигі</option>
+        <option value="humidity">Ылғалдылық датчигі</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Құрылғы атауы</label>
+      <input id="deviceName" placeholder="Мысалы: Ас үй датчигі">
+    </div>
+    <button class="btn" id="addDeviceBtn">+ Датчик тіркеу</button>
+    <p class="small">Тіркеу құрылғыны интернетке немесе нақты датчикке қоспайды. Ол әзірге жүйедегі есепке алу қызметі.</p>
+  </div>
 
-<div class="panel">
-<h3>🔔 Хабарландыру баптаулары</h3>
-<div class="device">
-<span>Қауіп туралы хабарлама</span>
-<input class="toggle" id="alertToggle" type="checkbox">
-</div>
-<div class="device">
-<span>SMS хабарламасы</span>
-<input class="toggle" id="smsToggle" type="checkbox">
-</div>
-<div class="device">
-<span>Отбасы мүшелеріне хабарлау</span>
-<input class="toggle" id="familyToggle" type="checkbox">
-</div>
-<button class="btn" onclick="saveSettings()">Баптауларды сақтау</button>
-</div>
+  <div class="section-title">Камера және AI бақылау</div>
 
-<div class="panel">
-<h3>🚨 SOS жедел көмек</h3>
-<p class="small">Шұғыл жағдайда 112 нөміріне хабарласыңыз.</p>
-<div class="actions">
-<a class="btn red" href="tel:112" style="text-decoration:none">112 — Қоңырау шалу</a>
-</div>
-</div>
+  <div class="panel">
+    <h3>📷 Камераны тіркеу</h3>
+    <div class="field">
+      <label>Камера атауы</label>
+      <input id="cameraName" placeholder="Мысалы: Кіреберіс камерасы">
+    </div>
+    <div class="field">
+      <label>Орналасқан жері</label>
+      <select id="cameraLocation">
+        <option value="Кіреберіс">Кіреберіс</option>
+        <option value="Қонақ бөлме">Қонақ бөлме</option>
+        <option value="Ас үй">Ас үй</option>
+        <option value="Аула">Аула</option>
+        <option value="Сыртқы есік">Сыртқы есік</option>
+        <option value="Басқа орын">Басқа орын</option>
+      </select>
+    </div>
+    <button class="btn" id="addCameraBtn">+ Камераны тіркеу</button>
+    <div id="camerasList"></div>
+  </div>
 
-<div class="panel">
-<h3>📋 Қауіпсіздік тарихы</h3>
-<div id="history" class="small">Әзірге оқиға тіркелмеген.</div>
-</div>
+  <div class="panel">
+    <h3>🤖 AI арқылы адамды анықтау</h3>
+    <p class="small">
+      Жүйе камерадағы «адам» нысанын анықтауға тырысады.
+      Бет-әлпетті танымайды, адамның кім екенін анықтамайды.
+    </p>
 
-<p class="notice">
-Маңызды: газ иісі сезілсе, қауіпсіз жерге шығып, тиісті жедел қызметке
-хабарласыңыз. Электр қосқыштарын пайдаланбаңыз және ашық от жақпаңыз.
-Бұл демо интерфейс қауіпсіздік жүйесі немесе кәсіби датчиктің орнына жүрмейді.
-</p>
+    <div class="camera-box">
+      <video id="cameraVideo" autoplay muted playsinline></video>
+      <canvas id="cameraCanvas"></canvas>
+      <div class="camera-placeholder" id="cameraPlaceholder">
+        <strong>📷</strong>
+        Камера әлі қосылған жоқ
+      </div>
+    </div>
+
+    <div class="camera-status" id="cameraStatus">
+      Камераны қосу үшін төмендегі батырманы бас.
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" id="startCameraBtn">Камераны қосу</button>
+      <button class="btn secondary" id="switchCameraBtn">Камераны ауыстыру</button>
+      <button class="btn danger" id="stopCameraBtn">Тоқтату</button>
+    </div>
+
+    <div class="switch-row">
+      <span>AI адамды анықтау</span>
+      <label class="switch">
+        <input type="checkbox" id="aiDetectionToggle">
+        <span></span>
+      </label>
+    </div>
+
+    <div class="switch-row">
+      <span>Адам анықталғанда браузер хабарламасы</span>
+      <label class="switch">
+        <input type="checkbox" id="browserNotifyToggle">
+        <span></span>
+      </label>
+    </div>
+
+    <div class="camera-status">
+      AI моделі интернет арқылы жүктеледі. Камераға рұқсат беру қажет.
+      Бұл функция телефонның немесе компьютердің өз камерасын пайдаланады.
+      IP-камераларды тікелей қосу үшін бөлек серверлік интеграция қажет.
+    </div>
+  </div>
+
+  <div class="section-title">Отбасы мүшелері</div>
+
+  <div class="panel">
+    <h3>👨‍👩‍👧‍👦 Отбасы тізімі</h3>
+    <div id="familyList"></div>
+    <div class="field">
+      <label>Аты-жөні</label>
+      <input id="familyName" placeholder="Аты-жөні">
+    </div>
+    <div class="field">
+      <label>Телефон нөмірі</label>
+      <input id="familyPhone" type="tel" placeholder="+7 700 000 00 00">
+    </div>
+    <div class="field">
+      <label>Отбасындағы рөлі</label>
+      <select id="familyRole">
+        <option>Ата-ана</option>
+        <option>Бала</option>
+        <option>Жұбайы</option>
+        <option>Басқа</option>
+      </select>
+    </div>
+    <button class="btn" id="addFamilyBtn">+ Отбасы мүшесін қосу</button>
+  </div>
+
+  <div class="section-title">Хабарландыру баптаулары</div>
+
+  <div class="panel">
+    <h3>🔔 Ескерту жүйесі</h3>
+
+    <div class="switch-row">
+      <span>Қауіп туралы жергілікті ескерту</span>
+      <label class="switch">
+        <input type="checkbox" id="alertToggle">
+        <span></span>
+      </label>
+    </div>
+
+    <div class="switch-row">
+      <span>SMS хабарламасы</span>
+      <label class="switch">
+        <input type="checkbox" id="smsToggle">
+        <span></span>
+      </label>
+    </div>
+
+    <div class="switch-row">
+      <span>Отбасыға хабарлау</span>
+      <label class="switch">
+        <input type="checkbox" id="familyNotifyToggle">
+        <span></span>
+      </label>
+    </div>
+
+    <p class="small">
+      SMS және отбасыға қашықтан хабарлау әзірге тек баптау ретінде сақталады.
+      Нақты жіберу үшін сервер және хабарлама қызметі қажет.
+    </p>
+    <button class="btn" id="saveSettingsBtn">Баптауларды сақтау</button>
+  </div>
+
+  <div class="section-title">Қауіпсіздік оқиғалары</div>
+
+  <div class="panel">
+    <h3>📋 Оқиғалар тарихы</h3>
+    <div id="historyList"></div>
+    <button class="btn secondary" id="exportHistoryBtn">Тарихты жүктеу</button>
+    <button class="btn danger" id="clearHistoryBtn">Тарихты тазалау</button>
+  </div>
+
+  <div class="section-title">Жедел көмек</div>
+
+  <div class="panel">
+    <h3>🚨 Төтенше жағдай</h3>
+    <p class="small">
+      Өрт, газдың шығуы немесе өмірге қауіп төнген жағдайда қауіпсіз жерге шығып,
+      тиісті жедел қызметке хабарласыңыз.
+    </p>
+    <a class="btn danger" href="tel:112" style="display:inline-block;text-decoration:none">
+      112 — Төтенше жағдай
+    </a>
+  </div>
+
+  <div class="notice">
+    <strong>Қауіпсіздік ескертуі:</strong>
+    AI камерасы адамды қате анықтауы немесе байқамай қалуы мүмкін.
+    Ол өртті, газды немесе көміртек тотығын анықтамайды.
+    Бұл жүйені кәсіби дабыл құрылғыларының орнына қолдануға болмайды.
+  </div>
+
+  <footer>
+    IZDE SECURITY SYSTEM · Қазақстанға арналған қауіпсіздік жобасы
+    <br>Демо нұсқа · Нақты датчиктер мен серверге қосылмаған
+  </footer>
 
 </main>
 
-<footer>IZDE SECURITY · FIRE GUARD</footer>
-
-<div class="modal" id="modal">
-<div class="modal-box">
-<button class="close" onclick="closeModal()">✕</button>
-<h2>Отбасы мүшесін қосу</h2>
-<form id="familyForm">
-<label>Аты</label>
-<input id="memberName" required maxlength="60">
-<label>Байланыс телефоны</label>
-<input id="memberPhone" type="tel" maxlength="20" placeholder="+7 700 000 00 00">
-<button class="btn" type="submit">Қосу</button>
-</form>
-</div>
-</div>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3"></script>
 
 <script>
-const STORAGE_KEY="izde_fire_guard_v2";
+"use strict";
 
-const DEFAULT_DATA={
-home:"Менің үйім",
-rooms:["Қонақ бөлме","Ас үй","Жатын бөлме"],
-family:[],
-devices:[
-{name:"Түтін датчигі",type:"smoke",active:false},
-{name:"Газ датчигі",type:"gas",active:false},
-{name:"CO датчигі",type:"co",active:false},
-{name:"Температура датчигі",type:"temperature",active:false}
-],
-settings:{
-alert:true,
-sms:false,
-family:true
-},
-history:[]
+/* =========================================
+   IZDE SECURITY — ДЕРЕКТЕР
+========================================= */
+
+const STORAGE_KEY = "izde_fire_guard_v2";
+
+const DEFAULT_DATA = {
+  home: {
+    name: "Менің үйім",
+    address: "",
+    area: ""
+  },
+  rooms: [
+    "Қонақ бөлме",
+    "Ас үй",
+    "Жатын бөлме"
+  ],
+  devices: [
+    {id:"dev_smoke",type:"smoke",name:"Түтін датчигі",active:false},
+    {id:"dev_gas",type:"gas",name:"Газ датчигі",active:false},
+    {id:"dev_co",type:"co",name:"CO датчигі",active:false},
+    {id:"dev_temp",type:"temperature",name:"Температура датчигі",active:false}
+  ],
+  cameras: [],
+  family: [],
+  settings: {
+    alert:true,
+    sms:false,
+    family:true,
+    personDetection:false,
+    browserNotify:false
+  },
+  history: []
 };
+
+let data = loadData();
+
+function cloneDefault(){
+  return JSON.parse(JSON.stringify(DEFAULT_DATA));
+}
 
 function loadData(){
-try{
-const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
-if(!saved||typeof saved!=="object")return structuredClone(DEFAULT_DATA);
-return {
-...structuredClone(DEFAULT_DATA),
-...saved,
-settings:{...DEFAULT_DATA.settings,...(saved.settings||{})}
-};
-}catch{
-return structuredClone(DEFAULT_DATA);
-}
-}
+  try{
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if(!saved) return cloneDefault();
 
-let data=loadData();
+    const old = JSON.parse(saved);
+    const defaults = cloneDefault();
+
+    return {
+      ...defaults,
+      ...old,
+      home:{...defaults.home,...(old.home || {})},
+      rooms:Array.isArray(old.rooms) ? old.rooms : defaults.rooms,
+      devices:Array.isArray(old.devices) ? old.devices : defaults.devices,
+      cameras:Array.isArray(old.cameras) ? old.cameras : [],
+      family:Array.isArray(old.family) ? old.family : [],
+      settings:{...defaults.settings,...(old.settings || {})},
+      history:Array.isArray(old.history) ? old.history : []
+    };
+  }catch(error){
+    console.error("Деректерді оқу қатесі:",error);
+    return cloneDefault();
+  }
+}
 
 function saveData(){
-try{
-localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
-return true;
-}catch{
-alert("Сақтау мүмкін болмады.");
-return false;
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  }catch(error){
+    console.error("Сақтау қатесі:",error);
+    alert("Деректерді сақтау мүмкін болмады. Телефон жадын тексер.");
+  }
 }
+
+function makeId(prefix){
+  return prefix + "_" + Date.now() + "_" +
+    Math.random().toString(36).slice(2,8);
+}
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,function(char){
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    }[char];
+  });
+}
+
+function addHistory(message,type="info"){
+  data.history.unshift({
+    id:makeId("event"),
+    message,
+    type,
+    time:new Date().toISOString()
+  });
+
+  data.history = data.history.slice(0,200);
+  saveData();
+  renderHistory();
+}
+
+/* =========================================
+   ҮЙ МӘЛІМЕТТЕРІ
+========================================= */
+
+function renderHome(){
+  document.getElementById("homeName").value=data.home.name || "";
+  document.getElementById("homeAddress").value=data.home.address || "";
+  document.getElementById("homeArea").value=data.home.area || "";
 }
 
 function saveHome(){
-const value=document.getElementById("homeInput").value.trim();
-if(!value){alert("Үй атауын енгізіңіз.");return;}
-data.home=value;
-if(saveData())render();
+  data.home.name=document.getElementById("homeName").value.trim() || "Менің үйім";
+  data.home.address=document.getElementById("homeAddress").value.trim();
+  data.home.area=document.getElementById("homeArea").value.trim();
+
+  saveData();
+  addHistory("Үй туралы мәлімет жаңартылды.");
+  alert("Үй мәліметтері сақталды.");
+}
+
+/* =========================================
+   БӨЛМЕЛЕР
+========================================= */
+
+function renderRooms(){
+  const list=document.getElementById("roomsList");
+
+  if(!data.rooms.length){
+    list.innerHTML='<div class="empty">Әзірге бөлме қосылмаған.</div>';
+    return;
+  }
+
+  list.innerHTML=data.rooms.map((room,index)=>`
+    <div class="item">
+      <div class="item-main">
+        <div class="item-name">🚪 ${escapeHTML(room)}</div>
+      </div>
+      <button class="btn danger" data-remove-room="${index}">Өшіру</button>
+    </div>
+  `).join("");
 }
 
 function addRoom(){
-const value=prompt("Бөлме атауын енгізіңіз:");
-if(!value||!value.trim())return;
-if(data.rooms.length>=30){alert("Бөлме санының шегіне жеттіңіз.");return;}
-data.rooms.push(value.trim().slice(0,60));
-if(saveData())render();
+  const input=document.getElementById("newRoom");
+  const name=input.value.trim();
+
+  if(!name){
+    alert("Бөлме атауын енгіз.");
+    return;
+  }
+
+  if(data.rooms.some(room=>room.toLowerCase()===name.toLowerCase())){
+    alert("Бұл бөлме бұрын қосылған.");
+    return;
+  }
+
+  data.rooms.push(name);
+  input.value="";
+  saveData();
+  renderRooms();
+  addHistory("Жаңа бөлме қосылды: "+name);
 }
 
-function openModal(){
-document.getElementById("modal").classList.add("show");
-}
-function closeModal(){
-document.getElementById("modal").classList.remove("show");
+function removeRoom(index){
+  if(!confirm("Бұл бөлмені өшіресің бе?")) return;
+  const name=data.rooms[index];
+  data.rooms.splice(index,1);
+  saveData();
+  renderRooms();
+  addHistory("Бөлме өшірілді: "+name);
 }
 
-document.getElementById("familyForm").addEventListener("submit",e=>{
-e.preventDefault();
-const name=document.getElementById("memberName").value.trim();
-const phone=document.getElementById("memberPhone").value.trim();
-if(!name)return;
-data.family.push({
-id:"family_"+Date.now(),
-name:name.slice(0,60),
-phone:phone.slice(0,20)
-});
-if(saveData()){
-e.target.reset();
-closeModal();
-render();
+/* =========================================
+   ДАТЧИКТЕР
+========================================= */
+
+const DEVICE_LABELS={
+  smoke:"Түтін датчигі",
+  gas:"Газ датчигі",
+  co:"Көміртек тотығы (CO)",
+  temperature:"Температура датчигі",
+  humidity:"Ылғалдылық датчигі"
+};
+
+function renderDevices(){
+  const list=document.getElementById("devicesList");
+
+  if(!data.devices.length){
+    list.innerHTML='<div class="empty">Датчик тіркелмеген.</div>';
+    return;
+  }
+
+  list.innerHTML=data.devices.map(device=>`
+    <div class="item">
+      <div class="item-main">
+        <div class="item-name">📡 ${escapeHTML(device.name)}</div>
+        <div class="item-sub">${escapeHTML(DEVICE_LABELS[device.type] || "Датчик")}</div>
+        <span class="tag off">Нақты құрылғыға қосылмаған</span>
+      </div>
+      <button class="btn danger" data-remove-device="${escapeHTML(device.id)}">Өшіру</button>
+    </div>
+  `).join("");
 }
-});
+
+function addDevice(){
+  const type=document.getElementById("deviceType").value;
+  const name=document.getElementById("deviceName").value.trim();
+
+  if(!name){
+    alert("Құрылғы атауын енгіз.");
+    return;
+  }
+
+  data.devices.push({
+    id:makeId("device"),
+    type,
+    name,
+    active:false
+  });
+
+  document.getElementById("deviceName").value="";
+  saveData();
+  renderDevices();
+  addHistory("Датчик тіркелді: "+name);
+}
+
+function removeDevice(id){
+  const device=data.devices.find(item=>item.id===id);
+  if(!device) return;
+  if(!confirm("Датчикті тізімнен өшіресің бе?")) return;
+
+  data.devices=data.devices.filter(item=>item.id!==id);
+  saveData();
+  renderDevices();
+  addHistory("Датчик өшірілді: "+device.name);
+}
+
+/* =========================================
+   КАМЕРАЛАР
+========================================= */
+
+function renderCameras(){
+  const list=document.getElementById("camerasList");
+
+  if(!data.cameras.length){
+    list.innerHTML='<div class="empty">Камера тіркелмеген.</div>';
+    return;
+  }
+
+  list.innerHTML=data.cameras.map(camera=>`
+    <div class="camera-card">
+      <h4>📷 ${escapeHTML(camera.name)}</h4>
+      <div class="small">${escapeHTML(camera.location)}</div>
+      <div class="small">Браузер камерасы арқылы тексеру қолжетімді.</div>
+      <div class="btn-row">
+        <button class="btn secondary" data-select-camera="${escapeHTML(camera.id)}">Таңдау</button>
+        <button class="btn danger" data-remove-camera="${escapeHTML(camera.id)}">Өшіру</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function addCamera(){
+  const name=document.getElementById("cameraName").value.trim();
+  const location=document.getElementById("cameraLocation").value;
+
+  if(!name){
+    alert("Камера атауын енгіз.");
+    return;
+  }
+
+  data.cameras.push({
+    id:makeId("camera"),
+    name,
+    location
+  });
+
+  document.getElementById("cameraName").value="";
+  saveData();
+  renderCameras();
+  addHistory("Камера тіркелді: "+name);
+}
+
+function removeCamera(id){
+  const camera=data.cameras.find(item=>item.id===id);
+  if(!camera) return;
+  if(!confirm("Камераны тізімнен өшіресің бе?")) return;
+
+  data.cameras=data.cameras.filter(item=>item.id!==id);
+  saveData();
+  renderCameras();
+  addHistory("Камера тізімнен өшірілді: "+camera.name);
+}
+
+/* =========================================
+   ОТБАСЫ МҮШЕЛЕРІ
+========================================= */
+
+function renderFamily(){
+  const list=document.getElementById("familyList");
+
+  if(!data.family.length){
+    list.innerHTML='<div class="empty">Отбасы мүшелері қосылмаған.</div>';
+    return;
+  }
+
+  list.innerHTML=data.family.map(person=>`
+    <div class="item">
+      <div class="item-main">
+        <div class="item-name">👤 ${escapeHTML(person.name)}</div>
+        <div class="item-sub">${escapeHTML(person.role)} · ${escapeHTML(person.phone)}</div>
+      </div>
+      <button class="btn danger" data-remove-family="${escapeHTML(person.id)}">Өшіру</button>
+    </div>
+  `).join("");
+}
+
+function addFamily(){
+  const name=document.getElementById("familyName").value.trim();
+  const phone=document.getElementById("familyPhone").value.trim();
+  const role=document.getElementById("familyRole").value;
+
+  if(!name){
+    alert("Аты-жөнін енгіз.");
+    return;
+  }
+
+  data.family.push({
+    id:makeId("person"),
+    name,
+    phone,
+    role
+  });
+
+  document.getElementById("familyName").value="";
+  document.getElementById("familyPhone").value="";
+
+  saveData();
+  renderFamily();
+  addHistory("Отбасы мүшесі қосылды: "+name);
+}
+
+function removeFamily(id){
+  const person=data.family.find(item=>item.id===id);
+  if(!person) return;
+  if(!confirm("Отбасы мүшесін өшіресің бе?")) return;
+
+  data.family=data.family.filter(item=>item.id!==id);
+  saveData();
+  renderFamily();
+  addHistory("Отбасы тізімінен өшірілді: "+person.name);
+}
+
+/* =========================================
+   БАПТАУЛАР
+========================================= */
+
+function renderSettings(){
+  document.getElementById("alertToggle").checked=!!data.settings.alert;
+  document.getElementById("smsToggle").checked=!!data.settings.sms;
+  document.getElementById("familyNotifyToggle").checked=!!data.settings.family;
+  document.getElementById("aiDetectionToggle").checked=!!data.settings.personDetection;
+  document.getElementById("browserNotifyToggle").checked=!!data.settings.browserNotify;
+}
 
 function saveSettings(){
-data.settings={
-alert:document.getElementById("alertToggle").checked,
-sms:document.getElementById("smsToggle").checked,
-family:document.getElementById("familyToggle").checked
-};
-if(saveData())alert("Баптаулар сақталды.");
+  data.settings.alert=document.getElementById("alertToggle").checked;
+  data.settings.sms=document.getElementById("smsToggle").checked;
+  data.settings.family=document.getElementById("familyNotifyToggle").checked;
+  data.settings.personDetection=document.getElementById("aiDetectionToggle").checked;
+  data.settings.browserNotify=document.getElementById("browserNotifyToggle").checked;
+
+  saveData();
+  addHistory("Қауіпсіздік баптаулары жаңартылды.");
+  alert("Баптаулар сақталды.");
 }
 
-function render(){
-document.getElementById("homeName").textContent="🏠 "+data.home;
-document.getElementById("homeInput").value=data.home;
+/* =========================================
+   ОҚИҒАЛАР ТАРИХЫ
+========================================= */
 
-const rooms=document.getElementById("rooms");
-rooms.innerHTML="";
-data.rooms.forEach((room,index)=>{
-const row=document.createElement("div");
-row.className="member";
-row.textContent="🚪 "+room+" ";
-const remove=document.createElement("button");
-remove.className="btn secondary";
-remove.textContent="Өшіру";
-remove.onclick=()=>{
-if(confirm("Бөлмені өшіресіз бе?")){
-data.rooms.splice(index,1);
-if(saveData())render();
+function renderHistory(){
+  const list=document.getElementById("historyList");
+
+  if(!data.history.length){
+    list.innerHTML='<div class="empty">Әзірге оқиға тіркелмеген.</div>';
+    return;
+  }
+
+  list.innerHTML=data.history.slice(0,50).map(event=>{
+    const date=new Date(event.time);
+    const formatted=isNaN(date.getTime()) ? "" : date.toLocaleString("kk-KZ");
+
+    return `
+      <div class="event">
+        <div>${escapeHTML(event.message)}</div>
+        <div class="event-time">${escapeHTML(formatted)}</div>
+      </div>
+    `;
+  }).join("");
 }
-};
-row.appendChild(remove);
-rooms.appendChild(row);
+
+function exportHistory(){
+  const content=data.history.map(event=>{
+    return `${event.time} — ${event.message}`;
+  }).join("\n");
+
+  const blob=new Blob([content || "Оқиғалар жоқ."],{
+    type:"text/plain;charset=utf-8"
+  });
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="izde-security-history.txt";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function clearHistory(){
+  if(!confirm("Барлық оқиға тарихын тазалайсың ба?")) return;
+  data.history=[];
+  saveData();
+  renderHistory();
+}
+
+/* =========================================
+   AI КАМЕРА ЖҮЙЕСІ
+========================================= */
+
+const video=document.getElementById("cameraVideo");
+const canvas=document.getElementById("cameraCanvas");
+const ctx=canvas.getContext("2d");
+const placeholder=document.getElementById("cameraPlaceholder");
+const cameraStatus=document.getElementById("cameraStatus");
+
+let cameraStream=null;
+let facingMode="environment";
+let aiModel=null;
+let aiLoading=false;
+let detectionRunning=false;
+let detectionTimer=null;
+let lastPersonEvent=0;
+let lastBrowserNotice=0;
+
+function setCameraStatus(message){
+  cameraStatus.textContent=message;
+}
+
+async function startCamera(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    setCameraStatus("Бұл браузер камераға қол жеткізуді қолдамайды. Сайтты HTTPS арқылы Chrome браузерінде аш.");
+    return;
+  }
+
+  stopCamera(false);
+
+  try{
+    cameraStream=await navigator.mediaDevices.getUserMedia({
+      video:{
+        facingMode:{ideal:facingMode},
+        width:{ideal:1280},
+        height:{ideal:720}
+      },
+      audio:false
+    });
+
+    video.srcObject=cameraStream;
+    await video.play();
+
+    placeholder.style.display="none";
+    resizeCanvas();
+
+    setCameraStatus("Камера қосылды. AI анықтау үшін арнайы тетікті қос.");
+    addHistory("Камера іске қосылды.");
+  }catch(error){
+    console.error(error);
+    let message="Камераны қосу мүмкін болмады.";
+
+    if(error.name==="NotAllowedError"){
+      message="Камераға рұқсат берілмеді. Браузер баптауынан камераға рұқсат бер.";
+    }else if(error.name==="NotFoundError"){
+      message="Құрылғыда камера табылмады.";
+    }else if(error.name==="NotReadableError"){
+      message="Камера басқа қолданбада қолданылып жатыр.";
+    }else if(error.name==="OverconstrainedError"){
+      message="Таңдалған камера режимі қолжетімсіз.";
+    }
+
+    setCameraStatus(message);
+  }
+}
+
+function stopCamera(writeEvent=true){
+  stopDetection();
+
+  if(cameraStream){
+    cameraStream.getTracks().forEach(track=>track.stop());
+    cameraStream=null;
+  }
+
+  video.pause();
+  video.srcObject=null;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  placeholder.style.display="flex";
+
+  setCameraStatus("Камера тоқтатылды.");
+
+  if(writeEvent){
+    addHistory("Камера тоқтатылды.");
+  }
+}
+
+async function switchCamera(){
+  facingMode=facingMode==="environment" ? "user" : "environment";
+
+  if(cameraStream){
+    await startCamera();
+  }else{
+    setCameraStatus("Камера режимі ауыстырылды. Енді камераны қос.");
+  }
+}
+
+function resizeCanvas(){
+  if(!video.videoWidth || !video.videoHeight) return;
+
+  canvas.width=video.videoWidth;
+  canvas.height=video.videoHeight;
+}
+
+async function loadAIModel(){
+  if(aiModel) return aiModel;
+
+  if(aiLoading){
+    throw new Error("AI моделі жүктеліп жатыр.");
+  }
+
+  if(typeof cocoSsd==="undefined"){
+    throw new Error("AI кітапханасы жүктелмеді. Интернет байланысын тексер.");
+  }
+
+  aiLoading=true;
+  setCameraStatus("AI моделі жүктеліп жатыр. Күте тұр...");
+
+  try{
+    aiModel=await cocoSsd.load({
+      base:"lite_mobilenet_v2"
+    });
+    return aiModel;
+  }finally{
+    aiLoading=false;
+  }
+}
+
+async function startDetection(){
+  if(!cameraStream){
+    alert("Алдымен камераны қос.");
+    document.getElementById("aiDetectionToggle").checked=false;
+    return;
+  }
+
+  if(detectionRunning) return;
+
+  try{
+    await loadAIModel();
+
+    detectionRunning=true;
+    setCameraStatus("AI белсенді. Камерадағы адам нысаны тексеріліп жатыр.");
+
+    detectionLoop();
+  }catch(error){
+    console.error(error);
+    detectionRunning=false;
+    document.getElementById("aiDetectionToggle").checked=false;
+    data.settings.personDetection=false;
+    saveData();
+    setCameraStatus("AI іске қосылмады: "+error.message);
+  }
+}
+
+function stopDetection(){
+  detectionRunning=false;
+
+  if(detectionTimer){
+    clearTimeout(detectionTimer);
+    detectionTimer=null;
+  }
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+}
+
+async function detectionLoop(){
+  if(!detectionRunning || !cameraStream) return;
+
+  if(video.readyState<2){
+    detectionTimer=setTimeout(detectionLoop,700);
+    return;
+  }
+
+  try{
+    if(canvas.width!==video.videoWidth || canvas.height!==video.videoHeight){
+      resizeCanvas();
+    }
+
+    const predictions=await aiModel.detect(video);
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    let personFound=false;
+
+    predictions.forEach(prediction=>{
+      if(prediction.class!=="person" || prediction.score<0.55) return;
+
+      personFound=true;
+
+      const [x,y,width,height]=prediction.bbox;
+
+      ctx.strokeStyle="#00ff9d";
+      ctx.lineWidth=Math.max(3,canvas.width/300);
+      ctx.strokeRect(x,y,width,height);
+
+      const label="АДАМ "+Math.round(prediction.score*100)+"%";
+      ctx.font="bold 16px Arial";
+
+      const labelWidth=ctx.measureText(label).width+14;
+      const labelY=Math.max(22,y);
+
+      ctx.fillStyle="#087f62";
+      ctx.fillRect(x,labelY-22,labelWidth,22);
+
+      ctx.fillStyle="#ffffff";
+      ctx.fillText(label,x+7,labelY-6);
+    });
+
+    if(personFound){
+      handlePersonDetected();
+    }
+  }catch(error){
+    console.error("AI анықтау қатесі:",error);
+    setCameraStatus("AI анықтау кезінде қате болды.");
+  }
+
+  if(detectionRunning){
+    detectionTimer=setTimeout(detectionLoop,500);
+  }
+}
+
+function handlePersonDetected(){
+  const now=Date.now();
+
+  setCameraStatus("Адам нысаны анықталды. Бұл адамның кім екенін білдірмейді.");
+
+  // Тарихқа 30 секундта бір рет қана жазылады.
+  if(now-lastPersonEvent>30000){
+    lastPersonEvent=now;
+    addHistory("AI камерасы адамға ұқсас нысанды анықтады.");
+  }
+
+  // Браузер хабарламасы 60 секундта бір рет.
+  if(
+    data.settings.browserNotify &&
+    now-lastBrowserNotice>60000
+  ){
+    lastBrowserNotice=now;
+    sendBrowserNotification();
+  }
+}
+
+async function sendBrowserNotification(){
+  if(!("Notification" in window)){
+    setCameraStatus("Бұл браузер хабарламаларды қолдамайды.");
+    return;
+  }
+
+  if(Notification.permission==="granted"){
+    new Notification("IZDE Қауіпсіздік",{
+      body:"Камера адамға ұқсас нысанды анықтады."
+    });
+    return;
+  }
+
+  if(Notification.permission==="default"){
+    const permission=await Notification.requestPermission();
+
+    if(permission==="granted"){
+      new Notification("IZDE Қауіпсіздік",{
+        body:"Камера адамға ұқсас нысанды анықтады."
+      });
+    }
+  }
+}
+
+/* =========================================
+   ОҚИҒА БАСҚАРУ
+========================================= */
+
+document.getElementById("saveHomeBtn").addEventListener("click",saveHome);
+document.getElementById("addRoomBtn").addEventListener("click",addRoom);
+document.getElementById("addDeviceBtn").addEventListener("click",addDevice);
+document.getElementById("addCameraBtn").addEventListener("click",addCamera);
+document.getElementById("addFamilyBtn").addEventListener("click",addFamily);
+document.getElementById("saveSettingsBtn").addEventListener("click",saveSettings);
+
+document.getElementById("exportHistoryBtn").addEventListener("click",exportHistory);
+document.getElementById("clearHistoryBtn").addEventListener("click",clearHistory);
+
+document.getElementById("startCameraBtn").addEventListener("click",startCamera);
+document.getElementById("stopCameraBtn").addEventListener("click",()=>stopCamera());
+document.getElementById("switchCameraBtn").addEventListener("click",switchCamera);
+
+document.getElementById("aiDetectionToggle").addEventListener("change",async function(){
+  data.settings.personDetection=this.checked;
+  saveData();
+
+  if(this.checked){
+    await startDetection();
+  }else{
+    stopDetection();
+    setCameraStatus("AI адамды анықтау тоқтатылды.");
+  }
 });
 
-const devices=document.getElementById("devices");
-devices.innerHTML="";
-data.devices.forEach(device=>{
-const row=document.createElement("div");
-row.className="member device";
-const name=document.createElement("span");
-name.textContent="📡 "+device.name;
-const state=document.createElement("span");
-state.textContent=device.active?"Қосулы":"Қосылмаған";
-state.style.color=device.active?"#087f62":"#71847c";
-row.append(name,state);
-devices.appendChild(row);
+document.getElementById("browserNotifyToggle").addEventListener("change",async function(){
+  data.settings.browserNotify=this.checked;
+  saveData();
+
+  if(this.checked && "Notification" in window){
+    if(Notification.permission==="default"){
+      await Notification.requestPermission();
+    }
+
+    if(Notification.permission==="denied"){
+      alert("Браузер хабарламаларға рұқсат бермеді. Браузер баптауын тексер.");
+    }
+  }
 });
 
-const family=document.getElementById("family");
-family.innerHTML="";
-if(!data.family.length){
-family.textContent="Отбасы мүшелері әлі қосылмаған.";
-}else{
-data.family.forEach((member,index)=>{
-const row=document.createElement("div");
-row.className="member";
-const title=document.createElement("strong");
-title.textContent=member.name;
-const phone=document.createElement("span");
-phone.textContent=member.phone||"Телефон көрсетілмеген";
-const remove=document.createElement("button");
-remove.className="btn secondary";
-remove.textContent="Өшіру";
-remove.onclick=()=>{
-data.family.splice(index,1);
-if(saveData())render();
-};
-row.append(title,phone,document.createTextNode(" "),remove);
-family.appendChild(row);
+document.getElementById("roomsList").addEventListener("click",event=>{
+  const button=event.target.closest("[data-remove-room]");
+  if(button) removeRoom(Number(button.dataset.removeRoom));
 });
-}
 
-document.getElementById("alertToggle").checked=data.settings.alert;
-document.getElementById("smsToggle").checked=data.settings.sms;
-document.getElementById("familyToggle").checked=data.settings.family;
-
-const history=document.getElementById("history");
-history.innerHTML="";
-if(!data.history.length){
-history.textContent="Әзірге оқиға тіркелмеген.";
-}else{
-data.history.slice().reverse().forEach(item=>{
-const row=document.createElement("div");
-row.className="history-item";
-const title=document.createElement("strong");
-title.textContent=item.message;
-const date=document.createElement("p");
-date.textContent=item.date;
-row.append(title,date);
-history.appendChild(row);
+document.getElementById("devicesList").addEventListener("click",event=>{
+  const button=event.target.closest("[data-remove-device]");
+  if(button) removeDevice(button.dataset.removeDevice);
 });
-}
+
+document.getElementById("camerasList").addEventListener("click",event=>{
+  const selectButton=event.target.closest("[data-select-camera]");
+  const removeButton=event.target.closest("[data-remove-camera]");
+
+  if(selectButton){
+    const camera=data.cameras.find(item=>item.id===selectButton.dataset.selectCamera);
+    if(camera){
+      document.getElementById("cameraName").value=camera.name;
+      document.getElementById("cameraLocation").value=camera.location;
+      setCameraStatus("Таңдалған камера: "+camera.name+". Бұл атау ғана, камера ағыны автоматты қосылмайды.");
+    }
+  }
+
+  if(removeButton){
+    removeCamera(removeButton.dataset.removeCamera);
+  }
+});
+
+document.getElementById("familyList").addEventListener("click",event=>{
+  const button=event.target.closest("[data-remove-family]");
+  if(button) removeFamily(button.dataset.removeFamily);
+});
+
+/* =========================================
+   БАСТАПҚЫ ЖҮКТЕУ
+========================================= */
+
+function renderAll(){
+  renderHome();
+  renderRooms();
+  renderDevices();
+  renderCameras();
+  renderFamily();
+  renderSettings();
+  renderHistory();
 }
 
-render();
+renderAll();
+
+window.addEventListener("pagehide",()=>{
+  stopCamera(false);
+});
+
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden && cameraStream){
+    stopCamera(false);
+    setCameraStatus("Қауіпсіздік үшін бет жабылғанда камера тоқтатылды.");
+  }
+});
+
+console.log("IZDE SECURITY SYSTEM дайын.");
 </script>
+
 </body>
 </html>
