@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f62">
+<title>IZDE — Көлік</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f7f5;
+  color:#17352c;
+}
+header{
+  background:#087f62;
+  color:white;
+  padding:20px 16px;
+  border-radius:0 0 20px 20px;
+}
+header h1{margin:0 0 6px;font-size:24px}
+header p{margin:0;font-size:13px;opacity:.9}
+.container{padding:16px;max-width:850px;margin:auto}
+.back{
+  display:inline-block;
+  color:#087f62;
+  text-decoration:none;
+  font-weight:bold;
+  margin-bottom:15px;
+}
+.search,.field{
+  width:100%;
+  padding:13px;
+  border:1px solid #d5e3dc;
+  border-radius:11px;
+  background:white;
+  font-size:15px;
+  margin-bottom:10px;
+}
+.categories{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:5px 0 12px;
+}
+.categories button{
+  border:0;
+  border-radius:20px;
+  padding:10px 15px;
+  background:#e1eee8;
+  color:#176b50;
+  white-space:nowrap;
+}
+.categories button.active{
+  background:#087f62;
+  color:white;
+}
+.card{
+  background:white;
+  border-radius:15px;
+  padding:15px;
+  margin-bottom:12px;
+  box-shadow:0 3px 12px #153d2910;
+}
+.card h3{margin:0 0 8px}
+.price{
+  color:#087f62;
+  font-weight:bold;
+  font-size:19px;
+}
+.info{font-size:13px;color:#6b8177;line-height:1.6}
+.action{
+  border:0;
+  border-radius:10px;
+  padding:11px 15px;
+  background:#087f62;
+  color:white;
+  font-weight:bold;
+  margin-top:10px;
+}
+.secondary{background:#e6f1eb;color:#087f62}
+.form{
+  background:white;
+  border-radius:15px;
+  padding:15px;
+  margin:18px 0;
+}
+h2{font-size:19px}
+.empty{text-align:center;color:#71847b;padding:25px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🚘 IZDE КӨЛІК</h1>
+  <p>Қазақстан бойынша көлік сатып алу және сату</p>
+</header>
+
+<main class="container">
+
+<a class="back" href="./home.html">← Басты бетке қайту</a>
+
+<input
+  class="search"
+  id="search"
+  type="search"
+  placeholder="Көлік маркасын немесе моделін іздеу..."
+>
+
+<div class="categories" id="categories">
+  <button class="active" data-category="Барлығы">Барлығы</button>
+  <button data-category="Жеңіл көлік">Жеңіл көлік</button>
+  <button data-category="Жүк көлігі">Жүк көлігі</button>
+  <button data-category="Мотоцикл">Мотоцикл</button>
+  <button data-category="Арнайы техника">Арнайы техника</button>
+</div>
+
+<section id="listings"></section>
+
+<section class="form">
+  <h2>＋ Көлік сату хабарландыруы</h2>
+
+  <input class="field" id="brand" placeholder="Маркасы (мысалы: Toyota)">
+  <input class="field" id="model" placeholder="Моделі (мысалы: Camry)">
+  <input class="field" id="year" type="number" placeholder="Шыққан жылы">
+  <input class="field" id="price" type="number" placeholder="Бағасы (₸)">
+  <input class="field" id="city" placeholder="Қала">
+  <input class="field" id="phone" type="tel" placeholder="Байланыс телефоны">
+
+  <select class="field" id="type">
+    <option value="Жеңіл көлік">Жеңіл көлік</option>
+    <option value="Жүк көлігі">Жүк көлігі</option>
+    <option value="Мотоцикл">Мотоцикл</option>
+    <option value="Арнайы техника">Арнайы техника</option>
+  </select>
+
+  <button class="action" onclick="addVehicle()">Хабарландыру жариялау</button>
+</section>
+
+</main>
+
+<script>
+const STORAGE_KEY="izde_vehicles_v1";
+
+const initialVehicles=[
+  {
+    id:1,brand:"Toyota",model:"Camry 70",
+    year:2021,price:14500000,
+    city:"Шымкент",phone:"",type:"Жеңіл көлік"
+  },
+  {
+    id:2,brand:"Hyundai",model:"Elantra",
+    year:2020,price:8500000,
+    city:"Алматы",phone:"",type:"Жеңіл көлік"
+  },
+  {
+    id:3,brand:"Mercedes-Benz",model:"Actros",
+    year:2018,price:28000000,
+    city:"Астана",phone:"",type:"Жүк көлігі"
+  }
+];
+
+let vehicles;
+
+try{
+  const saved=localStorage.getItem(STORAGE_KEY);
+  vehicles=saved===null?initialVehicles:JSON.parse(saved);
+  if(!Array.isArray(vehicles)) vehicles=initialVehicles;
+}catch(error){
+  vehicles=initialVehicles;
+}
+
+let activeCategory="Барлығы";
+
+function saveVehicles(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(vehicles));
+}
+
+function formatPrice(value){
+  return Number(value).toLocaleString("kk-KZ")+" ₸";
+}
+
+function renderVehicles(){
+  const search=document.getElementById("search").value
+    .trim().toLowerCase();
+
+  const filtered=vehicles.filter(vehicle=>{
+    const text=(
+      vehicle.brand+" "+vehicle.model+" "+vehicle.city
+    ).toLowerCase();
+
+    const matchesSearch=text.includes(search);
+    const matchesCategory=
+      activeCategory==="Барлығы" ||
+      vehicle.type===activeCategory;
+
+    return matchesSearch&&matchesCategory;
+  });
+
+  const container=document.getElementById("listings");
+
+  if(!filtered.length){
+    container.innerHTML='<div class="empty">Көлік табылмады.</div>';
+    return;
+  }
+
+  container.innerHTML=filtered.map(vehicle=>`
+    <article class="card">
+      <h3>${escapeHTML(vehicle.brand)} ${escapeHTML(vehicle.model)}</h3>
+      <div class="price">${formatPrice(vehicle.price)}</div>
+      <div class="info">
+        Шыққан жылы: ${escapeHTML(vehicle.year)}<br>
+        Түрі: ${escapeHTML(vehicle.type)}<br>
+        Қала: ${escapeHTML(vehicle.city)}
+      </div>
+      ${
+        vehicle.phone
+        ? `<a class="action" href="tel:${encodeURIComponent(vehicle.phone)}">Қоңырау шалу</a>`
+        : `<span class="info">Телефон көрсетілмеген</span>`
+      }
+    </article>
+  `).join("");
+}
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function addVehicle(){
+  const brand=document.getElementById("brand").value.trim();
+  const model=document.getElementById("model").value.trim();
+  const year=Number(document.getElementById("year").value);
+  const price=Number(document.getElementById("price").value);
+  const city=document.getElementById("city").value.trim();
+  const phone=document.getElementById("phone").value.trim();
+  const type=document.getElementById("type").value;
+
+  if(!brand||!model||!year||!price||!city||!phone){
+    alert("Барлық жолды толтырыңыз.");
+    return;
+  }
+
+  if(year<1950||year>new Date().getFullYear()+1){
+    alert("Шыққан жылын дұрыс енгізіңіз.");
+    return;
+  }
+
+  if(price<=0){
+    alert("Бағаны дұрыс енгізіңіз.");
+    return;
+  }
+
+  vehicles.unshift({
+    id:Date.now(),
+    brand,model,year,price,city,phone,type
+  });
+
+  saveVehicles();
+
+  document.querySelectorAll(".form input").forEach(input=>{
+    input.value="";
+  });
+
+  activeCategory="Барлығы";
+  document.querySelectorAll(".categories button").forEach(button=>{
+    button.classList.toggle(
+      "active",button.dataset.category==="Барлығы"
+    );
+  });
+
+  renderVehicles();
+  alert("Хабарландыру осы құрылғыда сақталды.");
+}
+
+document.getElementById("search").addEventListener(
+  "input",renderVehicles
+);
+
+document.getElementById("categories").addEventListener(
+  "click",event=>{
+    const button=event.target.closest("button[data-category]");
+    if(!button)return;
+
+    activeCategory=button.dataset.category;
+
+    document.querySelectorAll(".categories button").forEach(item=>{
+      item.classList.toggle("active",item===button);
+    });
+
+    renderVehicles();
+  }
+);
+
+renderVehicles();
+</script>
+
+</body>
+</html>
