@@ -386,15 +386,22 @@ button{cursor:pointer}
   </section>
 
   <section class="quick-actions">
-    <button class="module" data-name="маркет тауар дүкен сатып алу" onclick="openModule('market')">
-  <span class="symbol">🛒</span>
-  <span class="module-name" data-i18n="market">Маркет</span>
-</button>
 
-<button onclick="openIZDELogin()">🔐 Аккаунтқа кіру</button>
+  <button class="quick-action" onclick="openModule('market')">
+    <span>🛒</span>
+    Маркет
+  </button>
 
-<button onclick="openIZDEJobs()">💼 Жұмыс іздеу</button>
-    </button>
+  <button class="quick-action" onclick="openIZDELogin()">
+    <span>🔐</span>
+    Аккаунтқа кіру
+  </button>
+
+  <button class="quick-action" onclick="openIZDEJobs()">
+    <span>💼</span>
+    Жұмыс іздеу
+  </button>
+
   </section>
 
   <!-- QR коды жоғарғы жақта емес, тұрғындарға ыңғайлы төменгі панельде -->
