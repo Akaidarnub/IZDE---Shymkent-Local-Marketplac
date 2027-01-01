@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f62">
+<title>IZDE — Жұмыс</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f7f5;
+  color:#17352c;
+}
+header{
+  background:#087f62;
+  color:white;
+  padding:22px 16px;
+  border-radius:0 0 20px 20px;
+}
+header h1{margin:0 0 7px;font-size:24px}
+header p{margin:0;font-size:13px}
+.container{max-width:850px;margin:auto;padding:16px}
+.back{
+  display:inline-block;
+  margin-bottom:15px;
+  color:#087f62;
+  text-decoration:none;
+  font-weight:bold;
+}
+input,select,textarea{
+  width:100%;
+  padding:13px;
+  margin-bottom:10px;
+  border:1px solid #d5e3dc;
+  border-radius:10px;
+  background:white;
+  font-size:15px;
+}
+.categories{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:5px 0 15px;
+}
+.categories button{
+  white-space:nowrap;
+  border:0;
+  padding:10px 15px;
+  border-radius:20px;
+  background:#e1eee8;
+  color:#176b50;
+}
+.categories button.active{
+  background:#087f62;
+  color:white;
+}
+.card,.form{
+  background:white;
+  border-radius:15px;
+  padding:16px;
+  margin-bottom:13px;
+  box-shadow:0 3px 12px #153d2910;
+}
+.card h3{margin:0 0 8px}
+.salary{
+  font-size:19px;
+  color:#087f62;
+  font-weight:bold;
+}
+.info{
+  font-size:13px;
+  color:#71847b;
+  line-height:1.7;
+}
+button.action{
+  border:0;
+  border-radius:10px;
+  padding:12px 16px;
+  background:#087f62;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+.empty{text-align:center;padding:25px;color:#71847b}
+h2{font-size:19px}
+textarea{resize:vertical;min-height:85px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>💼 IZDE ЖҰМЫС</h1>
+  <p>Қазақстан бойынша жұмыс іздеу және жұмысшы табу</p>
+</header>
+
+<main class="container">
+
+<a class="back" href="./home.html">← Басты бетке қайту</a>
+
+<input
+  id="search"
+  type="search"
+  placeholder="Мамандық, компания немесе қала..."
+>
+
+<div class="categories" id="categories">
+  <button class="active" data-category="Барлығы">Барлығы</button>
+  <button data-category="Өндіріс">Өндіріс</button>
+  <button data-category="Сауда">Сауда</button>
+  <button data-category="Құрылыс">Құрылыс</button>
+  <button data-category="Жүргізуші">Жүргізуші</button>
+  <button data-category="IT">IT</button>
+  <button data-category="Басқа">Басқа</button>
+</div>
+
+<section id="jobsList"></section>
+
+<section class="form">
+  <h2>＋ Жұмыс орнын жариялау</h2>
+
+  <input id="title" placeholder="Жұмыс атауы">
+  <input id="company" placeholder="Компания атауы">
+  <input id="city" placeholder="Қала">
+  <input id="salary" type="number" placeholder="Айлық жалақы (₸)">
+
+  <select id="category">
+    <option value="Өндіріс">Өндіріс</option>
+    <option value="Сауда">Сауда</option>
+    <option value="Құрылыс">Құрылыс</option>
+    <option value="Жүргізуші">Жүргізуші</option>
+    <option value="IT">IT</option>
+    <option value="Басқа">Басқа</option>
+  </select>
+
+  <select id="schedule">
+    <option value="Толық жұмыс күні">Толық жұмыс күні</option>
+    <option value="Ауысымдық жұмыс">Ауысымдық жұмыс</option>
+    <option value="Жарты күн">Жарты күн</option>
+    <option value="Қашықтан жұмыс">Қашықтан жұмыс</option>
+  </select>
+
+  <input id="phone" type="tel" placeholder="Байланыс телефоны">
+  <textarea id="description" placeholder="Жұмыс туралы толық ақпарат"></textarea>
+
+  <button class="action" onclick="addJob()">
+    Жариялау
+  </button>
+</section>
+
+</main>
+
+<script>
+const STORAGE_KEY="izde_jobs_v1";
+
+const initialJobs=[
+  {
+    id:1,
+    title:"Өндіріс операторы",
+    company:"Өндіріс кәсіпорны",
+    city:"Шымкент",
+    salary:250000,
+    category:"Өндіріс",
+    schedule:"Ауысымдық жұмыс",
+    phone:"",
+    description:"Өндіріс желісінде жұмыс істеу."
+  },
+  {
+    id:2,
+    title:"Сату менеджері",
+    company:"Сауда компаниясы",
+    city:"Алматы",
+    salary:300000,
+    category:"Сауда",
+    schedule:"Толық жұмыс күні",
+    phone:"",
+    description:"Клиенттермен жұмыс жасау."
+  },
+  {
+    id:3,
+    title:"Жүргізуші",
+    company:"Жеке компания",
+    city:"Астана",
+    salary:350000,
+    category:"Жүргізуші",
+    schedule:"Толық жұмыс күні",
+    phone:"",
+    description:"Жүргізуші қажет."
+  }
+];
+
+let jobs;
+
+try{
+  const saved=localStorage.getItem(STORAGE_KEY);
+  jobs=saved===null?initialJobs:JSON.parse(saved);
+  if(!Array.isArray(jobs))jobs=initialJobs;
+}catch(error){
+  jobs=initialJobs;
+}
+
+let activeCategory="Барлығы";
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function saveJobs(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(jobs));
+}
+
+function renderJobs(){
+  const search=document.getElementById("search")
+    .value.trim().toLowerCase();
+
+  const filtered=jobs.filter(job=>{
+    const text=(
+      job.title+" "+job.company+" "+job.city+" "+job.description
+    ).toLowerCase();
+
+    return text.includes(search)&&
+      (activeCategory==="Барлығы"||job.category===activeCategory);
+  });
+
+  const list=document.getElementById("jobsList");
+
+  if(!filtered.length){
+    list.innerHTML='<div class="empty">Жұмыс орны табылмады.</div>';
+    return;
+  }
+
+  list.innerHTML=filtered.map(job=>`
+    <article class="card">
+      <h3>${escapeHTML(job.title)}</h3>
+
+      <div class="salary">
+        ${Number(job.salary).toLocaleString("kk-KZ")} ₸ / ай
+      </div>
+
+      <div class="info">
+        Компания: ${escapeHTML(job.company)}<br>
+        Қала: ${escapeHTML(job.city)}<br>
+        Санат: ${escapeHTML(job.category)}<br>
+        Жұмыс тәртібі: ${escapeHTML(job.schedule)}<br>
+        Ақпарат: ${escapeHTML(job.description)}
+      </div>
+
+      ${
+        job.phone
+        ? `<a class="action" href="tel:${encodeURIComponent(job.phone)}">Хабарласу</a>`
+        : `<div class="info">Телефон көрсетілмеген</div>`
+      }
+    </article>
+  `).join("");
+}
+
+function addJob(){
+  const title=document.getElementById("title").value.trim();
+  const company=document.getElementById("company").value.trim();
+  const city=document.getElementById("city").value.trim();
+  const salary=Number(document.getElementById("salary").value);
+  const category=document.getElementById("category").value;
+  const schedule=document.getElementById("schedule").value;
+  const phone=document.getElementById("phone").value.trim();
+  const description=document.getElementById("description").value.trim();
+
+  if(!title||!company||!city||!salary||!phone||!description){
+    alert("Барлық жолды толтырыңыз.");
+    return;
+  }
+
+  if(salary<=0){
+    alert("Жалақы сомасын дұрыс енгізіңіз.");
+    return;
+  }
+
+  jobs.unshift({
+    id:Date.now(),
+    title,company,city,salary,
+    category,schedule,phone,description
+  });
+
+  saveJobs();
+
+  document.querySelectorAll(".form input,.form textarea")
+    .forEach(input=>input.value="");
+
+  activeCategory="Барлығы";
+
+  document.querySelectorAll(".categories button")
+    .forEach(button=>{
+      button.classList.toggle(
+        "active",button.dataset.category==="Барлығы"
+      );
+    });
+
+  renderJobs();
+  alert("Жұмыс хабарландыруы осы құрылғыда сақталды.");
+}
+
+document.getElementById("search")
+  .addEventListener("input",renderJobs);
+
+document.getElementById("categories")
+  .addEventListener("click",event=>{
+    const button=event.target.closest("button[data-category]");
+    if(!button)return;
+
+    activeCategory=button.dataset.category;
+
+    document.querySelectorAll(".categories button")
+      .forEach(item=>{
+        item.classList.toggle("active",item===button);
+      });
+
+    renderJobs();
+  });
+
+renderJobs();
+</script>
+
+</body>
+</html>
