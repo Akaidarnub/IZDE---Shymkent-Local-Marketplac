@@ -914,23 +914,23 @@ function removeFamily(id){
 ========================================= */
 
 function renderSettings(){
-  document.getElementById("alertToggle").checked=!!data.settings.alert;
-  document.getElementById("smsToggle").checked=!!data.settings.sms;
-  document.getElementById("familyNotifyToggle").checked=!!data.settings.family;
-  document.getElementById("aiDetectionToggle").checked=!!data.settings.personDetection;
-  document.getElementById("browserNotifyToggle").checked=!!data.settings.browserNotify;
-}
+  document.getElementById("alertToggle").checked =
+    !!data.settings.alert;
 
-function saveSettings(){
-  data.settings.alert=document.getElementById("alertToggle").checked;
-  data.settings.sms=document.getElementById("smsToggle").checked;
-  data.settings.family=document.getElementById("familyNotifyToggle").checked;
-  data.settings.personDetection=document.getElementById("aiDetectionToggle").checked;
-  data.settings.browserNotify=document.getElementById("browserNotifyToggle").checked;
+  document.getElementById("smsToggle").checked =
+    !!data.settings.sms;
+
+  document.getElementById("familyNotifyToggle").checked =
+    !!data.settings.family;
+
+  // Камераны автоматты қоспаймыз.
+  document.getElementById("aiDetectionToggle").checked = false;
+  data.settings.personDetection = false;
+
+  document.getElementById("browserNotifyToggle").checked =
+    !!data.settings.browserNotify;
 
   saveData();
-  addHistory("Қауіпсіздік баптаулары жаңартылды.");
-  alert("Баптаулар сақталды.");
 }
 
 /* =========================================
@@ -972,7 +972,9 @@ function exportHistory(){
   a.href=url;
   a.download="izde-security-history.txt";
   a.click();
+  setTimeout(()=>{
   URL.revokeObjectURL(url);
+},1000);
 }
 
 function clearHistory(){
@@ -1053,14 +1055,22 @@ function stopCamera(writeEvent=true){
   stopDetection();
 
   if(cameraStream){
-    cameraStream.getTracks().forEach(track=>track.stop());
-    cameraStream=null;
+    cameraStream.getTracks().forEach(track=>{
+      track.stop();
+    });
+    cameraStream = null;
   }
 
   video.pause();
-  video.srcObject=null;
+  video.srcObject = null;
+
   ctx.clearRect(0,0,canvas.width,canvas.height);
-  placeholder.style.display="flex";
+  placeholder.style.display = "flex";
+
+  document.getElementById("aiDetectionToggle").checked = false;
+
+  data.settings.personDetection = false;
+  saveData();
 
   setCameraStatus("Камера тоқтатылды.");
 
@@ -1110,29 +1120,27 @@ async function loadAIModel(){
   }
 }
 
-async function startDetection(){
-  if(!cameraStream){
-    alert("Алдымен камераны қос.");
-    document.getElementById("aiDetectionToggle").checked=false;
-    return;
-  }
+async function switchCamera(){
+  const wasDetecting =
+    document.getElementById("aiDetectionToggle").checked;
 
-  if(detectionRunning) return;
+  facingMode =
+    facingMode === "environment" ? "user" : "environment";
 
-  try{
-    await loadAIModel();
+  if(cameraStream){
+    await startCamera();
 
-    detectionRunning=true;
-    setCameraStatus("AI белсенді. Камерадағы адам нысаны тексеріліп жатыр.");
+    if(wasDetecting && cameraStream){
+      document.getElementById("aiDetectionToggle").checked = true;
+      data.settings.personDetection = true;
+      saveData();
 
-    detectionLoop();
-  }catch(error){
-    console.error(error);
-    detectionRunning=false;
-    document.getElementById("aiDetectionToggle").checked=false;
-    data.settings.personDetection=false;
-    saveData();
-    setCameraStatus("AI іске қосылмады: "+error.message);
+      await startDetection();
+    }
+  }else{
+    setCameraStatus(
+      "Камера режимі ауыстырылды. Енді камераны қос."
+    );
   }
 }
 
