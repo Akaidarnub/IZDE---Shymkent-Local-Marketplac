@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f62">
+<title>IZDE — Саяхат</title>
+<style>
+:root{
+--green:#087f62;
+--light:#0aa77e;
+--bg:#f3f7f5;
+--text:#17352d;
+--muted:#71847c;
+--border:#e1ebe6;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(135deg,#075d49,#0aa77e);color:white;padding:20px 16px 24px;border-radius:0 0 22px 22px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:800}
+.back{color:white;text-decoration:none;background:#ffffff22;padding:9px 13px;border-radius:10px}
+header h1{font-size:25px;margin:22px 0 7px}
+header p{font-size:13px;opacity:.9;margin:0}
+main{padding:15px;max-width:850px;margin:auto}
+.search{width:100%;border:1px solid var(--border);background:white;padding:15px;border-radius:13px;font-size:15px;margin-bottom:13px;outline:none}
+.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.category{border:1px solid var(--border);background:white;padding:13px 10px;border-radius:13px;text-align:left;color:var(--text);font-size:13px;font-weight:700;cursor:pointer;min-height:65px}
+.category.active{background:#e0f5ed;border-color:var(--green);color:var(--green)}
+.category span{display:block;font-size:22px;margin-bottom:5px}
+.section-title{font-size:18px;margin:22px 0 12px}
+.cards{display:grid;gap:12px}
+.card{background:white;border:1px solid var(--border);border-radius:14px;padding:15px}
+.card h3{font-size:16px;margin:0 0 8px}
+.card p{font-size:13px;color:var(--muted);margin:6px 0}
+.tag{display:inline-block;background:#e6f5ef;color:var(--green);padding:5px 9px;border-radius:7px;font-size:11px;margin-bottom:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;background:var(--green);color:white;padding:10px 13px;border-radius:9px;font-size:12px;font-weight:bold;cursor:pointer;text-decoration:none}
+.btn.secondary{background:#e8f3ee;color:var(--green)}
+.empty{background:white;padding:25px;border-radius:12px;text-align:center;color:var(--muted)}
+.notice{font-size:11px;color:var(--muted);line-height:1.5;margin:18px 2px}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:5;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.modal-box{background:white;width:100%;max-width:440px;border-radius:17px;padding:19px;max-height:90vh;overflow:auto}
+.modal-box h2{margin-top:0;font-size:20px}
+.modal-box input,.modal-box select,.modal-box textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;margin:6px 0 12px;font-size:14px}
+.close{float:right;border:0;background:#eee;border-radius:8px;padding:7px 10px;cursor:pointer}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
+@media(min-width:600px){.categories{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="top">
+<div class="logo">IZDE</div>
+<a class="back" href="home.html">← Басты бет</a>
+</div>
+<h1>Саяхат ✈️</h1>
+<p>Қазақстан және әлем бойынша саяхат қызметтері</p>
+</header>
+
+<main>
+<input class="search" id="search" type="search"
+placeholder="Қала, қонақүй, билет немесе тур іздеу..."
+oninput="renderCards()">
+
+<h2 class="section-title">Саяхат санаттары</h2>
+<div class="categories" id="categories"></div>
+
+<h2 class="section-title" id="resultTitle">Барлық саяхат қызметтері</h2>
+<div class="cards" id="cards"></div>
+
+<p class="notice">
+Бұл — демонстрациялық бөлім. Билеттердің нақты қолжетімділігі,
+бағасы және брондау мәртебесі тасымалдаушы немесе қонақүй арқылы
+жеке расталуы қажет. Бұл нұсқа нақты билет сатпайды.
+</p>
+
+<button class="btn" onclick="openModal()">＋ Саяхат қызметін қосу</button>
+</main>
+
+<footer>IZDE TRAVEL · Қазақстанға арналған саяхат платформасы</footer>
+
+<div class="modal" id="modal">
+<div class="modal-box">
+<button class="close" onclick="closeModal()">✕</button>
+<h2>Саяхат қызметін жариялау</h2>
+<form id="addForm">
+<label>Қызмет атауы</label>
+<input id="name" required maxlength="80" placeholder="Мысалы: Алматыға саяхат">
+
+<label>Санаты</label>
+<select id="category"></select>
+
+<label>Қала немесе бағыт</label>
+<input id="address" required maxlength="150" placeholder="Шымкент — Алматы">
+
+<label>Байланыс телефоны</label>
+<input id="phone" required type="tel" maxlength="20" placeholder="+7 700 000 00 00">
+
+<label>Бағасы</label>
+<input id="price" maxlength="60" placeholder="Мысалы: 25 000 ₸">
+
+<label>Қосымша ақпарат</label>
+<textarea id="description" maxlength="500" rows="3" placeholder="Күні, қызмет шарттары..."></textarea>
+
+<button class="btn" type="submit">Жариялау</button>
+</form>
+</div>
+</div>
+
+<script>
+const STORAGE_KEY="izde_travel_v1";
+
+const categories=[
+{id:"all",name:"Барлығы",icon:"🌍"},
+{id:"flight",name:"Ұшақ билеттері",icon:"✈️"},
+{id:"train",name:"Пойыз билеттері",icon:"🚆"},
+{id:"bus",name:"Автобус билеттері",icon:"🚌"},
+{id:"hotel",name:"Қонақүйлер",icon:"🏨"},
+{id:"apartment",name:"Пәтер жалдау",icon:"🏠"},
+{id:"tour",name:"Туристік турлар",icon:"🧳"},
+{id:"resort",name:"Демалыс орындары",icon:"🏖️"},
+{id:"nature",name:"Табиғат және демалыс",icon:"🏕️"},
+{id:"guide",name:"Гид және экскурсия",icon:"🗺️"}
+];
+
+const demoData=[
+{id:"travel1",name:"Алматы қаласына саяхат",category:"tour",address:"Шымкент — Алматы",phone:"",price:"Бағасын нақтылаңыз",description:"Демонстрациялық саяхат ұсынысы",demo:true},
+{id:"travel2",name:"Қонақүй қызметі",category:"hotel",address:"Алматы қаласы",phone:"",price:"Бағасын нақтылаңыз",description:"Демонстрациялық қонақүй жазбасы",demo:true},
+{id:"travel3",name:"Қазақстан бойынша пойыз бағыты",category:"train",address:"Қазақстан бағыттары",phone:"",price:"Билет бағасын тасымалдаушыдан тексеріңіз",description:"Демонстрациялық жазба",demo:true},
+{id:"travel4",name:"Табиғат аясындағы демалыс",category:"nature",address:"Түркістан облысы",phone:"",price:"Бағасын нақтылаңыз",description:"Демонстрациялық демалыс ұсынысы",demo:true}
+];
+
+let activeCategory="all";
+let services=loadServices();
+
+function loadServices(){
+try{
+const data=JSON.parse(localStorage.getItem(STORAGE_KEY));
+return Array.isArray(data)?data:[];
+}catch{return []}
+}
+
+function saveServices(){
+try{
+localStorage.setItem(STORAGE_KEY,JSON.stringify(services));
+return true;
+}catch{
+alert("Ақпаратты сақтау мүмкін болмады.");
+return false;
+}
+}
+
+function categoryName(id){
+const item=categories.find(c=>c.id===id);
+return item?item.name:"Басқа санат";
+}
+
+function renderCategories(){
+const box=document.getElementById("categories");
+box.innerHTML="";
+categories.forEach(c=>{
+const button=document.createElement("button");
+button.className="category"+(activeCategory===c.id?" active":"");
+const icon=document.createElement("span");
+icon.textContent=c.icon;
+button.append(icon,document.createTextNode(c.name));
+button.onclick=()=>{
+activeCategory=c.id;
+renderCategories();
+renderCards();
+};
+box.appendChild(button);
+});
+}
+
+function renderCards(){
+const query=document.getElementById("search").value.trim().toLowerCase();
+const all=[...demoData,...services];
+
+const filtered=all.filter(item=>{
+const matchCategory=activeCategory==="all"||item.category===activeCategory;
+const text=[item.name,item.address,item.price,item.description,categoryName(item.category)].join(" ").toLowerCase();
+return matchCategory&&text.includes(query);
+});
+
+document.getElementById("resultTitle").textContent=
+activeCategory==="all"?"Барлық саяхат қызметтері":categoryName(activeCategory);
+
+const box=document.getElementById("cards");
+box.innerHTML="";
+
+if(!filtered.length){
+box.innerHTML='<div class="empty">Бұл санатта әзірге ұсыныс табылмады.</div>';
+return;
+}
+
+filtered.forEach(item=>{
+const card=document.createElement("article");
+card.className="card";
+
+const tag=document.createElement("div");
+tag.className="tag";
+tag.textContent=categoryName(item.category);
+
+const title=document.createElement("h3");
+title.textContent=item.name;
+
+const address=document.createElement("p");
+address.textContent="📍 "+item.address;
+
+const price=document.createElement("p");
+price.textContent="💰 "+(item.price||"Бағасы көрсетілмеген");
+
+const description=document.createElement("p");
+description.textContent="ℹ️ "+(item.description||"Ақпарат көрсетілмеген");
+
+const status=document.createElement("p");
+status.style.fontSize="11px";
+status.style.color="#087f62";
+status.textContent=item.demo?"Демо ақпарат · Нақты брондау емес":"Пайдаланушы жариялаған · Расталмаған";
+
+const actions=document.createElement("div");
+actions.className="actions";
+
+if(item.phone){
+const call=document.createElement("a");
+call.className="btn";
+call.href="tel:"+item.phone.replace(/[^\d+]/g,"");
+call.textContent="📞 Байланысу";
+actions.appendChild(call);
+}
+
+if(!item.demo){
+const remove=document.createElement("button");
+remove.className="btn secondary";
+remove.textContent="Өшіру";
+remove.onclick=()=>{
+if(confirm("Жарияланымды өшіресіз бе?")){
+services=services.filter(s=>s.id!==item.id);
+if(saveServices())renderCards();
+}
+};
+actions.appendChild(remove);
+}
+
+card.append(tag,title,address,price,description,status,actions);
+box.appendChild(card);
+});
+}
+
+function openModal(){
+document.getElementById("modal").classList.add("show");
+}
+function closeModal(){
+document.getElementById("modal").classList.remove("show");
+}
+
+document.getElementById("category").innerHTML=
+categories.filter(c=>c.id!=="all")
+.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
+
+document.getElementById("addForm").addEventListener("submit",e=>{
+e.preventDefault();
+
+const item={
+id:"travel_"+Date.now(),
+name:document.getElementById("name").value.trim(),
+category:document.getElementById("category").value,
+address:document.getElementById("address").value.trim(),
+phone:document.getElementById("phone").value.trim(),
+price:document.getElementById("price").value.trim(),
+description:document.getElementById("description").value.trim(),
+demo:false
+};
+
+if(!item.name||!item.address||!item.phone){
+alert("Міндетті жолдарды толтырыңыз.");
+return;
+}
+
+services.push(item);
+if(saveServices()){
+e.target.reset();
+closeModal();
+activeCategory="all";
+renderCategories();
+renderCards();
+alert("Демо хабарландыру сақталды.");
+}
+});
+
+renderCategories();
+renderCards();
+</script>
+</body>
+</html>
