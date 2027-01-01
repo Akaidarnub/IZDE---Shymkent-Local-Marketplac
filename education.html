@@ -1,206 +1,234 @@
+
 <!DOCTYPE html>
 <html lang="kk">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#087f62">
-<meta name="description" content="IZDE — Қазақстанға арналған білім беру платформасы">
+<meta name="description" content="IZDE — Қазақстандағы білім беру және тіл үйрену платформасы">
 <title>IZDE — Білім</title>
 
 <style>
 :root{
-  --green:#087f62;
-  --light:#0aa77e;
-  --bg:#f3f7f5;
-  --text:#17352d;
-  --muted:#71847c;
-  --border:#e1ebe6;
+ --green:#087f62;
+ --light:#0aa77e;
+ --bg:#f3f7f5;
+ --text:#17352d;
+ --muted:#71847c;
+ --border:#e1ebe6;
 }
 *{box-sizing:border-box}
 body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
 }
 button,input,select,textarea{font-family:inherit}
 button:focus-visible,input:focus-visible,
-select:focus-visible,textarea:focus-visible,
-a:focus-visible{
-  outline:2px solid var(--light);
-  outline-offset:3px;
+select:focus-visible,textarea:focus-visible,a:focus-visible{
+ outline:2px solid var(--light);
+ outline-offset:3px;
 }
 header{
-  background:linear-gradient(135deg,#075d49,#0aa77e);
-  color:white;
-  padding:20px 16px 24px;
-  border-radius:0 0 22px 22px;
+ background:linear-gradient(135deg,#075d49,#0aa77e);
+ color:white;
+ padding:20px 16px 24px;
+ border-radius:0 0 22px 22px;
 }
 .top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
 }
 .logo{font-size:23px;font-weight:800}
 .back{
-  color:white;
-  text-decoration:none;
-  background:#ffffff22;
-  padding:9px 13px;
-  border-radius:10px;
+ color:white;
+ text-decoration:none;
+ background:#ffffff22;
+ padding:9px 13px;
+ border-radius:10px;
 }
 header h1{font-size:25px;margin:22px 0 7px}
 header p{font-size:13px;opacity:.9;margin:0}
-main{
-  padding:15px;
-  max-width:850px;
-  margin:auto;
-}
-.search{
-  width:100%;
-  border:1px solid var(--border);
-  background:white;
-  padding:15px;
-  border-radius:13px;
-  font-size:15px;
-  margin-bottom:13px;
+main{padding:15px;max-width:850px;margin:auto}
+.search,.filter-select{
+ width:100%;
+ border:1px solid var(--border);
+ background:white;
+ padding:14px;
+ border-radius:13px;
+ font-size:14px;
+ margin-bottom:12px;
 }
 .categories{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:9px;
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:9px;
 }
 .category{
-  border:1px solid var(--border);
-  background:white;
-  padding:13px 10px;
-  border-radius:13px;
-  text-align:left;
-  color:var(--text);
-  font-size:13px;
-  font-weight:700;
-  cursor:pointer;
-  min-height:65px;
+ border:1px solid var(--border);
+ background:white;
+ padding:13px 10px;
+ border-radius:13px;
+ text-align:left;
+ color:var(--text);
+ font-size:13px;
+ font-weight:700;
+ cursor:pointer;
+ min-height:65px;
 }
 .category.active{
-  background:#e0f5ed;
-  border-color:var(--green);
-  color:var(--green);
+ background:#e0f5ed;
+ border-color:var(--green);
+ color:var(--green);
 }
 .category span{
-  display:block;
-  font-size:22px;
-  margin-bottom:5px;
+ display:block;
+ font-size:22px;
+ margin-bottom:5px;
 }
 .section-title{font-size:18px;margin:22px 0 12px}
 .cards{display:grid;gap:12px}
 .card{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:15px;
-  min-width:0;
+ background:white;
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:15px;
+ min-width:0;
 }
 .card h3{font-size:16px;margin:0 0 8px;overflow-wrap:anywhere}
 .card p{
-  font-size:13px;
-  color:var(--muted);
-  margin:6px 0;
-  overflow-wrap:anywhere;
+ font-size:13px;
+ color:var(--muted);
+ margin:6px 0;
+ overflow-wrap:anywhere;
 }
 .tag{
-  display:inline-block;
-  background:#e6f5ef;
-  color:var(--green);
-  padding:5px 9px;
-  border-radius:7px;
-  font-size:11px;
-  margin-bottom:8px;
+ display:inline-block;
+ background:#e6f5ef;
+ color:var(--green);
+ padding:5px 9px;
+ border-radius:7px;
+ font-size:11px;
+ margin-bottom:8px;
 }
 .actions{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-top:12px;
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-top:12px;
 }
 .btn{
-  border:0;
-  background:var(--green);
-  color:white;
-  padding:10px 13px;
-  border-radius:9px;
-  font-size:12px;
-  font-weight:bold;
-  cursor:pointer;
-  text-decoration:none;
-  display:inline-block;
+ border:0;
+ background:var(--green);
+ color:white;
+ padding:11px 14px;
+ border-radius:9px;
+ font-size:12px;
+ font-weight:bold;
+ cursor:pointer;
+ text-decoration:none;
+ display:inline-block;
 }
 .btn.secondary{background:#e8f3ee;color:var(--green)}
 .empty{
-  background:white;
-  padding:25px;
-  border-radius:12px;
-  text-align:center;
-  color:var(--muted);
+ background:white;
+ padding:25px;
+ border-radius:12px;
+ text-align:center;
+ color:var(--muted);
 }
 .notice{
-  font-size:11px;
-  color:var(--muted);
-  line-height:1.5;
-  margin:18px 2px;
+ font-size:11px;
+ color:var(--muted);
+ line-height:1.6;
+ margin:18px 2px;
+}
+.language-panel{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:14px;
+ margin:15px 0;
+}
+.language-panel h3{font-size:16px;margin:0 0 10px}
+.language-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:7px;
+}
+.language-option{
+ border:1px solid var(--border);
+ background:#fff;
+ padding:10px;
+ border-radius:9px;
+ text-align:left;
+ cursor:pointer;
+ font-size:12px;
+ color:var(--text);
+}
+.language-option.active{
+ background:#e0f5ed;
+ border-color:var(--green);
+ color:var(--green);
+ font-weight:bold;
 }
 .modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:#0008;
-  z-index:5;
-  align-items:center;
-  justify-content:center;
-  padding:15px;
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#0008;
+ z-index:5;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
 }
 .modal.show{display:flex}
 .modal-box{
-  background:white;
-  width:100%;
-  max-width:440px;
-  border-radius:17px;
-  padding:19px;
-  max-height:90vh;
-  overflow:auto;
+ background:white;
+ width:100%;
+ max-width:460px;
+ border-radius:17px;
+ padding:19px;
+ max-height:90vh;
+ overflow:auto;
 }
 .modal-box h2{margin-top:0;font-size:20px}
-.modal-box input,
-.modal-box select,
-.modal-box textarea{
-  width:100%;
-  padding:12px;
-  border:1px solid var(--border);
-  border-radius:9px;
-  margin:6px 0 12px;
-  font-size:14px;
-}
 .modal-box label{
-  font-size:13px;
-  font-weight:bold;
+ display:block;
+ font-size:13px;
+ font-weight:bold;
+ margin-top:7px;
+}
+.modal-box input,.modal-box select,.modal-box textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid var(--border);
+ border-radius:9px;
+ margin:6px 0 12px;
+ font-size:14px;
+ background:white;
 }
 .close{
-  float:right;
-  border:0;
-  background:#eee;
-  border-radius:8px;
-  padding:7px 10px;
-  cursor:pointer;
+ float:right;
+ border:0;
+ background:#eee;
+ border-radius:8px;
+ padding:7px 10px;
+ cursor:pointer;
 }
+.hidden{display:none!important}
 footer{
-  text-align:center;
-  padding:22px;
-  color:var(--muted);
-  font-size:12px;
+ text-align:center;
+ padding:22px;
+ color:var(--muted);
+ font-size:12px;
 }
 @media(min-width:600px){
-  .categories{grid-template-columns:repeat(3,1fr)}
-  .cards{grid-template-columns:repeat(2,1fr)}
+ .categories{grid-template-columns:repeat(3,1fr)}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .language-grid{grid-template-columns:repeat(3,1fr)}
 }
 </style>
 </head>
@@ -208,12 +236,12 @@ footer{
 <body>
 
 <header>
-  <div class="top">
-    <div class="logo">IZDE</div>
-    <a class="back" href="home.html">← Басты бет</a>
-  </div>
-  <h1>Білім 🎓</h1>
-  <p>Оқу орындары, курстар және білім беру қызметтері</p>
+ <div class="top">
+  <div class="logo">IZDE</div>
+  <a class="back" href="home.html">← Басты бет</a>
+ </div>
+ <h1>Білім 🎓</h1>
+ <p>Оқу орындары, курстар және 15 тіл үйрену қызметі</p>
 </header>
 
 <main>
@@ -222,87 +250,125 @@ footer{
  class="search"
  id="search"
  type="search"
- placeholder="Мектеп, курс, репетитор іздеу..."
+ placeholder="Мектеп, курс, мұғалім іздеу..."
  aria-label="Білім қызметтерін іздеу"
 >
 
 <h2 class="section-title">Білім санаттары</h2>
 <div class="categories" id="categories"></div>
 
+<section id="languagePanel" class="language-panel hidden">
+ <h3>🌍 Үйренетін тілді таңдаңыз</h3>
+ <div class="language-grid" id="languageGrid"></div>
+</section>
+
+<select id="levelFilter" class="filter-select hidden"
+ aria-label="Оқу деңгейі">
+ <option value="">Барлық деңгей</option>
+ <option value="beginner">Бастапқы деңгей</option>
+ <option value="intermediate">Орта деңгей</option>
+ <option value="advanced">Жоғары деңгей</option>
+</select>
+
+<select id="formatFilter" class="filter-select hidden"
+ aria-label="Сабақ форматы">
+ <option value="">Барлық сабақ түрі</option>
+ <option value="online">Онлайн</option>
+ <option value="offline">Офлайн</option>
+ <option value="both">Онлайн және офлайн</option>
+</select>
+
 <h2 class="section-title" id="resultTitle">
-Барлық білім қызметтері
+ Барлық білім қызметтері
 </h2>
 
 <div class="cards" id="cards" aria-live="polite"></div>
 
 <p class="notice">
-Бұл бөлімдегі үлгі ақпарат демонстрациялық мақсатта.
-Оқу орнының лицензиясын, аккредитациясын және
-оқытушының біліктілігін өзіңіз тексеріңіз.
-Жарияланған ақпарат ресми тексеруден өтпеген.
+ IZDE платформасындағы демонстрациялық ақпарат нақты оқу орнының
+ ресми мәртебесін растамайды. Оқу орнының лицензиясын,
+ оқытушының біліктілігін және қызмет шарттарын тексеріңіз.
 </p>
 
 <button class="btn" id="openButton" type="button">
-＋ Оқу қызметін қосу
+ ＋ Оқу қызметін қосу
 </button>
 
 </main>
 
 <footer>
-IZDE EDUCATION · Қазақстанға арналған білім платформасы
+ IZDE EDUCATION · Қазақстанға арналған білім платформасы
 </footer>
 
-<div class="modal" id="modal"
- role="dialog"
- aria-modal="true"
- aria-labelledby="modalTitle">
+<div class="modal" id="modal" role="dialog"
+ aria-modal="true" aria-labelledby="modalTitle">
 
-  <div class="modal-box">
+ <div class="modal-box">
 
-    <button class="close" id="closeButton"
-    type="button" aria-label="Жабу">✕</button>
+  <button class="close" id="closeButton"
+  type="button" aria-label="Жабу">✕</button>
 
-    <h2 id="modalTitle">Оқу қызметін жариялау</h2>
+  <h2 id="modalTitle">Оқу қызметін жариялау</h2>
 
-    <form id="addForm">
+  <form id="addForm">
 
-      <label for="name">Атауы</label>
-      <input id="name" required maxlength="80"
-      placeholder="Оқу орталығы немесе курс атауы">
+   <label for="name">Атауы *</label>
+   <input id="name" required maxlength="80"
+   placeholder="Оқу орталығы немесе курс атауы">
 
-      <label for="category">Санаты</label>
-      <select id="category" required></select>
+   <label for="category">Санаты *</label>
+   <select id="category" required></select>
 
-      <label for="address">Қала және мекенжай</label>
-      <input id="address" required maxlength="150"
-      placeholder="Шымкент, көше атауы">
+   <div id="languageFields" class="hidden">
 
-      <label for="phone">Телефон</label>
-      <input id="phone" required type="tel"
-      maxlength="20" autocomplete="tel"
-      placeholder="+7 700 000 00 00">
+    <label for="language">Үйретілетін тіл *</label>
+    <select id="language"></select>
 
-      <label for="price">Бағасы</label>
-      <input id="price" maxlength="60"
-      placeholder="Мысалы: 15 000 ₸ / ай">
+    <label for="level">Оқу деңгейі *</label>
+    <select id="level">
+     <option value="beginner">Бастапқы деңгей</option>
+     <option value="intermediate">Орта деңгей</option>
+     <option value="advanced">Жоғары деңгей</option>
+    </select>
 
-      <label for="description">Оқу туралы ақпарат</label>
-      <textarea id="description" maxlength="500"
-      rows="3"
-      placeholder="Оқу бағдарламасы, сабақ уақыты..."></textarea>
+    <label for="lessonType">Сабақ форматы *</label>
+    <select id="lessonType">
+     <option value="online">Онлайн</option>
+     <option value="offline">Офлайн</option>
+     <option value="both">Онлайн және офлайн</option>
+    </select>
 
-      <button class="btn" type="submit">Жариялау</button>
+   </div>
 
-    </form>
-  </div>
+   <label for="address">Қала және мекенжай *</label>
+   <input id="address" required maxlength="150"
+   placeholder="Шымкент, көше атауы немесе Онлайн">
+
+   <label for="phone">Телефон *</label>
+   <input id="phone" required type="tel"
+   maxlength="20" autocomplete="tel"
+   placeholder="+7 700 000 00 00">
+
+   <label for="price">Бағасы</label>
+   <input id="price" maxlength="60"
+   placeholder="Мысалы: 15 000 ₸ / ай">
+
+   <label for="description">Оқу туралы ақпарат</label>
+   <textarea id="description" maxlength="500"
+   rows="3" placeholder="Бағдарлама, сабақ уақыты..."></textarea>
+
+   <button class="btn" type="submit">Жариялау</button>
+
+  </form>
+ </div>
 </div>
 
 <script>
 "use strict";
 
-const STORAGE_KEY = "izde_education_v1";
+const STORAGE_KEY="izde_education_v1";
 
-const categories = [
+const categories=[
  {id:"all",name:"Барлығы",icon:"🎓"},
  {id:"school",name:"Мектептер",icon:"🏫"},
  {id:"kindergarten",name:"Балабақшалар",icon:"🧒"},
@@ -317,7 +383,37 @@ const categories = [
  {id:"books",name:"Кітаптар және материалдар",icon:"📖"}
 ];
 
-const demoData = [
+const languages=[
+ {id:"kk",name:"Қазақ тілі",flag:"🇰🇿"},
+ {id:"ru",name:"Орыс тілі",flag:"🇷🇺"},
+ {id:"en",name:"Ағылшын тілі",flag:"🇬🇧"},
+ {id:"zh",name:"Қытай тілі",flag:"🇨🇳"},
+ {id:"tr",name:"Түрік тілі",flag:"🇹🇷"},
+ {id:"de",name:"Неміс тілі",flag:"🇩🇪"},
+ {id:"fr",name:"Француз тілі",flag:"🇫🇷"},
+ {id:"ko",name:"Корей тілі",flag:"🇰🇷"},
+ {id:"ja",name:"Жапон тілі",flag:"🇯🇵"},
+ {id:"ar",name:"Араб тілі",flag:"🇸🇦"},
+ {id:"uz",name:"Өзбек тілі",flag:"🇺🇿"},
+ {id:"es",name:"Испан тілі",flag:"🇪🇸"},
+ {id:"it",name:"Итальян тілі",flag:"🇮🇹"},
+ {id:"pl",name:"Поляк тілі",flag:"🇵🇱"},
+ {id:"hi",name:"Хинди тілі",flag:"🇮🇳"}
+];
+
+const levels={
+ beginner:"Бастапқы деңгей",
+ intermediate:"Орта деңгей",
+ advanced:"Жоғары деңгей"
+};
+
+const lessonTypes={
+ online:"Онлайн",
+ offline:"Офлайн",
+ both:"Онлайн және офлайн"
+};
+
+const demoData=[
  {
   id:"edu1",
   name:"Жалпы білім беретін мектеп",
@@ -342,6 +438,9 @@ const demoData = [
   id:"edu3",
   name:"Ағылшын тілі курсы",
   category:"language",
+  language:"en",
+  level:"beginner",
+  lessonType:"both",
   address:"Шымкент қаласы / Онлайн",
   phone:"",
   price:"Бағасын нақтылаңыз",
@@ -360,177 +459,270 @@ const demoData = [
  }
 ];
 
-const elements = {
- search:document.getElementById("search"),
- categories:document.getElementById("categories"),
- cards:document.getElementById("cards"),
- resultTitle:document.getElementById("resultTitle"),
- modal:document.getElementById("modal"),
- form:document.getElementById("addForm"),
- category:document.getElementById("category"),
- name:document.getElementById("name"),
- address:document.getElementById("address"),
- phone:document.getElementById("phone"),
- price:document.getElementById("price"),
- description:document.getElementById("description")
+const $=id=>document.getElementById(id);
+
+const el={
+ search:$("search"),
+ categories:$("categories"),
+ cards:$("cards"),
+ resultTitle:$("resultTitle"),
+ modal:$("modal"),
+ form:$("addForm"),
+ category:$("category"),
+ name:$("name"),
+ address:$("address"),
+ phone:$("phone"),
+ price:$("price"),
+ description:$("description"),
+ language:$("language"),
+ level:$("level"),
+ lessonType:$("lessonType"),
+ languageFields:$("languageFields"),
+ languagePanel:$("languagePanel"),
+ languageGrid:$("languageGrid"),
+ levelFilter:$("levelFilter"),
+ formatFilter:$("formatFilter")
 };
 
-let activeCategory = "all";
-let services = loadServices();
+let activeCategory="all";
+let activeLanguage="";
+let services=loadServices();
 
 function validService(item){
- return item &&
- typeof item === "object" &&
- typeof item.id === "string" &&
- typeof item.name === "string" &&
- typeof item.category === "string" &&
- categories.some(c=>c.id===item.category && c.id!=="all") &&
- typeof item.address === "string" &&
- typeof item.phone === "string" &&
- typeof item.price === "string" &&
- typeof item.description === "string" &&
- item.demo === false;
+ if(!item || typeof item!=="object")return false;
+
+ const validCategory=categories.some(
+  c=>c.id!=="all" && c.id===item.category
+ );
+
+ if(
+  typeof item.id!=="string" ||
+  typeof item.name!=="string" ||
+  !validCategory ||
+  typeof item.address!=="string" ||
+  typeof item.phone!=="string" ||
+  typeof item.price!=="string" ||
+  typeof item.description!=="string" ||
+  item.demo!==false
+ )return false;
+
+ if(item.category==="language"){
+  if(!languages.some(l=>l.id===item.language))return false;
+  if(!Object.hasOwn(levels,item.level))return false;
+  if(!Object.hasOwn(lessonTypes,item.lessonType))return false;
+ }
+
+ return true;
 }
 
 function loadServices(){
  try{
-  const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
-  if(!Array.isArray(data)) return [];
+  const data=JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if(!Array.isArray(data))return [];
   return data.filter(validService);
  }catch(error){
-  console.warn("IZDE Education: сақтау дерегін оқу қатесі",error);
+  console.warn("IZDE Education: оқу дерегін оқу қатесі",error);
   return [];
  }
 }
 
-function saveServices(nextServices){
+function saveServices(next){
  try{
-  localStorage.setItem(
-   STORAGE_KEY,
-   JSON.stringify(nextServices)
-  );
-  services = nextServices;
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(next));
+  services=next;
   return true;
  }catch(error){
-  console.error("IZDE Education сақтау қатесі:",error);
-  alert("Ақпаратты сақтау мүмкін болмады. Құрылғы жадын тексеріңіз.");
+  console.error("Сақтау қатесі:",error);
+  alert("Сақтау мүмкін болмады. Құрылғы жадын тексеріңіз.");
   return false;
  }
 }
 
 function categoryName(id){
- const item = categories.find(c=>c.id===id);
- return item ? item.name : "Басқа санат";
+ const c=categories.find(x=>x.id===id);
+ return c?c.name:"Басқа санат";
+}
+
+function languageName(id){
+ const l=languages.find(x=>x.id===id);
+ return l?l.name:"";
 }
 
 function renderCategories(){
- const box = elements.categories;
- box.replaceChildren();
+ el.categories.replaceChildren();
 
  categories.forEach(c=>{
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className =
-   "category" +
-   (activeCategory===c.id ? " active":"");
+  const b=document.createElement("button");
+  b.type="button";
+  b.className="category"+
+   (activeCategory===c.id?" active":"");
 
-  const icon = document.createElement("span");
-  icon.textContent = c.icon;
+  const icon=document.createElement("span");
+  icon.textContent=c.icon;
 
-  button.append(
-   icon,
-   document.createTextNode(c.name)
-  );
+  b.append(icon,document.createTextNode(c.name));
+  b.setAttribute("aria-pressed",
+   String(activeCategory===c.id));
 
-  button.setAttribute(
-   "aria-pressed",
-   String(activeCategory===c.id)
-  );
-
-  button.addEventListener("click",()=>{
+  b.addEventListener("click",()=>{
    activeCategory=c.id;
+   activeLanguage="";
+
    renderCategories();
+   renderLanguagePanel();
    renderCards();
   });
 
-  box.appendChild(button);
+  el.categories.appendChild(b);
+ });
+}
+
+function renderLanguagePanel(){
+ const show=activeCategory==="language";
+
+ el.languagePanel.classList.toggle("hidden",!show);
+ el.levelFilter.classList.toggle("hidden",!show);
+ el.formatFilter.classList.toggle("hidden",!show);
+
+ el.languageGrid.replaceChildren();
+
+ if(!show)return;
+
+ const all=document.createElement("button");
+ all.type="button";
+ all.className="language-option"+
+  (!activeLanguage?" active":"");
+ all.textContent="🌍 Барлық тіл";
+ all.addEventListener("click",()=>{
+  activeLanguage="";
+  renderLanguagePanel();
+  renderCards();
+ });
+ el.languageGrid.appendChild(all);
+
+ languages.forEach(l=>{
+  const b=document.createElement("button");
+  b.type="button";
+  b.className="language-option"+
+   (activeLanguage===l.id?" active":"");
+  b.textContent=l.flag+" "+l.name;
+  b.setAttribute("aria-pressed",
+   String(activeLanguage===l.id));
+
+  b.addEventListener("click",()=>{
+   activeLanguage=l.id;
+   renderLanguagePanel();
+   renderCards();
+  });
+
+  el.languageGrid.appendChild(b);
  });
 }
 
 function renderCards(){
- const query = elements.search.value
-  .trim()
-  .toLocaleLowerCase("kk");
+ const query=el.search.value.trim().toLocaleLowerCase("kk");
 
- const all = [...demoData,...services];
+ const all=[...demoData,...services];
 
- const filtered = all.filter(item=>{
-  const matchCategory =
+ const filtered=all.filter(item=>{
+  const matchCategory=
    activeCategory==="all" ||
    item.category===activeCategory;
 
-  const text = [
+  const matchLanguage=
+   activeCategory!=="language" ||
+   !activeLanguage ||
+   item.language===activeLanguage;
+
+  const matchLevel=
+   activeCategory!=="language" ||
+   !el.levelFilter.value ||
+   item.level===el.levelFilter.value;
+
+  const matchFormat=
+   activeCategory!=="language" ||
+   !el.formatFilter.value ||
+   item.lessonType===el.formatFilter.value;
+
+  const text=[
    item.name,
    item.address,
    item.price,
    item.description,
-   categoryName(item.category)
+   categoryName(item.category),
+   languageName(item.language),
+   levels[item.level]||"",
+   lessonTypes[item.lessonType]||""
   ].join(" ").toLocaleLowerCase("kk");
 
-  return matchCategory && text.includes(query);
+  return matchCategory && matchLanguage &&
+   matchLevel && matchFormat && text.includes(query);
  });
 
- elements.resultTitle.textContent =
+ el.resultTitle.textContent=
   activeCategory==="all"
-   ? "Барлық білім қызметтері"
-   : categoryName(activeCategory);
+   ?"Барлық білім қызметтері"
+   :categoryName(activeCategory);
 
- const box = elements.cards;
- box.replaceChildren();
+ el.cards.replaceChildren();
 
- if(!filtered.length){
-  const empty = document.createElement("div");
+ if(filtered.length===0){
+  const empty=document.createElement("div");
   empty.className="empty";
   empty.textContent="Бұл санатта әзірге қызмет табылмады.";
-  box.appendChild(empty);
+  el.cards.appendChild(empty);
   return;
  }
 
  filtered.forEach(item=>{
-  const card = document.createElement("article");
+  const card=document.createElement("article");
   card.className="card";
 
-  const tag = document.createElement("div");
+  const tag=document.createElement("div");
   tag.className="tag";
   tag.textContent=categoryName(item.category);
 
-  const title = document.createElement("h3");
+  const title=document.createElement("h3");
   title.textContent=item.name;
 
-  const address = document.createElement("p");
+  const address=document.createElement("p");
   address.textContent="📍 "+item.address;
 
-  const price = document.createElement("p");
-  price.textContent="💰 "+
-   (item.price || "Бағасы көрсетілмеген");
+  const price=document.createElement("p");
+  price.textContent="💰 "+(item.price||"Бағасы көрсетілмеген");
 
-  const description = document.createElement("p");
+  const description=document.createElement("p");
   description.textContent="📚 "+
-   (item.description || "Ақпарат көрсетілмеген");
+   (item.description||"Ақпарат көрсетілмеген");
 
-  const status = document.createElement("p");
+  card.append(tag,title);
+
+  if(item.category==="language"){
+   const lang=document.createElement("p");
+   lang.textContent="🌍 "+languageName(item.language);
+
+   const level=document.createElement("p");
+   level.textContent="📊 "+(levels[item.level]||"Деңгей көрсетілмеген");
+
+   const format=document.createElement("p");
+   format.textContent="💻 "+
+    (lessonTypes[item.lessonType]||"Формат көрсетілмеген");
+
+   card.append(lang,level,format);
+  }
+
+  const status=document.createElement("p");
   status.style.fontSize="11px";
   status.style.color="#087f62";
+  status.textContent=item.demo
+   ?"Демо ақпарат · Нақты оқу орны емес"
+   :"Пайдаланушы жариялаған · Ресми тексерілмеген";
 
-  status.textContent = item.demo
-   ? "Демо ақпарат · Нақты оқу орны емес"
-   : "Пайдаланушы жариялаған · Ресми тексерілмеген";
-
-  const actions = document.createElement("div");
+  const actions=document.createElement("div");
   actions.className="actions";
 
   if(item.phone){
-   const call = document.createElement("a");
+   const call=document.createElement("a");
    call.className="btn";
    call.href="tel:"+item.phone.replace(/[^\d+]/g,"");
    call.textContent="📞 Байланысу";
@@ -538,43 +730,64 @@ function renderCards(){
   }
 
   if(!item.demo){
-   const remove = document.createElement("button");
+   const remove=document.createElement("button");
    remove.type="button";
    remove.className="btn secondary";
    remove.textContent="Өшіру";
 
    remove.addEventListener("click",()=>{
-    if(!confirm("Жарияланымды өшіресіз бе?")) return;
+    if(!confirm("Жарияланымды өшіресіз бе?"))return;
 
-    const next = services.filter(
-     s=>s.id!==item.id
-    );
+    const next=services.filter(s=>s.id!==item.id);
 
-    if(saveServices(next)){
-     renderCards();
-    }
+    if(saveServices(next))renderCards();
    });
 
    actions.appendChild(remove);
   }
 
-  card.append(
-   tag,title,address,price,
-   description,status,actions
-  );
-
-  box.appendChild(card);
+  card.append(address,price,description,status,actions);
+  el.cards.appendChild(card);
  });
 }
 
+function createOptions(){
+ el.category.replaceChildren();
+
+ categories.filter(c=>c.id!=="all").forEach(c=>{
+  const option=document.createElement("option");
+  option.value=c.id;
+  option.textContent=c.name;
+  el.category.appendChild(option);
+ });
+
+ el.language.replaceChildren();
+
+ languages.forEach(l=>{
+  const option=document.createElement("option");
+  option.value=l.id;
+  option.textContent=l.flag+" "+l.name;
+  el.language.appendChild(option);
+ });
+}
+
+function updateLanguageFields(){
+ const visible=el.category.value==="language";
+
+ el.languageFields.classList.toggle("hidden",!visible);
+ el.language.required=visible;
+ el.level.required=visible;
+ el.lessonType.required=visible;
+}
+
 function openModal(){
- elements.modal.classList.add("show");
- elements.name.focus();
+ el.modal.classList.add("show");
+ el.name.focus();
 }
 
 function closeModal(){
- elements.modal.classList.remove("show");
- document.getElementById("openButton").focus();
+ el.modal.classList.remove("show");
+ $("openButton").focus();
 }
 
 function validPhone(phone){
@@ -582,51 +795,48 @@ function validPhone(phone){
  return digits.length>=10 && digits.length<=15;
 }
 
-function createCategoryOptions(){
- elements.category.replaceChildren();
+el.search.addEventListener("input",renderCards);
 
- categories
-  .filter(c=>c.id!=="all")
-  .forEach(c=>{
-   const option=document.createElement("option");
-   option.value=c.id;
-   option.textContent=c.name;
-   elements.category.appendChild(option);
-  });
-}
+$("openButton").addEventListener("click",openModal);
+$("closeButton").addEventListener("click",closeModal);
 
-elements.search.addEventListener("input",renderCards);
+el.category.addEventListener("change",updateLanguageFields);
 
-document.getElementById("openButton")
- .addEventListener("click",openModal);
+el.levelFilter.addEventListener("change",renderCards);
+el.formatFilter.addEventListener("change",renderCards);
 
-document.getElementById("closeButton")
- .addEventListener("click",closeModal);
-
-elements.modal.addEventListener("click",e=>{
- if(e.target===elements.modal) closeModal();
+el.modal.addEventListener("click",e=>{
+ if(e.target===el.modal)closeModal();
 });
 
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape" &&
- elements.modal.classList.contains("show")){
+ if(e.key==="Escape" && el.modal.classList.contains("show")){
   closeModal();
  }
 });
 
-elements.form.addEventListener("submit",e=>{
+el.form.addEventListener("submit",e=>{
  e.preventDefault();
 
- const item = {
-  id:"education_"+Date.now()+"_"+Math.random().toString(36).slice(2,8),
-  name:elements.name.value.trim(),
-  category:elements.category.value,
-  address:elements.address.value.trim(),
-  phone:elements.phone.value.trim(),
-  price:elements.price.value.trim(),
-  description:elements.description.value.trim(),
+ const category=el.category.value;
+
+ const item={
+  id:"education_"+Date.now()+"_"+
+   Math.random().toString(36).slice(2,8),
+  name:el.name.value.trim(),
+  category,
+  address:el.address.value.trim(),
+  phone:el.phone.value.trim(),
+  price:el.price.value.trim(),
+  description:el.description.value.trim(),
   demo:false
  };
+
+ if(category==="language"){
+  item.language=el.language.value;
+  item.level=el.level.value;
+  item.lessonType=el.lessonType.value;
+ }
 
  if(!item.name || !item.address || !item.phone){
   alert("Міндетті жолдарды толтырыңыз.");
@@ -635,7 +845,7 @@ elements.form.addEventListener("submit",e=>{
 
  if(!validPhone(item.phone)){
   alert("Телефон нөмірін дұрыс енгізіңіз.");
-  elements.phone.focus();
+  el.phone.focus();
   return;
  }
 
@@ -644,25 +854,34 @@ elements.form.addEventListener("submit",e=>{
   return;
  }
 
- const next=[...services,item];
+ if(services.length>=500){
+  alert("Жарияланымдар шегіне жетті.");
+  return;
+ }
 
- if(saveServices(next)){
-  elements.form.reset();
-  elements.category.selectedIndex=0;
-  elements.modal.classList.remove("show");
+ if(saveServices([...services,item])){
+  el.form.reset();
+  updateLanguageFields();
+  closeModal();
 
   activeCategory="all";
-  elements.search.value="";
+  activeLanguage="";
+  el.search.value="";
+  el.levelFilter.value="";
+  el.formatFilter.value="";
 
   renderCategories();
+  renderLanguagePanel();
   renderCards();
 
   alert("Хабарландыру құрылғыда сақталды.");
  }
 });
 
-createCategoryOptions();
+createOptions();
+updateLanguageFields();
 renderCategories();
+renderLanguagePanel();
 renderCards();
 
 </script>
