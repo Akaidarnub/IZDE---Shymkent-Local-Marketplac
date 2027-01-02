@@ -359,7 +359,13 @@ document.getElementById("categories").addEventListener(
     document.querySelectorAll(".categories button").forEach(item=>{
       item.classList.toggle("active",item===button);
     });
+selectedVehicleImage="";
 
+const preview=document.getElementById("imagePreview");
+preview.src="";
+preview.style.display="none";
+
+document.getElementById("vehicleImage").value="";
     renderVehicles();
   }
 );
