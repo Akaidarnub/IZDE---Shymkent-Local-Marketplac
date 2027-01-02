@@ -306,9 +306,16 @@ function addVehicle(){
   }
 
   vehicles.unshift({
-    id:Date.now(),
-    brand,model,year,price,city,phone,type
-  });
+  id:Date.now(),
+  brand,
+  model,
+  year,
+  price,
+  city,
+  phone,
+  type,
+  image:selectedVehicleImage
+});
 
   saveVehicles();
 
