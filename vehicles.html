@@ -256,7 +256,18 @@ function renderVehicles(){
   container.innerHTML=filtered.map(vehicle=>`
     <article class="card">
       <h3>${escapeHTML(vehicle.brand)} ${escapeHTML(vehicle.model)}</h3>
-      <div class="price">${formatPrice(vehicle.price)}</div>
+
+${
+  vehicle.image
+  ? `<img
+      src="${escapeHTML(vehicle.image)}"
+      alt="Көлік суреті"
+      style="width:100%;max-height:230px;object-fit:cover;border-radius:12px;margin:8px 0;"
+    >`
+  : ""
+}
+
+<div class="price">${formatPrice(vehicle.price)}</div>
       <div class="info">
         Шыққан жылы: ${escapeHTML(vehicle.year)}<br>
         Түрі: ${escapeHTML(vehicle.type)}<br>
