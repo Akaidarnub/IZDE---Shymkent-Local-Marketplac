@@ -278,6 +278,15 @@ ${
         ? `<a class="action" href="tel:${encodeURIComponent(vehicle.phone)}">Қоңырау шалу</a>`
         : `<span class="info">Телефон көрсетілмеген</span>`
       }
+      <button class="action secondary"
+  onclick="editVehicle(${Number(vehicle.id)})">
+  ✏️ Өңдеу
+</button>
+
+<button class="action"
+  onclick="deleteVehicle(${Number(vehicle.id)})">
+  🗑️ Өшіру
+</button>
     </article>
   `).join("");
 }
