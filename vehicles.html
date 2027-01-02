@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="kk">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#087f62">
+<meta name="description" content="IZDE — Қазақстан бойынша көлік сатып алу және сату">
 <title>IZDE — Көлік</title>
 
 <style>
@@ -66,22 +66,33 @@ header p{margin:0;font-size:13px;opacity:.9}
   box-shadow:0 3px 12px #153d2910;
 }
 .card h3{margin:0 0 8px}
+.vehicle-image{
+  width:100%;
+  max-height:260px;
+  object-fit:cover;
+  border-radius:12px;
+  margin:8px 0;
+}
 .price{
   color:#087f62;
   font-weight:bold;
   font-size:19px;
 }
-.info{font-size:13px;color:#6b8177;line-height:1.6}
+.info{font-size:13px;color:#6b8177;line-height:1.7}
 .action{
+  display:inline-block;
   border:0;
   border-radius:10px;
   padding:11px 15px;
   background:#087f62;
   color:white;
   font-weight:bold;
-  margin-top:10px;
+  margin:8px 5px 0 0;
+  text-decoration:none;
+  cursor:pointer;
 }
 .secondary{background:#e6f1eb;color:#087f62}
+.danger{background:#b83232;color:white}
 .form{
   background:white;
   border-radius:15px;
@@ -90,6 +101,21 @@ header p{margin:0;font-size:13px;opacity:.9}
 }
 h2{font-size:19px}
 .empty{text-align:center;color:#71847b;padding:25px}
+.form label{
+  display:block;
+  font-size:14px;
+  margin:8px 0;
+  font-weight:bold;
+}
+.form-actions{display:flex;flex-wrap:wrap;gap:5px}
+#imagePreview{
+  display:none;
+  width:100%;
+  max-height:220px;
+  object-fit:cover;
+  border-radius:12px;
+  margin-bottom:10px;
+}
 </style>
 </head>
 
@@ -108,7 +134,7 @@ h2{font-size:19px}
   class="search"
   id="search"
   type="search"
-  placeholder="Көлік маркасын немесе моделін іздеу..."
+  placeholder="Марка, модель, қала, жыл немесе сипаттама..."
 >
 
 <div class="categories" id="categories">
@@ -121,28 +147,28 @@ h2{font-size:19px}
 
 <section id="listings"></section>
 
-<section class="form">
-  <h2>＋ Көлік сату хабарландыруы</h2>
+<section class="form" id="vehicleForm">
+  <h2 id="formTitle">＋ Көлік сату хабарландыруы</h2>
 
-  <input class="field" id="brand" placeholder="Маркасы (мысалы: Toyota)">
-  <input class="field" id="model" placeholder="Моделі (мысалы: Camry)">
-  <input class="field" id="year" type="number" placeholder="Шыққан жылы">
-  <input class="field" id="price" type="number" placeholder="Бағасы (₸)">
-  <input class="field" id="city" placeholder="Қала">
-  <input class="field" id="phone" type="tel" placeholder="Байланыс телефоны">
-<label for="vehicleImage">🚘 Көлік суреті</label>
-<input
-  class="field"
-  id="vehicleImage"
-  type="file"
-  accept="image/*"
->
+  <label for="brand">Маркасы</label>
+  <input class="field" id="brand" placeholder="Toyota">
 
-<img
-  id="imagePreview"
-  style="display:none;width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-bottom:10px;"
-  alt="Көлік суретінің алдын ала көрінісі"
->
+  <label for="model">Моделі</label>
+  <input class="field" id="model" placeholder="Camry 70">
+
+  <label for="year">Шыққан жылы</label>
+  <input class="field" id="year" type="number" min="1950" max="2100" placeholder="2022">
+
+  <label for="price">Бағасы (₸)</label>
+  <input class="field" id="price" type="number" min="1" placeholder="14500000">
+
+  <label for="city">Қала</label>
+  <input class="field" id="city" placeholder="Шымкент">
+
+  <label for="phone">Байланыс телефоны</label>
+  <input class="field" id="phone" type="tel" placeholder="+7 700 000 00 00">
+
+  <label for="type">Көлік санаты</label>
   <select class="field" id="type">
     <option value="Жеңіл көлік">Жеңіл көлік</option>
     <option value="Жүк көлігі">Жүк көлігі</option>
@@ -150,12 +176,60 @@ h2{font-size:19px}
     <option value="Арнайы техника">Арнайы техника</option>
   </select>
 
-  <button class="action" onclick="addVehicle()">Хабарландыру жариялау</button>
+  <label for="mileage">Жүрісі (км)</label>
+  <input class="field" id="mileage" type="number" min="0" placeholder="85000">
+
+  <label for="engine">Қозғалтқыш көлемі</label>
+  <input class="field" id="engine" placeholder="2.5 л">
+
+  <label for="gearbox">Беріліс қорабы</label>
+  <select class="field" id="gearbox">
+    <option value="">Таңдаңыз</option>
+    <option>Механика</option>
+    <option>Автомат</option>
+    <option>Вариатор</option>
+    <option>Робот</option>
+  </select>
+
+  <label for="fuel">Жанармай түрі</label>
+  <select class="field" id="fuel">
+    <option value="">Таңдаңыз</option>
+    <option>Бензин</option>
+    <option>Дизель</option>
+    <option>Газ</option>
+    <option>Гибрид</option>
+    <option>Электр</option>
+  </select>
+
+  <label for="description">Қосымша сипаттама</label>
+  <textarea
+    class="field"
+    id="description"
+    rows="4"
+    placeholder="Көліктің жағдайы, артықшылықтары..."
+  ></textarea>
+
+  <label for="vehicleImage">🚘 Көлік суреті (ең көбі 2 МБ)</label>
+  <input class="field" id="vehicleImage" type="file" accept="image/*">
+
+  <img id="imagePreview" alt="Көлік суретінің алдын ала көрінісі">
+
+  <div class="form-actions">
+    <button class="action" id="submitBtn" type="button" onclick="addVehicle()">
+      Хабарландыру жариялау
+    </button>
+    <button class="action secondary" id="cancelEditBtn"
+      type="button" style="display:none" onclick="cancelEdit()">
+      Болдырмау
+    </button>
+  </div>
 </section>
 
 </main>
 
 <script>
+"use strict";
+
 const STORAGE_KEY="izde_vehicles_v1";
 
 const initialVehicles=[
@@ -176,25 +250,346 @@ const initialVehicles=[
   }
 ];
 
-let vehicles;
+let vehicles=[];
+let activeCategory="Барлығы";
+let selectedVehicleImage="";
+let editingVehicleId=null;
 
 try{
   const saved=localStorage.getItem(STORAGE_KEY);
-  vehicles=saved===null?initialVehicles:JSON.parse(saved);
-  if(!Array.isArray(vehicles)) vehicles=initialVehicles;
+  vehicles=saved===null
+    ? [...initialVehicles]
+    : JSON.parse(saved);
+
+  if(!Array.isArray(vehicles)){
+    vehicles=[...initialVehicles];
+  }
 }catch(error){
-  vehicles=initialVehicles;
+  console.error("Көлік деректерін оқу қатесі:",error);
+  vehicles=[...initialVehicles];
 }
 
-let activeCategory="Барлығы";
-let selectedVehicleImage="";
+function saveVehicles(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(vehicles));
+    return true;
+  }catch(error){
+    console.error("Сақтау қатесі:",error);
+    alert("Сақтау мүмкін болмады. Суретті кішірейтіңіз немесе браузердегі бос орынды тексеріңіз.");
+    return false;
+  }
+}
 
-document.getElementById("vehicleImage").addEventListener("change",event=>{
+function formatPrice(value){
+  return Number(value).toLocaleString("kk-KZ")+" ₸";
+}
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function safeImage(value){
+  return typeof value==="string" &&
+    value.startsWith("data:image/") ? value : "";
+}
+
+function renderVehicles(){
+  const search=document.getElementById("search")
+    .value.trim().toLowerCase();
+
+  const filtered=vehicles.filter(vehicle=>{
+    const text=[
+      vehicle.brand,
+      vehicle.model,
+      vehicle.city,
+      vehicle.year,
+      vehicle.type,
+      vehicle.mileage,
+      vehicle.engine,
+      vehicle.gearbox,
+      vehicle.fuel,
+      vehicle.description
+    ].join(" ").toLowerCase();
+
+    const matchesSearch=text.includes(search);
+
+    const matchesCategory=
+      activeCategory==="Барлығы" ||
+      vehicle.type===activeCategory;
+
+    return matchesSearch&&matchesCategory;
+  });
+
+  const container=document.getElementById("listings");
+
+  if(!filtered.length){
+    container.innerHTML='<div class="empty">Көлік табылмады.</div>';
+    return;
+  }
+
+  container.innerHTML=filtered.map(vehicle=>{
+    const image=safeImage(vehicle.image);
+
+    return `
+      <article class="card">
+        <h3>${escapeHTML(vehicle.brand)} ${escapeHTML(vehicle.model)}</h3>
+
+        ${
+          image
+          ? `<img class="vehicle-image"
+              src="${image}"
+              alt="Көлік суреті">`
+          : ""
+        }
+
+        <div class="price">${formatPrice(vehicle.price)}</div>
+
+        <div class="info">
+          Шыққан жылы: ${escapeHTML(vehicle.year)}<br>
+          Түрі: ${escapeHTML(vehicle.type)}<br>
+          Қала: ${escapeHTML(vehicle.city)}<br>
+          Жүрісі: ${vehicle.mileage!==undefined && vehicle.mileage!=="" ? escapeHTML(vehicle.mileage)+" км" : "Көрсетілмеген"}<br>
+          Қозғалтқыш: ${escapeHTML(vehicle.engine||"Көрсетілмеген")}<br>
+          Беріліс қорабы: ${escapeHTML(vehicle.gearbox||"Көрсетілмеген")}<br>
+          Жанармай: ${escapeHTML(vehicle.fuel||"Көрсетілмеген")}
+        </div>
+
+        ${
+          vehicle.description
+          ? `<p>${escapeHTML(vehicle.description)}</p>`
+          : ""
+        }
+
+        ${
+          vehicle.phone
+          ? `<a class="action" href="tel:${encodeURIComponent(vehicle.phone)}">📞 Қоңырау шалу</a>`
+          : `<span class="info">Телефон көрсетілмеген</span>`
+        }
+
+        <button class="action secondary"
+          onclick="editVehicle(${Number(vehicle.id)})">
+          ✏️ Өңдеу
+        </button>
+
+        <button class="action danger"
+          onclick="deleteVehicle(${Number(vehicle.id)})">
+          🗑️ Өшіру
+        </button>
+      </article>
+    `;
+  }).join("");
+}
+
+function getFormData(){
+  return {
+    brand:document.getElementById("brand").value.trim(),
+    model:document.getElementById("model").value.trim(),
+    year:Number(document.getElementById("year").value),
+    price:Number(document.getElementById("price").value),
+    city:document.getElementById("city").value.trim(),
+    phone:document.getElementById("phone").value.trim(),
+    type:document.getElementById("type").value,
+    mileage:document.getElementById("mileage").value.trim(),
+    engine:document.getElementById("engine").value.trim(),
+    gearbox:document.getElementById("gearbox").value,
+    fuel:document.getElementById("fuel").value,
+    description:document.getElementById("description").value.trim()
+  };
+}
+
+function validateVehicle(vehicle){
+  if(!vehicle.brand||!vehicle.model||
+     !vehicle.year||!vehicle.price||
+     !vehicle.city||!vehicle.phone){
+    alert("Марка, модель, жыл, баға, қала және телефонды толтырыңыз.");
+    return false;
+  }
+
+  if(vehicle.year<1950||
+     vehicle.year>new Date().getFullYear()+1){
+    alert("Шыққан жылын дұрыс енгізіңіз.");
+    return false;
+  }
+
+  if(!Number.isFinite(vehicle.price)||vehicle.price<=0){
+    alert("Бағаны дұрыс енгізіңіз.");
+    return false;
+  }
+
+  if(vehicle.mileage!=="" &&
+     (!Number.isFinite(Number(vehicle.mileage))||
+      Number(vehicle.mileage)<0)){
+    alert("Көліктің жүрісін дұрыс енгізіңіз.");
+    return false;
+  }
+
+  return true;
+}
+
+function resetForm(){
+  document.querySelectorAll("#vehicleForm input, #vehicleForm textarea")
+    .forEach(input=>input.value="");
+
+  document.getElementById("type").value="Жеңіл көлік";
+  document.getElementById("gearbox").value="";
+  document.getElementById("fuel").value="";
+
+  selectedVehicleImage="";
+
+  const preview=document.getElementById("imagePreview");
+  preview.src="";
+  preview.style.display="none";
+
+  editingVehicleId=null;
+
+  document.getElementById("formTitle").textContent=
+    "＋ Көлік сату хабарландыруы";
+
+  document.getElementById("submitBtn").textContent=
+    "Хабарландыру жариялау";
+
+  document.getElementById("cancelEditBtn").style.display="none";
+}
+
+function addVehicle(){
+  const formData=getFormData();
+
+  if(!validateVehicle(formData))return;
+
+  const oldVehicle=editingVehicleId!==null
+    ? vehicles.find(v=>v.id===editingVehicleId)
+    : null;
+
+  const vehicle={
+    id:editingVehicleId!==null
+      ? editingVehicleId
+      : Date.now(),
+    ...formData,
+    image:selectedVehicleImage ||
+      (oldVehicle ? oldVehicle.image||"" : "")
+  };
+
+  if(editingVehicleId!==null){
+    const index=vehicles.findIndex(
+      v=>v.id===editingVehicleId
+    );
+
+    if(index===-1){
+      alert("Хабарландыру табылмады.");
+      return;
+    }
+
+    vehicles[index]=vehicle;
+  }else{
+    vehicles.unshift(vehicle);
+  }
+
+  if(!saveVehicles()){
+    return;
+  }
+
+  resetForm();
+  activeCategory="Барлығы";
+
+  document.querySelectorAll(".categories button").forEach(button=>{
+    button.classList.toggle(
+      "active",button.dataset.category==="Барлығы"
+    );
+  });
+
+  renderVehicles();
+
+  alert("Хабарландыру сәтті сақталды.");
+}
+
+function editVehicle(id){
+  const vehicle=vehicles.find(v=>v.id===id);
+  if(!vehicle)return;
+
+  editingVehicleId=id;
+
+  document.getElementById("brand").value=vehicle.brand||"";
+  document.getElementById("model").value=vehicle.model||"";
+  document.getElementById("year").value=vehicle.year||"";
+  document.getElementById("price").value=vehicle.price||"";
+  document.getElementById("city").value=vehicle.city||"";
+  document.getElementById("phone").value=vehicle.phone||"";
+  document.getElementById("type").value=vehicle.type||"Жеңіл көлік";
+  document.getElementById("mileage").value=vehicle.mileage||"";
+  document.getElementById("engine").value=vehicle.engine||"";
+  document.getElementById("gearbox").value=vehicle.gearbox||"";
+  document.getElementById("fuel").value=vehicle.fuel||"";
+  document.getElementById("description").value=vehicle.description||"";
+
+  selectedVehicleImage=safeImage(vehicle.image);
+
+  const preview=document.getElementById("imagePreview");
+
+  if(selectedVehicleImage){
+    preview.src=selectedVehicleImage;
+    preview.style.display="block";
+  }else{
+    preview.src="";
+    preview.style.display="none";
+  }
+
+  document.getElementById("formTitle").textContent=
+    "✏️ Хабарландыруды өңдеу";
+
+  document.getElementById("submitBtn").textContent=
+    "Өзгерістерді сақтау";
+
+  document.getElementById("cancelEditBtn").style.display="inline-block";
+
+  document.getElementById("vehicleForm")
+    .scrollIntoView({behavior:"smooth"});
+}
+
+function cancelEdit(){
+  resetForm();
+}
+
+function deleteVehicle(id){
+  const vehicle=vehicles.find(v=>v.id===id);
+  if(!vehicle)return;
+
+  if(!confirm(
+    vehicle.brand+" "+vehicle.model+
+    " хабарландыруын өшіресіз бе?"
+  ))return;
+
+  const oldVehicles=vehicles;
+  vehicles=vehicles.filter(v=>v.id!==id);
+
+  if(!saveVehicles()){
+    vehicles=oldVehicles;
+    return;
+  }
+
+  if(editingVehicleId===id){
+    resetForm();
+  }
+
+  renderVehicles();
+  alert("Хабарландыру өшірілді.");
+}
+
+/* СУРЕТТІ ЖҮКТЕУ ЖӘНЕ КІШІРЕЙТУ */
+
+document.getElementById("vehicleImage")
+.addEventListener("change",event=>{
   const file=event.target.files[0];
   const preview=document.getElementById("imagePreview");
 
   if(!file){
     selectedVehicleImage="";
+    preview.src="";
     preview.style.display="none";
     return;
   }
@@ -214,149 +609,58 @@ document.getElementById("vehicleImage").addEventListener("change",event=>{
   const reader=new FileReader();
 
   reader.onload=()=>{
-    selectedVehicleImage=reader.result;
-    preview.src=selectedVehicleImage;
-    preview.style.display="block";
+    const img=new Image();
+
+    img.onload=()=>{
+      const maxSize=1200;
+      const scale=Math.min(
+        1,
+        maxSize/Math.max(img.width,img.height)
+      );
+
+      const canvas=document.createElement("canvas");
+      canvas.width=Math.round(img.width*scale);
+      canvas.height=Math.round(img.height*scale);
+
+      const ctx=canvas.getContext("2d");
+
+      if(!ctx){
+        alert("Суретті өңдеу мүмкін болмады.");
+        return;
+      }
+
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+
+      selectedVehicleImage=canvas.toDataURL(
+        "image/jpeg",0.75
+      );
+
+      preview.src=selectedVehicleImage;
+      preview.style.display="block";
+    };
+
+    img.onerror=()=>{
+      alert("Суретті ашу мүмкін болмады.");
+      event.target.value="";
+    };
+
+    img.src=reader.result;
+  };
+
+  reader.onerror=()=>{
+    alert("Файлды оқу кезінде қате пайда болды.");
   };
 
   reader.readAsDataURL(file);
 });
-function saveVehicles(){
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(vehicles));
-}
 
-function formatPrice(value){
-  return Number(value).toLocaleString("kk-KZ")+" ₸";
-}
-
-function renderVehicles(){
-  const search=document.getElementById("search").value
-    .trim().toLowerCase();
-
-  const filtered=vehicles.filter(vehicle=>{
-    const text=(
-      vehicle.brand+" "+vehicle.model+" "+vehicle.city
-    ).toLowerCase();
-
-    const matchesSearch=text.includes(search);
-    const matchesCategory=
-      activeCategory==="Барлығы" ||
-      vehicle.type===activeCategory;
-
-    return matchesSearch&&matchesCategory;
-  });
-
-  const container=document.getElementById("listings");
-
-  if(!filtered.length){
-    container.innerHTML='<div class="empty">Көлік табылмады.</div>';
-    return;
-  }
-
-  container.innerHTML=filtered.map(vehicle=>`
-    <article class="card">
-      <h3>${escapeHTML(vehicle.brand)} ${escapeHTML(vehicle.model)}</h3>
-
-${
-  vehicle.image
-  ? `<img
-      src="${escapeHTML(vehicle.image)}"
-      alt="Көлік суреті"
-      style="width:100%;max-height:230px;object-fit:cover;border-radius:12px;margin:8px 0;"
-    >`
-  : ""
-}
-
-<div class="price">${formatPrice(vehicle.price)}</div>
-      <div class="info">
-        Шыққан жылы: ${escapeHTML(vehicle.year)}<br>
-        Түрі: ${escapeHTML(vehicle.type)}<br>
-        Қала: ${escapeHTML(vehicle.city)}
-      </div>
-      ${
-        vehicle.phone
-        ? `<a class="action" href="tel:${encodeURIComponent(vehicle.phone)}">Қоңырау шалу</a>`
-        : `<span class="info">Телефон көрсетілмеген</span>`
-      }
-      <button class="action secondary"
-  onclick="editVehicle(${Number(vehicle.id)})">
-  ✏️ Өңдеу
-</button>
-
-<button class="action"
-  onclick="deleteVehicle(${Number(vehicle.id)})">
-  🗑️ Өшіру
-</button>
-    </article>
-  `).join("");
-}
-
-function escapeHTML(value){
-  return String(value??"").replace(/[&<>"']/g,char=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
-}
-
-function addVehicle(){
-  const brand=document.getElementById("brand").value.trim();
-  const model=document.getElementById("model").value.trim();
-  const year=Number(document.getElementById("year").value);
-  const price=Number(document.getElementById("price").value);
-  const city=document.getElementById("city").value.trim();
-  const phone=document.getElementById("phone").value.trim();
-  const type=document.getElementById("type").value;
-
-  if(!brand||!model||!year||!price||!city||!phone){
-    alert("Барлық жолды толтырыңыз.");
-    return;
-  }
-
-  if(year<1950||year>new Date().getFullYear()+1){
-    alert("Шыққан жылын дұрыс енгізіңіз.");
-    return;
-  }
-
-  if(price<=0){
-    alert("Бағаны дұрыс енгізіңіз.");
-    return;
-  }
-
-  vehicles.unshift({
-  id:Date.now(),
-  brand,
-  model,
-  year,
-  price,
-  city,
-  phone,
-  type,
-  image:selectedVehicleImage
-});
-
-  saveVehicles();
-
-  document.querySelectorAll(".form input").forEach(input=>{
-    input.value="";
-  });
-
-  activeCategory="Барлығы";
-  document.querySelectorAll(".categories button").forEach(button=>{
-    button.classList.toggle(
-      "active",button.dataset.category==="Барлығы"
-    );
-  });
-
-  renderVehicles();
-  alert("Хабарландыру осы құрылғыда сақталды.");
-}
+/* ІЗДЕУ */
 
 document.getElementById("search").addEventListener(
   "input",renderVehicles
 );
+
+/* САНАТТАР */
 
 document.getElementById("categories").addEventListener(
   "click",event=>{
@@ -368,13 +672,7 @@ document.getElementById("categories").addEventListener(
     document.querySelectorAll(".categories button").forEach(item=>{
       item.classList.toggle("active",item===button);
     });
-selectedVehicleImage="";
 
-const preview=document.getElementById("imagePreview");
-preview.src="";
-preview.style.display="none";
-
-document.getElementById("vehicleImage").value="";
     renderVehicles();
   }
 );
