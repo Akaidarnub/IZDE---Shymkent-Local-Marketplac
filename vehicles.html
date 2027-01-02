@@ -130,7 +130,19 @@ h2{font-size:19px}
   <input class="field" id="price" type="number" placeholder="Бағасы (₸)">
   <input class="field" id="city" placeholder="Қала">
   <input class="field" id="phone" type="tel" placeholder="Байланыс телефоны">
+<label for="vehicleImage">🚘 Көлік суреті</label>
+<input
+  class="field"
+  id="vehicleImage"
+  type="file"
+  accept="image/*"
+>
 
+<img
+  id="imagePreview"
+  style="display:none;width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-bottom:10px;"
+  alt="Көлік суретінің алдын ала көрінісі"
+>
   <select class="field" id="type">
     <option value="Жеңіл көлік">Жеңіл көлік</option>
     <option value="Жүк көлігі">Жүк көлігі</option>
@@ -175,7 +187,40 @@ try{
 }
 
 let activeCategory="Барлығы";
+let selectedVehicleImage="";
 
+document.getElementById("vehicleImage").addEventListener("change",event=>{
+  const file=event.target.files[0];
+  const preview=document.getElementById("imagePreview");
+
+  if(!file){
+    selectedVehicleImage="";
+    preview.style.display="none";
+    return;
+  }
+
+  if(!file.type.startsWith("image/")){
+    alert("Тек сурет файлын таңдаңыз.");
+    event.target.value="";
+    return;
+  }
+
+  if(file.size>2*1024*1024){
+    alert("Сурет көлемі 2 МБ-тан аспауы керек.");
+    event.target.value="";
+    return;
+  }
+
+  const reader=new FileReader();
+
+  reader.onload=()=>{
+    selectedVehicleImage=reader.result;
+    preview.src=selectedVehicleImage;
+    preview.style.display="block";
+  };
+
+  reader.readAsDataURL(file);
+});
 function saveVehicles(){
   localStorage.setItem(STORAGE_KEY,JSON.stringify(vehicles));
 }
